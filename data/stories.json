@@ -1,0 +1,688 @@
+{ 
+  "characters": [
+    { 
+      "id": "rei",
+"name": "Rei Sakuma",
+"unit": "undead",
+"agency": "rhythm-link",
+"image": "./images/characters/undead/rei.png"
+    },
+    {
+      "id": "kaoru",
+      "name": "Kaoru Hakaze",
+      "unit": "undead",
+      "agency": "rhythm-link",
+      "image": "./images/characters/undead/kaoru.png"
+    },
+    {
+      "id": "koga",
+      "name": "Koga Oogami",
+      "unit": "undead",
+      "agency": "rhythm-link",
+      "image": "./images/characters/undead/koga.png"
+    },
+    {
+      "id": "adonis",
+      "name": "Adonis Otogari",
+      "unit": "undead",
+      "agency": "rhythm-link",
+      "image": "./images/characters/undead/adonis.png"
+    },
+    {
+    "id": "tomoya",
+    "name": "Tomoya Mashiro",
+    "unit": "rabits",
+    "agency": "rhythm-link",
+    "image": "./images/characters/rabits/tomoya.png"
+},
+{
+    "id": "nazuna",
+    "name": "Nazuna Nito",
+    "unit": "rabits",
+    "agency": "rhythm-link",
+    "image": "./images/characters/rabits/nazuna.png"
+},
+{
+    "id": "mitsuru",
+    "name": "Mitsuru Tenma",
+    "unit": "rabits",
+    "agency": "rhythm-link",
+    "image": "./images/characters/rabits/mitsuru.png"
+},
+{
+    "id": "hajime",
+    "name": "Hajime Shino",
+    "unit": "rabits",
+    "agency": "rhythm-link",
+    "image": "./images/characters/rabits/hajime.png"
+},
+     {
+      "id": "keito",
+      "name": "Keito Hasumi",
+      "unit": "akatsuki",
+       "agency": "rhythm-link",
+      "image": "./images/characters/akatsuki/keito.png"
+    },
+    {
+      "id": "kuro",
+      "name": "Kuro Kiryu",
+      "unit": "akatsuki",
+      "agency": "rhythm-link",
+      "image": "./images/characters/akatsuki/kuro.png"
+    },
+    {
+      "id": "souma",
+      "name": "Souma Kanzaki",
+      "unit": "akatsuki",
+      "agency": "rhythm-link",
+      "image": "./images/characters/akatsuki/souma.png"
+    },
+    {
+      "id": "juis",
+      "name": "Juis Kojika",
+      "unit": "mellow-dear-us",
+      "agency": "rhythm-link",
+      "image": "./images/characters/mellow-dear-us/juis.png"
+    },
+    {
+      "id": "nozomi",
+      "name": "Nozomi Madoka",
+      "unit": "mellow-dear-us",
+      "agency": "rhythm-link",
+      "image": "./images/characters/mellow-dear-us/nozomi.png"
+    },
+    {
+      "id": "mashu",
+      "name": "Mashu Kuon",
+      "unit": "mellow-dear-us",
+      "agency": "rhythm-link",
+      "image": "./images/characters/mellow-dear-us/mashu.png"
+    },
+    {
+      "id": "chitose",
+      "name": "Chitose Tsuzura",
+      "unit": "mellow-dear-us",
+      "agency": "rhythm-link",
+      "image": "./images/characters/mellow-dear-us/chitose.png"
+    },
+   
+    {
+  "id": "eichi",
+  "name": "Eichi Tenshouin",
+  "unit": "fine",
+  "agency": "starmaker",
+  "image": "./images/characters/fine/eichi.png"
+},
+{
+  "id": "wataru",
+  "name": "Wataru Hibiki",
+  "unit": "fine",
+  "agency": "starmaker",
+  "image": "./images/characters/fine/wataru.png"
+},
+{
+  "id": "tori",
+  "name": "Tori Himemiya",
+  "unit": "fine",
+  "agency": "starmaker",
+  "image": "./images/characters/fine/tori.png"
+},
+{
+  "id": "yuzuru",
+  "name": "Yuzuru Fushimi",
+  "unit": "fine",
+  "agency": "starmaker",
+  "image": "./images/characters/fine/yuzuru.png"
+},
+    { 
+      "id": "hokuto",
+"name": "Hokuto Hidaka",
+"unit": "trickstar",
+"agency": "starmaker",
+"image": "./images/characters/trickstar/hokuto.png"
+    },
+      { 
+      "id": "subaru",
+"name": "Subaru Akehoshi",
+"unit": "trickstar",
+"agency": "starmaker",
+"image": "./images/characters/trickstar/subaru.png"
+    },
+      { 
+      "id": "makoto",
+"name": "Makoto Yuuki",
+"unit": "trickstar",
+"agency": "starmaker",
+"image": "./images/characters/trickstar/makoto.png"
+    },
+      { 
+      "id": "mao",
+"name": "Mao Isara",
+"unit": "trickstar",
+"agency": "starmaker",
+"image": "./images/characters/trickstar/mao.png"
+    },
+    {
+  "id": "tetora",
+  "name": "Tetora Nagumo",
+  "unit": "ryuseitai",
+  "agency": "starmaker",
+  "image": "./images/characters/ryuseitai/tetora.png"
+},
+{
+  "id": "midori",
+  "name": "Midori Takamine",
+  "unit": "ryuseitai",
+  "agency": "starmaker",
+  "image": "./images/characters/ryuseitai/midori.png"
+},
+{
+  "id": "shinobu",
+  "name": "Shinobu Sengoku",
+  "unit": "ryuseitai",
+  "agency": "starmaker",
+  "image": "./images/characters/ryuseitai/shinobu.png"
+},
+{
+  "id": "chiaki",
+  "name": "Chiaki Morisawa",
+  "unit": "ryuseitai",
+  "agency": "starmaker",
+  "image": "./images/characters/ryuseitai/chiaki.png"
+},
+{
+  "id": "kanata",
+  "name": "Kanata Shinkai",
+  "unit": "ryuseitai",
+  "agency": "starmaker",
+  "image": "./images/characters/ryuseitai/kanata.png"
+},
+     {
+      "id": "hiiro",
+      "name": "Hiiro Amagi",
+      "unit": "alkaloid",
+       "agency": "starmaker",
+      "image": "./images/characters/alkaloid/hiiro.png"
+    },
+    {
+      "id": "aira",
+      "name": "Aira Shiratori",
+      "unit": "alkaloid",
+       "agency": "starmaker",
+      "image": "./images/characters/alkaloid/aira.png"
+    },
+    {
+      "id": "mayoi",
+      "name": "Mayoi Ayase",
+      "unit": "alkaloid",
+       "agency": "starmaker",
+      "image": "./images/characters/alkaloid/mayoi.png"
+    },
+    {
+      "id": "tatsumi",
+      "name": "Tatsumi Kazehaya",
+      "unit": "alkaloid",
+       "agency": "starmaker",
+      "image": "./images/characters/alkaloid/tatsumi.png"
+    },
+
+    {
+      "id": "nagisa",
+      "name": "Nagisa Ran",
+      "unit": "eden",
+      "agency": "cosmic-production",
+      "image": "./images/characters/eden/nagisa.png"
+    },
+    {
+      "id": "hiyori",
+      "name": "Hiyori Tomoe",
+      "unit": "eden",
+      "agency": "cosmic-production",
+      "image": "./images/characters/eden/hiyori.png"
+    },
+    {
+      "id": "ibara",
+      "name": "Ibara Saegusa",
+      "unit": "eden",
+      "agency": "cosmic-production",
+      "image": "./images/characters/eden/ibara.png"
+    },
+    {
+      "id": "jun",
+      "name": "Jun Sazanami",
+      "unit": "eden",
+      "agency": "cosmic-production",
+      "image": "./images/characters/eden/jun.png"
+    },
+    {
+    "id": "shu",
+    "name": "Shu Itsuki",
+    "unit": "valkyrie",
+    "agency": "cosmic-production",
+    "image": "./images/characters/valkyrie/shu.png"
+},
+    {
+    "id": "hinata",
+    "name": "Hinata Aoi",
+    "unit": "2wink",
+    "agency": "cosmic-production",
+    "image": "./images/characters/2wink/hinata.png"
+},
+    {
+    "id": "yuuta",
+    "name": "Yuuta Aoi",
+    "unit": "2wink",
+    "agency": "cosmic-production",
+    "image": "./images/characters/2wink/yuuta.png"
+},
+    {
+    "id": "rinne",
+    "name": "Rinne Amagi",
+    "unit": "crazyb",
+    "agency": "cosmic-production",
+    "image": "./images/characters/crazyb/rinne.png"
+},
+       {
+    "id": "himeru",
+    "name": "HiMERU",
+    "unit": "crazyb",
+    "agency": "cosmic-production",
+    "image": "./images/characters/crazyb/himeru.png"
+},
+       {
+    "id": "kohaku",
+    "name": "Kohaku Oukawa",
+    "unit": "crazyb",
+    "agency": "cosmic-production",
+    "image": "./images/characters/crazyb/kohaku.png"
+},
+       {
+    "id": "niki",
+    "name": "Niki Shiina",
+    "unit": "crazyb",
+    "agency": "cosmic-production",
+    "image": "./images/characters/crazyb/niki.png"
+},
+{
+    "id": "mika",
+    "name": "Mika Kagehira",
+    "unit": "valkyrie",
+    "agency": "cosmic-production",
+    "image": "./images/characters/valkyrie/mika.png"
+},
+    {
+    "id": "tsukasa",
+    "name": "Tsukasa Suou",
+    "unit": "knights",
+    "agency": "new-dimension",
+    "image": "./images/characters/knights/tsukasa.png"
+},
+    {
+    "id": "leo",
+    "name": "Leo Tsukinaga",
+    "unit": "knights",
+    "agency": "new-dimension",
+    "image": "./images/characters/knights/leo.png"
+},
+    {
+    "id": "izumi",
+    "name": "Izumi Sena",
+    "unit": "knights",
+    "agency": "new-dimension",
+    "image": "./images/characters/knights/izumi.png"
+},
+    {
+    "id": "ritsu",
+    "name": "Ritsu Sakuma",
+    "unit": "knights",
+    "agency": "new-dimension",
+    "image": "./images/characters/knights/ritsu.png"
+},
+    {
+    "id": "arashi",
+    "name": "Arashi Narukami",
+    "unit": "knights",
+    "agency": "new-dimension",
+    "image": "./images/characters/knights/arashi.png"
+}, {
+    "id": "natsume",
+    "name": "Natsume Sakasaki",
+    "unit": "switch",
+    "agency": "new-dimension",
+    "image": "./images/characters/switch/natsume.png"
+    },{
+  "id": "tsumugi",
+    "name": "Tsumugi Aoba",
+    "unit": "switch",
+    "agency": "new-dimension",
+    "image": "./images/characters/switch/tsumugi.png"
+    },  {
+  "id": "sora",
+    "name": "Sora Harukawa",
+    "unit": "switch",
+    "agency": "new-dimension",
+    "image": "./images/characters/switch/sora.png"
+    }
+  ],
+   "stories": [
+  {
+  "id": "velvet-ship",
+  "title": "Velvet Ship",
+  "unit": "undead",
+  "type": "event",
+  "image": "./images/stories/velvet-ship/velvet-ship.png",
+  "characters": ["kaoru", "rei", "adonis", "koga"],
+  "description": "UNDEAD decide to hold ES Fan ThanX Festival with a theme they are quite familiar with - Pirates. However, when Kaoru and the others reach the port town where the event is due to take place, they encounter a ghost ship and find themselves trapped within the town...",
+  "url": "./stories/velvet-ship/index.html",
+  "eventDate": "2025-07-15",
+  "latestChapter": {
+    "title": "Epilogue",
+    "url": "./stories/velvet-ship/epilogue.html",
+    "dateAdded": "2026-11-06"
+  }
+},
+    {
+  "id": "in-memoriam",
+  "title": "In Memoriam◆Handwriting, Chasing, Rambling",
+  "unit": "undead",
+  "type": "event",
+  "image": "./images/stories/in-memoriam/in-memoriam.png",
+  "characters": ["koga", "rei", "kaoru", "adonis", "tatsumi"],
+  "description": "Koga is chosen to judge for a Middle School Band Contest. After seeing a band inspired by the legendary rock group “MARBLING”, Koga speaks passionately about his love for rock music when sudden news breaks...",
+  "url": "./stories/in-memoriam/index.html",
+  "eventDate": "2026-09-15",
+  "latestChapter": {
+    "title": "Epilogue",
+    "url": "./stories/in-memoriam/epilogue.html",
+    "dateAdded": "2026-11-05"
+  }
+},
+     
+{
+  "id": "rei-birthday-2026",
+  "title": "Rei Sakuma Birthday Livestream",
+  "unit": "undead",
+  "type": "other",
+  "image": "./images/stories/birthdays/rei2026/rei-birthday-chapter-1.jpg",
+  "characters": ["rei", "kaoru", "wataru"],
+  "description": "Rei Sakuma's 2026 birthday campaign.",
+  "url": "./stories/birthdays/rei2026/index.html",
+  "dateAdded": "2026-11-07",
+  "eventDate": "2026-11-02",
+  "latestChapter": {
+    "title": "Birthday Livestream",
+    "url": "./stories/birthdays/rei2026/chapter-6.html",
+    "dateAdded": "2026-11-06"
+  }
+
+    },
+  {
+  "id": "kaoru-birthday-2026",
+  "title": "Kaoru Hakaze Birthday Livestream",
+  "unit": "undead",
+  "type": "other",
+  "image": "./images/stories/birthdays/kaoru2026/kaoru-birthday-chapter-1.png",
+  "characters": ["kaoru", "koga", "juis"],
+  "description": "Kaoru Hakaze's 2026 birthday campaign.",
+  "url": "./stories/birthdays/kaoru2026/index.html",
+  "dateAdded": "2026-11-07",
+  "eventDate": "2026-11-03",
+  "latestChapter": {
+    "title": "Birthday Livestream",
+    "url": "./stories/birthdays/kaoru2026/chapter-6.html",
+    "dateAdded": "2026-11-08"
+  }
+},
+{
+  "id": "kaoru-confession-night-4-star",
+  "title": "Confession Night",
+  "unit": "undead",
+  "type": "idol",
+  "image": "./images/stories/idol-stories/kaoru-confession-night-4-star/kaoru-confession-night.png",
+  "characters": ["kaoru", "rei"],
+  "description": "But you’re always the one asking me when I was going to tell her how I feel!",
+  "url": "./stories/idol-stories/kaoru-confession-night-4-star/index.html",
+  "dateAdded": "2026-11-08",
+  "eventDate": "2026-08-25",
+  "latestChapter": {
+    "title": "Confession Night",
+    "url": "./stories/idol-stories/kaoru-confession-night-4-star/index.html",
+    "dateAdded": "2026-11-08"
+  }
+},
+  {
+  "id": "backdoor",
+  "title": "Backdoor",
+  "unit": "undead",
+  "type": "other",
+  "image": "./images/stories/extra-content/backdoor/backdoor.png",
+  "characters": ["koga", "rei", "kaoru"],
+  "description": "An original scenario written by Akira.",
+  "url": "./stories/extra-content/backdoor/index.html",
+  "dateAdded": "2026-11-08",
+  "eventDate": "2023-11-11",
+  "latestChapter": {
+    "title": "Backdoor",
+    "url": "./stories/extra-content/backdoor/index.html",
+    "dateAdded": "2026-11-08"
+  }
+},
+     {
+    "id": "flashback",
+    "title": "Flashback",
+    "type": "event",
+    "image": "./images/stories/event/flashback/flashback.png",
+    "characters": [
+        "rei",
+        "koga",
+        "kaoru",
+        "adonis",
+        "keito",
+        "hajime",
+        "tomoya"
+    ],
+    "description": "Rei and the rest of UNDEAD are set to relive their past in a \"certain experiment\". Though, the events that lead to the formation of their unit seem to be different from what they can remember...",
+    "url": "./stories/event/flashback/index.html",
+    "dateAdded": "2026-11-09",
+       "eventDate": "2023-11-15",
+    "latestChapter": {
+        "title": "Prologue",
+        "url": "./stories/event/flashback/prologue.html",
+        "dateAdded": "2026-11-09"
+    }
+},
+     
+{
+    "id": "adonis-rhythm-link-championships-4-star",
+    "title": "The Rhythm Link Championships: Arm Wrestling Tournament",
+    "unit": "undead",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/adonis-rhythm-link-championships-4-star/adonis-arm.png",
+    "characters": [
+        "adonis",
+        "rei",
+        "koga",
+        "kaoru",
+        "keito",
+        "tomoya",
+        "hajime"
+    ],
+  "description": "To think he could have this much strength hidden in such a small body...! But I can't afford to lose.",
+    "url": "./stories/idol-stories/adonis-rhythm-link-championships-4-star/index.html",
+    "dateAdded": "2026-11-10",
+    "eventDate": "2020-12-10",
+    "latestChapter": {
+        "title": "The Rhythm Link Championships: Arm Wrestling Tournament",
+        "url": "./stories/idol-stories/adonis-rhythm-link-championships-4-star/index.html",
+        "dateAdded": "2026-11-10"
+    }
+},
+     
+{
+    "id": "white-and-black-wartime",
+    "title": "White and Black Wartime",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/white-and-black-wartime/rei-war.png",
+    "characters": ["rei", "aira", "eichi"],
+  "description": "Of course. I'll be delighted to serve you some tea hot enough to scald your tongue...♪",
+    "url": "./stories/idol-stories/white-and-black-wartime/index.html",
+    "dateAdded": "2026-11-10",
+    "eventDate": "2022-03-25",
+    "latestChapter": {
+        "title": "White and Black Wartime",
+        "url": "./stories/idol-stories/white-and-black-wartime/index.html",
+        "dateAdded": "2026-11-10"
+    }
+},
+     {
+    "id": "people-and-fish",
+    "title": "People and Fish",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/people-and-fish/kanatapeople.png",
+    "characters": ["kanata", "souma", "kaoru"],
+       "description": "An oarfish?! Where on earth were you hiding that?!",
+    "url": "./stories/idol-stories/people-and-fish/index.html",
+    "dateAdded": "2026-11-11",
+    "eventDate": "2020-10-25",
+    "latestChapter": {
+        "title": "People and Fish",
+        "url": "./stories/idol-stories/people-and-fish/index.html",
+        "dateAdded": "2026-11-11"
+    }
+},
+     
+{
+    "id": "running-my-way",
+    "title": "Running My Way",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/running-my-way/adonis-training.png",
+    "characters": [
+        "adonis",
+        "tetora",
+        "mitsuru",
+        "jun"
+    ],
+ "description": "But if you don't mind, I'd like to take this opportunity to get to know you better. You've got some pretty impressive muscles, after all...♪",
+    "url": "./stories/idol-stories/running-my-way/index.html",
+    "dateAdded": "2026-11-12",
+    "eventDate": "2022-04-10",
+    "latestChapter": {
+        "title": "Running My Way",
+        "url": "./stories/idol-stories/running-my-way/index.html",
+        "dateAdded": "2026-11-12"
+    }
+},
+     {
+    "id": "coffin-dilemma",
+    "title": "Coffin Dilemma",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/rei-coffin-dilemma/rei-coffin-dilemma.png",
+    "characters": ["rei", "aira", "eichi", "koga"],
+       "description": "Doesn't it bother you at all, Sakuma-kun? Taking advantage of such an innocent, impressionable junior?",
+    "url": "./stories/idol-stories/rei-coffin-dilemma/index.html",
+    "dateAdded": "2026-11-13",
+    "eventDate": "2022-05-10",
+    "latestChapter": {
+        "title": "Coffin Dilemma",
+        "url": "./stories/idol-stories/rei-coffin-dilemma/index.html",
+        "dateAdded": "2026-11-13"
+    }
+},
+     {
+    "id": "open-the-door",
+    "title": "Open The Door",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/open-the-door/open-the-door.png",
+    "characters": ["mayoi", "arashi", "mika"],
+       "description": "Thanks~♪ You're such a sweetheart, Mayoi-chan~!",
+    "url": "./stories/idol-stories/open-the-door/index.html",
+    "dateAdded": "2026-11-13",
+    "eventDate": "2022-06-25",
+    "latestChapter": {
+        "title": "Open The Door",
+        "url": "./stories/idol-stories/open-the-door/index.html",
+        "dateAdded": "2026-11-13"
+    }
+},
+
+     {
+    "id": "easter-to-you",
+    "title": "Easter To You",
+    "type": "event",
+    "image": "./images/stories/event/easter-to-you/easter-to-you.png",
+    "characters": [
+        "wataru",
+        "hinata",
+        "shinobu",
+        "hiiro",
+        "mika",
+        "midori",
+        "rei",
+        "ritsu",
+        "kanata",
+        "shu",
+        "tsumugi",
+        "rinne"
+    ],
+       "description": "Shinobu, Mika, Hiiro, and Hinata hear that the Spring Festival previously called “Easter Night” has been rebranded as “Easter Fes.” Hinata requests that they form a shuffle unit, but he has a specific person in mind who he’d like to join…",
+    "url": "./stories/event/easter-to-you/index.html",
+    "dateAdded": "2026-11-25",
+    "eventDate": "2022-04-15",
+    "latestChapter": {
+        "title": "Prologue",
+        "url": "./stories/event/easter-to-you/prologue.html",
+        "dateAdded": "2026-11-25"
+    }
+},
+     {
+    "id": "passion-is-key",
+    "title": "Scout! Ambassador Spopo",
+    "type": "scout",
+    "image": "./images/stories/scout/passion-is-key/passion-is-key.png",
+    "characters": [
+       "sora",
+      "kaoru",
+      "tetora",
+      "jun",
+      "chiaki",
+      "midori"
+    ],
+       "description": "Sora and the others are tasked with promoting a new line of innerwear. They all try their hand at various creative ways that highlight their versatility in their livestreams.",
+    "url": "./stories/scout/passion-is-key/index.html",
+    "dateAdded": "2026-11-15",
+    "eventDate": "2026-11-14",
+    "latestChapter": {
+        "title": "Chapter 1",
+        "url": "./stories/scout/passion-is-key/index.html",
+        "dateAdded": "2026-11-15"
+    }
+},
+     {
+    "id": "snake-bosom",
+    "title": "The Enemy Within",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/snake-bosom/snakeibara.png",
+    "characters": ["ibara", "nagisa", "hiyori"],
+  "description": "…You’re pushing your luck, Ibara. I’ve said this before and I’ll say it again - I am above you, you are below me—",
+    "url": "./stories/idol-stories/snake-bosom/index.html",
+    "dateAdded": "2026-11-18",
+    "eventDate": "2023-07-23",
+    "latestChapter": {
+        "title": "The Enemy Within",
+        "url": "./stories/idol-stories/snake-bosom/index.html",
+        "dateAdded": "2026-11-18"
+    }
+},
+       {
+    "id": "amusement-wolf",
+    "title": "Amusement Wolf",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/amusement-wolf/wolfkoga.png",
+    "characters": ["koga", "makoto"],
+  "description": "...GAAAH! Dammit! How the hell'd you react fast enough to block my shot?!",
+    "url": "./stories/idol-stories/amusement-wolf/index.html",
+    "dateAdded": "2026-11-19",
+    "eventDate": "2023-07-10",
+    "latestChapter": {
+        "title": "Amusement Wolf",
+        "url": 
