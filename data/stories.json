@@ -778,5 +778,208 @@
 },
        {
     "id": "scramble",
+             "title": "Scout! LUCKY SCRAMBLE",
+    "type": "scout",
+    "image": "./images/stories/scout/scramble/himeruluck.png",
+    "characters": [
+       "himeru",
+      "rei",
+      "kaoru",
+      "niki",
+      "tetora",
+      "rinne",
+      "kohaku",
+      "tomoya",
+      "aira"
+    ],
+       "description": "HiMERU appears on a TV program hosted by Rei. HiMERU is not fully convinced that he’ll be met with good fortune, but lucky things start happening one after the other...",
+    "url": "./stories/scout/scramble/index.html",
+    "dateAdded": "2026-11-21",
+    "eventDate": "2022-12-30",
+    "latestChapter": {
+        "title": "Chapter 1",
+        "url": "./stories/scout/scramble/index.html",
+        "dateAdded": "2026-11-21"
+    }
+},
+       {
+    "id": "emperor-hand",
+    "title": "A Hand From The Emperor",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/emperor-hand/kinghand.png",
+    "characters": ["eichi", "keito"],
+  "description": "Besides, if you're desperate enough to enlist a cat, surely my paws will do just as well?",
+    "url": "./stories/idol-stories/emperor-hand/index.html",
+    "dateAdded": "2026-11-22",
+    "eventDate": "2022-12-10",
+    "latestChapter": {
+        "title": "A Hand From The Emperor",
+        "url": "./stories/idol-stories/emperor-hand/index.html",
+        "dateAdded": "2026-11-22"
+    }
+},
+            {
+    "id": "at-your-service",
+    "title": "At Your Service, Master!",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/at-your-service/chiakiservice.png",
+    "characters": ["chiaki", "tori"],
+  "description": "Now, dig in! Every great day starts with a good breakfast...☆",
+    "url": "./stories/idol-stories/at-your-service/index.html",
+    "dateAdded": "2026-11-22",
+    "eventDate": "2022-11-10",
+    "latestChapter": {
+        "title": "At Your Service, Master!",
+        "url": "./stories/idol-stories/at-your-service/index.html",
+        "dateAdded": "2026-11-22"
+    }
+},
+ {
+    "id": "dolly-night",
+    "title": "Scout! Dolly Night",
+    "type": "scout",
+    "image": "./images/stories/scout/dolly-night/adonisdolly.png",
+    "characters": [
+       "adonis",
+      "hajime",
+      "mitsuru",
+      "aira"
+    ],
+       "description": "Hajime decides to set up a booth at a flea market in order to sell things he no longer needs. Wanting to experience one for himself, Adonis joins him.",
+    "url": "./stories/scout/dolly-night/index.html",
+    "dateAdded": "2026-11-23",
+    "eventDate": "2022-10-30",
+    "latestChapter": {
+        "title": "Chapter 1",
+        "url": "./stories/scout/dolly-night/index.html",
+        "dateAdded": "2026-11-23"
+    }
+},
+       {
+    "id": "walk-with-me",
+    "title": "Take A Walk With Me",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/walk-with-me/kanataplush.png",
+    "characters": ["kanata", "izumi","shinobu","souma","kaoru","shu"],
+  "description": "fixing \"stuffed\" toys is difficult. the hole is getting bigger, and your \"stuffing\" just won't stop coming out",
+    "url": "./stories/idol-stories/walk-with-me/index.html",
+    "dateAdded": "2026-11-22",
+    "eventDate": "2022-10-25",
+    "latestChapter": {
+        "title": "Take A Walk With Me",
+        "url": "./stories/idol-stories/walk-with-me/index.html",
+        "dateAdded": "2026-11-23"
+    }
+},
+       {
+    "id": "king-moonlight",
+    "title": "The King Beneath The Moonlight",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/king-moonlight/rei-fs2.png",
+    "characters": ["rei", "koga","kuro","natsume"],
+  "description": "Will you take my hand? If you do, I'll show you a moment of supreme bliss, one no other human could ever hope to experience— Just kidding ♪",
+    "url": "./stories/idol-stories/king-moonlight/index.html",
+    "dateAdded": "2026-11-23",
+    "eventDate": "2022-09-25",
+    "latestChapter": {
+        "title": "The King Beneath The Moonlight",
+        "url": "./stories/idol-stories/king-moonlight/index.html",
+        "dateAdded": "2026-11-23"
+    }
+},
+      {
+    "id": "park-live",
+    "title": "Scout! Amusement Park Show",
+    "type": "scout",
+    "image": "./images/stories/scout/park-live/kaorupark.png",
+    "characters": [
+       "kaoru",
+      "koga",
+      "rei",
+      "adonis"
+    ],
+        "era": "es!",
+       "description": "Koga seems pretty excited to perform at an amusement park with the rest of UNDEAD, but due to a mistake, their audience is going to be... children!?",
+    "url": "./stories/scout/park-live/index.html",
+    "dateAdded": "2026-11-24",
+    "eventDate": "2016-01-14",
+    "latestChapter": {
+        "title": "Chapter 1",
+        "url": "./stories/scout/park-live/index.html",
+        "dateAdded": "2026-11-24"
+    }
+},
+      {
+    "id": "asking-god",
+    "title": "Dear God ☆",
+    "type": "idol",
+    "image": "./images/stories/idol-stories/asking-god/rinnegod.png",
+    "characters": ["rinne", "niki","kohaku","himeru", "kanata", "hiyori"],
+        "era": "es!!",
+  "description": "I dunno how or why, but if ya get down on your hands and knees in the same room as Kanacchi, then go play pachinko, you'll <i>always</i> win big!",
+    "url": "./stories/idol-stories/asking-god/index.html",
+    "dateAdded": "2026-11-24",
+    "eventDate": "2022-07-25",
+    "latestChapter": {
+        "title": " Dear God ☆",
+        "url": "./stories/idol-stories/asking-god/index.html",
+        "dateAdded": "2026-11-24"
+    }
+},
+        {
+    "id": "keito-lecture",
+    "title": "Scout! Keito Lecture",
+    "type": "scout",
+    "image": "./images/stories/scout/keito-lecture/hiirolecture.png",
+    "characters": [
+       "hiiro",
+      "yuzuru",
+      "keito",
+      "aira",
+      "mika",
+      "kuro",
+      "tetora"
+    ],
+        "era": "es!!",
+       "description": "After a group study session, Keito deems it necessary to put Hiiro’s general knowledge to the test. After Kuro suggests it, they decide to go camping ",
+    "url": "./stories/scout/keito-lecture/index.html",
+    "dateAdded": "2026-11-24",
+    "eventDate": "2022-06-29",
+    "latestChapter": {
+        "title": "Chapter 1",
+        "url": "./stories/scout/keito-lecture/index.html",
+        "dateAdded": "2026-11-24"
+    }
+},
+          {
+    "id": "eden-vs-undead",
+    "title": "Eden VS UNDEAD",
+    "type": "main",
+    "image": "./images/stories/main/eden-vs-undead/mm.png",
+    "characters": [
+       "adonis",
+      "kaoru",
+      "rei",
+      "koga",
+      "nagisa",
+      "jun",
+      "hiyori",
+      "ibara"
+    ],
+        "era": "es!!",
+       "description": "Eden are eager to prove they are the pinnacle of idols. They expect to struggle in the pelimanries match in Adonis' homeland, Boemika, but it seems UNDEAD have incurred the animosity of the local people...",
+    "url": "./stories/main/eden-vs-undead/index.html",
+    "dateAdded": "2026-11-30",
+    "eventDate": "2026-11-30",
+    "latestChapter": {
+        "title": "Chapter 4",
+        "url": "./stories/main/eden-vs-undead/love-4.html",
+        "dateAdded": "2026-11-30"
+    }
+}
+ 
+   
+       ]
+}
                   
       
