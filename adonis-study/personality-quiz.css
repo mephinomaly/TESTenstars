@@ -797,3 +797,70 @@ body[data-theme="light"] .theme-toggle {
     }
 
 }
+/* =========================================
+   SHARED MANOR HEADER — QUIZ PAGE
+   ========================================= */
+
+.personality-quiz-page {
+    position: relative;
+}
+
+.manor-header {
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    padding: 30px 20px 26px;
+    text-align: center;
+}
+
+.manor-header .manor-header-inner {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.manor-header .manor-ornament {
+    color: var(--gold);
+    letter-spacing: 5px;
+}
+
+.manor-header .manor-brand {
+    padding: 17px 10px;
+}
+
+.manor-header .brand {
+    color: var(--accent-dark);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(38px, 7vw, 66px);
+    font-weight: 600;
+    letter-spacing: 7px;
+    line-height: 1.1;
+}
+
+.manor-header .manor-subtitle {
+    display: block;
+    margin-top: 10px;
+}
+
+.manor-header .manor-nav {
+    width: auto;
+}
+
+.manor-header .manor-nav-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+@media (max-width: 600px) {
+    .manor-header {
+        padding: 22px 15px;
+    }
+
+    .manor-header .brand {
+        font-size: clamp(32px, 10vw, 46px);
+        letter-spacing: 4px;
+    }
+}
