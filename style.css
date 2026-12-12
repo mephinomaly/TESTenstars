@@ -4647,3 +4647,27 @@ main.container {
 .card-cg-pair a {
     color: var(--story-panel-text);
 }
+/* COMPACT CHARACTER ICONS IN EXPANDED STORY CARDS */
+
+.story-character-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.story-character {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+}
+
+.story-character img {
+    display: block;
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 50%;
+}
