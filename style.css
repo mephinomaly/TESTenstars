@@ -2307,6 +2307,97 @@ body.page-leaving {
     }
 }
 
+/* ========================================
+   MANOR NAVIGATION
+======================================== */
+
+.manor-nav {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    background: var(--surface);
+    border-top: 1px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.manor-nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+}
+
+.manor-nav-link {
+    position: relative;
+    color: var(--text);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition: color 0.25s ease;
+}
+
+.manor-nav-link:hover {
+    color: var(--accent);
+}
+
+.manor-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.25s ease;
+}
+
+.manor-nav-link:hover::after {
+    width: 100%;
+}
+
+.manor-nav .theme-button {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+@media (max-width: 700px) {
+    .manor-nav-inner {
+        justify-content: flex-start;
+        gap: 24px;
+        padding: 12px 18px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+
+        scrollbar-width: thin;
+        scrollbar-color: var(--gold) transparent;
+    }
+
+    .manor-nav-link {
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    .manor-nav .theme-button {
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+}
+
 
 
 
