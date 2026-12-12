@@ -9,7 +9,7 @@
    1. ROOT VARIABLES
 ========================================================= */
 
-:root {
+.personality-quiz-page {
     --manor-purple: #915DA3;
     --manor-purple-dark: #64368F;
     --manor-purple-deep: #47266E;
@@ -49,26 +49,7 @@ html {
     scroll-behavior: smooth;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
 
-    font-family: Georgia, "Times New Roman", serif;
-
-    color: var(--manor-text);
-
-    background:
-        radial-gradient(
-            ellipse at top,
-            rgba(100, 54, 143, 0.17),
-            transparent 60%
-        ),
-        var(--manor-background);
-
-    transition:
-        background var(--manor-transition),
-        color var(--manor-transition);
-}
 
 button,
 a {
@@ -604,15 +585,6 @@ body[data-theme="light"] .manor-header {
         );
 }
 
-body.light-theme .manor-logo,
-body[data-theme="light"] .manor-logo {
-    color: var(--manor-purple-deep);
-}
-
-body.light-theme .manor-nav a,
-body[data-theme="light"] .manor-nav a {
-    color: #5F4B68;
-}
 
 body.light-theme .personality-quiz-panel,
 body[data-theme="light"] .personality-quiz-panel {
@@ -667,13 +639,8 @@ body[data-theme="light"] .quiz-result-flavor {
     color: var(--manor-purple-deep);
 }
 
-body.light-theme .manor-header .theme-button,
 html[data-theme="light"] .manor-header .theme-button {
     color: var(--accent-dark);
-}
-    color: var(--manor-purple-deep);
-
-    background: rgba(145, 93, 163, 0.1);
 }
 
 
@@ -767,73 +734,3 @@ html[data-theme="light"] .manor-header .theme-button {
 
 }
 
-/* =========================================
-   SHARED MANOR HEADER — QUIZ PAGE
-   ========================================= */
-
-/* Keep the shared masthead styling from style.css */
-
-.manor-header {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.manor-header .manor-header-inner {
-    width: min(100%, 1100px);
-    margin: 0 auto;
-    text-align: center;
-}
-
-.manor-header .manor-brand {
-    padding: 17px 10px;
-}
-
-.manor-header .brand {
-    color: var(--accent-dark);
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(38px, 7vw, 66px);
-    font-weight: 600;
-    letter-spacing: 7px;
-    line-height: 1.1;
-}
-
-.manor-header .manor-subtitle {
-    display: block;
-    margin-top: 10px;
-}
-
-.manor-header .manor-nav {
-    position: relative;
-    z-index: 10;
-}
-
-.manor-header .manor-nav-inner {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-@media (max-width: 600px) {
-    .manor-header {
-        padding: 22px 15px;
-    }
-
-    .manor-header .brand {
-        font-size: clamp(32px, 10vw, 46px);
-        letter-spacing: 4px;
-    }
-
-    .manor-header .manor-eyebrow {
-        letter-spacing: 2px;
-    }
-
-    .manor-header .manor-subtitle {
-        font-size: 11px;
-    }
-
-    .manor-header .manor-ornament {
-        letter-spacing: 2px;
-    }
-}
