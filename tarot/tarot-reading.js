@@ -4,7 +4,7 @@
    78 CARDS — UPRIGHT READINGS ONLY
 ========================================= */
 
-
+ 
 /* MAJOR ARCANA — 22 CARDS */
 
 const majorArcana = [
