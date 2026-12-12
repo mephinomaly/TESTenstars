@@ -4446,17 +4446,20 @@ main.container {
     gap: 7px;
 }
 
+
 .story-status-badge {
     display: inline-block;
     padding: 5px 10px;
-    background: #30243B;
-    color: #E3C78F;
+    background: #49345C;
+    color: #F0D9A5;
     border: 1px solid #B18B4D;
     border-radius: 2px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.5px;
+    line-height: normal;
 }
+
 
 /* Completed */
 .story-status-badge.status-complete {
