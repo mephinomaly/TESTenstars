@@ -152,9 +152,12 @@
     }
 
     .adonis-activity-grid {
-        grid
+     
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+}
 
-      
 /* =========================================
    ADONIS' GOTHIC ACTIVITY CARDS
 ========================================= */
@@ -173,12 +176,11 @@
     text-align: center;
     text-decoration: none;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(100, 54, 143, 0.18),
-            rgba(25, 15, 35, 0.96)
-        );
+    background: linear-gradient(
+        145deg,
+        rgba(100, 54, 143, 0.18),
+        rgba(25, 15, 35, 0.96)
+    );
 
     border: 1px solid rgba(145, 93, 163, 0.45);
     border-radius: 4px;
@@ -188,13 +190,12 @@
         0 4px 12px rgba(0, 0, 0, 0.2);
 
     color: var(--text);
+
     transition:
         transform 0.25s ease,
         border-color 0.25s ease,
         box-shadow 0.25s ease;
 }
-
-/* Ornamental top detail */
 
 .activity-ornament {
     color: var(--activity-accent);
@@ -204,15 +205,11 @@
     margin-bottom: 14px;
 }
 
-/* Icon */
-
 .activity-icon {
     font-size: 30px;
     margin-bottom: 12px;
     filter: drop-shadow(0 0 5px rgba(145, 93, 163, 0.25));
 }
-
-/* Card title */
 
 .adonis-activity-card h3 {
     color: var(--activity-accent);
@@ -222,8 +219,6 @@
     margin: 0 0 12px;
 }
 
-/* Description */
-
 .adonis-activity-card p {
     color: var(--text);
     font-size: 12px;
@@ -231,8 +226,6 @@
     margin: 0 0 16px;
     flex-grow: 1;
 }
-
-/* Character label */
 
 .activity-character {
     color: var(--activity-accent);
@@ -243,8 +236,6 @@
     margin-bottom: 14px;
 }
 
-/* Enter link */
-
 .activity-enter {
     color: var(--manor-gold);
     font-family: Georgia, serif;
@@ -254,8 +245,6 @@
     border-top: 1px solid rgba(145, 93, 163, 0.3);
     width: 100%;
 }
-
-/* Hover */
 
 .adonis-activity-card:hover {
     transform: translateY(-4px);
@@ -271,7 +260,7 @@
     outline-offset: 4px;
 }
 
-/* Individual character accents */
+/* CHARACTER ACCENTS */
 
 .adonis-card-tarot {
     --activity-accent: #64368F;
@@ -297,15 +286,14 @@
     --activity-accent: #FDD35C;
 }
 
-/* Light theme */
+/* LIGHT THEME */
 
 html[data-theme="light"] .adonis-activity-card {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(145, 93, 163, 0.12),
-            rgba(245, 237, 230, 0.96)
-        );
+    background: linear-gradient(
+        145deg,
+        rgba(145, 93, 163, 0.12),
+        rgba(245, 237, 230, 0.96)
+    );
 
     box-shadow:
         inset 0 0 20px rgba(71, 38, 110, 0.08),
@@ -316,7 +304,7 @@ html[data-theme="light"] .adonis-activity-card p {
     color: #35283D;
 }
 
-/* Reduced motion */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     .adonis-activity-card {
@@ -327,4 +315,3 @@ html[data-theme="light"] .adonis-activity-card p {
         transform: none;
     }
 }
-
