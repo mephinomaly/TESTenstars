@@ -4423,3 +4423,56 @@ main.container {
     }
 }
 
+/* ========================================
+   STORY TYPE AND STATUS LABELS
+======================================== */
+
+.event-labels {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 18px;
+}
+
+.event-labels .event-type {
+    margin: 0;
+}
+
+.story-statuses {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.story-status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #30243B;
+    color: #E3C78F;
+    border: 1px solid #B18B4D;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+}
+
+/* Completed */
+.story-status-badge.status-complete {
+    color: #E8D5A8;
+    border-color: #B18B4D;
+}
+
+/* In progress */
+.story-status-badge.status-in-progress {
+    color: #D6B879;
+    border-color: #9279A8;
+}
+
+/* Needs proofreading */
+.story-status-badge.status-needs-proofreading {
+    color: #E6B8A8;
+    border-color: #A97870;
+}
+
