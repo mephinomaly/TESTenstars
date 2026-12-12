@@ -3662,3 +3662,28 @@ main.container {
 }
 
 
+/* DARK MODE — STORY CARDS */
+:root[data-theme="dark"] .story-card {
+    background: #24172f;
+    color: #EEE5D8;
+    border-color: #8b6a9e;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Story card text */
+:root[data-theme="dark"] .story-title,
+:root[data-theme="dark"] .story-description {
+    color: #EEE5D8;
+}
+
+/* Thumbnail background and border */
+:root[data-theme="dark"] .story-thumbnail {
+    background: #17101f;
+    border-color: #59416b;
+}
+
+/* Expanded story area */
+:root[data-theme="dark"] .story-expanded {
+    border-top-color: #8b6a9e;
+}
+
