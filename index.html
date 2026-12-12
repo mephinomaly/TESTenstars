@@ -285,7 +285,8 @@ document.documentElement.dataset.theme = savedTheme || "dark";
               </div>
 
         <!-- RIGHT COLUMN: THE OTHER RESIDENTS -->
-        <aside class="manor-sidebar manor-right">
+      
+<aside class="manor-sidebar manor-right">
 
     <section class="manor-panel" id="latest-update">
         <h2>✧ Latest Update</h2>
@@ -294,57 +295,57 @@ document.documentElement.dataset.theme = savedTheme || "dark";
         </div>
     </section>
 
-   
-
-    <section class="manor-panel">
+    <section class="manor-panel" id="kaoru-picks">
         <h2>♡ Kaoru's Picks</h2>
+
         <p class="character-note kaoru">
             "Choosing just one is pretty difficult, right? How about this one? I think you'll like it~"
         </p>
-         <button
-        type="button"
-        class="manor-side-link kaoru-surprise-button"
-        id="kaoru-surprise">
-        → Surprise me
-    </button>
 
-    <div id="kaoru-pick-result" aria-live="polite"></div>
-</section>
+        <button
+            type="button"
+            class="manor-side-link kaoru-surprise-button"
+            id="kaoru-surprise">
+            → Surprise me
+        </button>
+
+        <div id="kaoru-pick-result" aria-live="polite"></div>
     </section>
 
-    <section class="manor-panel">
-       
-<section class="manor-panel">
-    <h2>✧ Adonis' Study</h2>
+    <section class="manor-panel" id="adonis-study">
+        <h2>✧ Adonis' Study</h2>
 
-    <p class="character-note adonis">
-        "I have prepared a small quiz. Answer a few questions, and I will
-        find a story that's perfect for you."
-    </p>
+        <p class="character-note adonis">
+            "I have prepared a small quiz. Answer a few questions, and I will
+            find a story that's perfect for you."
+        </p>
 
-    <a
-        href="./adonis-quiz.html"
-        class="adonis-quiz-start">
-        → Begin the quiz
-    </a>
-</section>
-
- 
+        <a
+            href="./adonis-quiz.html"
+            class="adonis-quiz-start">
+            → Begin the quiz
+        </a>
+    </section>
 
     <section class="manor-panel" id="house-rules">
         <h2>⚑ Koga's House Rules</h2>
+
         <p class="character-note koga">
             "OI! Don't just go running around the manor!
             Read the rules first!"
         </p>
+
         <a class="manor-side-link" href="./rules.html">
             → Read the house rules
         </a>
+
         <p class="panel-small">
             Please respect translation guidelines and do not repost
             translations without permission.
         </p>
     </section>
+
+
 
 </aside>
 
