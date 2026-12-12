@@ -667,8 +667,10 @@ body[data-theme="light"] .quiz-result-flavor {
     color: var(--manor-purple-deep);
 }
 
-body.light-theme .theme-toggle,
-body[data-theme="light"] .theme-toggle {
+body.light-theme .manor-header .theme-button,
+html[data-theme="light"] .manor-header .theme-button {
+    color: var(--accent-dark);
+}
     color: var(--manor-purple-deep);
 
     background: rgba(145, 93, 163, 0.1);
@@ -679,11 +681,7 @@ body[data-theme="light"] .theme-toggle {
    18. RESPONSIVE DESIGN — TABLETS
 ========================================================= */
 
-@media (max-width: 1050px) {
 
-    .manor-header-inner {
-        padding: 17px 25px;
-    }
 
     .personality-quiz-page {
         padding: 50px 25px;
@@ -702,39 +700,10 @@ body[data-theme="light"] .theme-toggle {
 
 @media (max-width: 650px) {
 
-    .manor-header-inner {
-        flex-wrap: wrap;
-        justify-content: center;
+   
 
-        gap: 15px;
-
-        padding: 18px 15px;
-    }
-
-    .manor-logo {
-        width: 100%;
-
-        text-align: center;
-
-        font-size: 1.2rem;
-    }
-
-    .manor-nav {
-        order: 2;
-
-        flex-wrap: wrap;
-
-        gap: 18px;
-    }
-
-    .manor-nav a {
-        font-size: 0.85rem;
-    }
-
-    .theme-toggle {
-        order: 3;
-    }
-
+   
+  
     .personality-quiz-page {
         min-height: auto;
 
@@ -797,31 +766,22 @@ body[data-theme="light"] .theme-toggle {
     }
 
 }
+
 /* =========================================
    SHARED MANOR HEADER — QUIZ PAGE
    ========================================= */
 
-.personality-quiz-page {
-    position: relative;
-}
+/* Keep the shared masthead styling from style.css */
 
 .manor-header {
     width: 100%;
     box-sizing: border-box;
-    position: relative;
-    padding: 30px 20px 26px;
-    text-align: center;
 }
 
 .manor-header .manor-header-inner {
     width: min(100%, 1100px);
     margin: 0 auto;
     text-align: center;
-}
-
-.manor-header .manor-ornament {
-    color: var(--gold);
-    letter-spacing: 5px;
 }
 
 .manor-header .manor-brand {
@@ -843,7 +803,8 @@ body[data-theme="light"] .theme-toggle {
 }
 
 .manor-header .manor-nav {
-    width: auto;
+    position: relative;
+    z-index: 10;
 }
 
 .manor-header .manor-nav-inner {
@@ -862,5 +823,17 @@ body[data-theme="light"] .theme-toggle {
     .manor-header .brand {
         font-size: clamp(32px, 10vw, 46px);
         letter-spacing: 4px;
+    }
+
+    .manor-header .manor-eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .manor-header .manor-subtitle {
+        font-size: 11px;
+    }
+
+    .manor-header .manor-ornament {
+        letter-spacing: 2px;
     }
 }
