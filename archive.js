@@ -847,10 +847,14 @@ async function loadArchive() {
 
         const data = await response.json();
 
-        characters = data.characters || [];
-        stories = data.stories || [];
+      
+characters = data.characters || [];
+stories = data.stories || [];
 
-        renderCharacters();
+setupAdonisQuiz();
+
+renderCharacters();
+
         renderUndeadQuickFilters();
         renderLatestUpdate();
         renderStories();
@@ -958,6 +962,318 @@ themeButton.addEventListener("click", () => {
 updateThemeButton();
 
 
-// INITIALISE
+ // ADONIS' VERY SCIENTIFIC QUIZ
+
+function setupAdonisQuiz() {
+    const quizContainer = document.getElementById("adonis-quiz");
+    const startButton = document.getElementById("adonis-quiz-start");
+
+    if (!quizContainer || !startButton) return;
+
+    const questions = [
+        {
+            question: "You find a suspiciously ornate key. What do you do?",
+            answers: [
+                { text: "Immediately try it on every door.", vibe: "silly" },
+                { text: "Keep it. It feels important.", vibe: "dramatic" },
+                { text: "Put it somewhere safe and forget where.", vibe: "cozy" },
+                { text: "Use it to enter the forbidden basement.", vibe: "spooky" }
+            ]
+        },
+        {
+            question: "A vampire offers you tea at 2 AM. Your response?",
+            answers: [
+                { text: "Ask if there are snacks too.", vibe: "silly" },
+                { text: "Accept. This is strangely romantic.", vibe: "dramatic" },
+                { text: "Honestly, tea sounds lovely.", vibe: "cozy" },
+                { text: "Ask what happened to the last guest.", vibe: "spooky" }
+            ]
+        },
+        {
+            question: "Choose your preferred method of causing a minor inconvenience.",
+            answers: [
+                { text: "Replace every label with a slightly wrong one.", vibe: "silly" },
+                { text: "Leave a cryptic note and disappear.", vibe: "dramatic" },
+                { text: "Steal someone's blanket. Respectfully.", vibe: "cozy" },
+                { text: "Stand silently in a dark hallway.", vibe: "spooky" }
+            ]
+        },
+        {
+            question: "You hear a noise in the manor's library. Obviously, you…",
+            answers: [
+                { text: "Make a noise back. Establish dominance.", vibe: "silly" },
+                { text: "Investigate. It could be fate.", vibe: "dramatic" },
+                { text: "Bring a little snack for whoever is there.", vibe: "cozy" },
+                { text: "Investigate despite knowing better.", vibe: "spooky" }
+            ]
+        },
+        {
+            question: "Choose your emotional support object.",
+            answers: [
+                { text: "A rubber duck with questionable energy.", vibe: "silly" },
+                { text: "A handwritten letter never sent.", vibe: "dramatic" },
+                { text: "A very soft blanket.", vibe: "cozy" },
+                { text: "A tiny antique mirror that may be haunted.", vibe: "spooky" }
+            ]
+        }
+    ];
+
+    const vibeResults = {
+        silly: {
+            title: "The Manor's Certified Menace",
+            message: "Adonis has reviewed your answers. He has several concerns. Your reading selection is ready."
+        },
+        dramatic: {
+            title: "The Tragic Romantic",
+            message: "Adonis senses an unnecessary amount of yearning. He has selected a story accordingly."
+        },
+        cozy: {
+            title: "The Gentle Creature",
+            message: "Adonis believes you deserve a little comfort. Please enjoy your carefully selected tale."
+        },
+        spooky: {
+            title: "The Midnight Investigator",
+            message: "Adonis would like to remind you that entering mysterious rooms is not always wise. Anyway, here's a story."
+        }
+    };
+
+    const vibeKeywords = {
+        silly: [
+            "comedy", "funny", "humor", "humour", "gag",
+            "parody", "crack", "absurd", "chaos"
+        ],
+        dramatic: [
+            "angst", "drama", "emotional", "romance",
+            "romantic", "love", "confession", "heartbreak"
+        ],
+        cozy: [
+            "fluff", "sweet", "cute", "comfort",
+            "slice of life", "daily life", "wholesome"
+        ],
+        spooky: [
+            "horror", "vampire", "dark", "mystery",
+            "haunted", "supernatural", "eerie"
+        ]
+    };
+
+    let currentQuestion = 0;
+    let answers = [];
+
+    function renderQuestion() {
+        quizContainer.replaceChildren();
+
+        const progress = makeElement(
+            "p",
+            "adonis-quiz-progress",
+            `Question ${currentQuestion + 1} of ${questions.length}`
+        );
+
+        const questionHeading = makeElement(
+            "h3",
+            "adonis-quiz-question",
+            questions[currentQuestion].question
+        );
+
+        const answerList = makeElement(
+            "div",
+            "adonis-quiz-answers"
+        );
+
+        let selectedVibe = null;
+
+        questions[currentQuestion].answers.forEach((answer, index) => {
+            const label = makeElement(
+                "label",
+                "adonis-quiz-answer"
+            );
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "adonis-quiz-answer";
+            radio.value = answer.vibe;
+
+            radio.addEventListener("change", () => {
+                selectedVibe = answer.vibe;
+                nextButton.disabled = false;
+            });
+
+            const answerText = makeElement(
+                "span",
+                "",
+                answer.text
+            );
+
+            label.appendChild(radio);
+            label.appendChild(answerText);
+            answerList.appendChild(label);
+        });
+
+        const nextButton = makeElement(
+            "button",
+            "adonis-quiz-start",
+            currentQuestion === questions.length - 1
+                ? "Reveal my story ✧"
+                : "Next question →"
+        );
+
+        nextButton.type = "button";
+        nextButton.disabled = true;
+
+        nextButton.addEventListener("click", () => {
+            if (!selectedVibe) return;
+
+            answers.push(selectedVibe);
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                renderResult();
+            }
+        });
+
+        quizContainer.appendChild(progress);
+        quizContainer.appendChild(questionHeading);
+        quizContainer.appendChild(answerList);
+        quizContainer.appendChild(nextButton);
+    }
+
+    function renderResult() {
+        quizContainer.replaceChildren();
+
+        const scores = {
+            silly: 0,
+            dramatic: 0,
+            cozy: 0,
+            spooky: 0
+        };
+
+        answers.forEach(vibe => {
+            scores[vibe]++;
+        });
+
+        const highestScore = Math.max(...Object.values(scores));
+
+        const winningVibes = Object.keys(scores).filter(
+            vibe => scores[vibe] === highestScore
+        );
+
+        const winningVibe = winningVibes[
+            Math.floor(Math.random() * winningVibes.length)
+        ];
+
+        const result = vibeResults[winningVibe];
+
+        const resultHeading = makeElement(
+            "h3",
+            "adonis-quiz-result-title",
+            result.title
+        );
+
+        const resultMessage = makeElement(
+            "p",
+            "adonis-quiz-result-message",
+            result.message
+        );
+
+        const keywords = vibeKeywords[winningVibe];
+
+        const matchingStories = stories.filter(story => {
+            const searchableText = [
+                story.title,
+                story.description,
+                story.type,
+                story.unit
+            ].join(" ").toLowerCase();
+
+            return keywords.some(keyword =>
+                searchableText.includes(keyword)
+            );
+        });
+
+        const availableStories = matchingStories.length > 0
+            ? matchingStories
+            : stories;
+
+        if (availableStories.length === 0) {
+            quizContainer.appendChild(resultHeading);
+            quizContainer.appendChild(resultMessage);
+
+            quizContainer.appendChild(
+                makeElement(
+                    "p",
+                    "",
+                    "Adonis couldn't find a story just yet. Please check back later!"
+                )
+            );
+
+            addRestartButton();
+            return;
+        }
+
+        const chosenStory = availableStories[
+            Math.floor(Math.random() * availableStories.length)
+        ];
+
+        const storyTitle = makeElement(
+            "h4",
+            "adonis-quiz-story-title",
+            chosenStory.title
+        );
+
+        const storyLink = makeElement(
+            "a",
+            "story-link",
+            "Read your selected story →"
+        );
+
+        storyLink.href = chosenStory.url;
+
+        storyLink.addEventListener("click", event => {
+            event.preventDefault();
+
+            const destination = storyLink.href;
+
+            document.body.classList.add("page-leaving");
+
+            setTimeout(() => {
+                window.location.href = destination;
+            }, 220);
+        });
+
+        quizContainer.appendChild(resultHeading);
+        quizContainer.appendChild(resultMessage);
+        quizContainer.appendChild(storyTitle);
+        quizContainer.appendChild(storyLink);
+
+        addRestartButton();
+    }
+
+    function addRestartButton() {
+        const restartButton = makeElement(
+            "button",
+            "adonis-quiz-start",
+            "Take the quiz again ✧"
+        );
+
+        restartButton.type = "button";
+
+        restartButton.addEventListener("click", () => {
+            currentQuestion = 0;
+            answers = [];
+            renderQuestion();
+        });
+
+        quizContainer.appendChild(restartButton);
+    }
+
+    startButton.addEventListener("click", () => {
+        currentQuestion = 0;
+        answers = [];
+        renderQuestion();
+    });
+}
+
+
 
 loadArchive();
