@@ -3688,4 +3688,54 @@ main.container {
 }
 
 
+/* ========================================
+   ADVANCED SEARCH — CENTRE COLUMN
+======================================== */
+
+.advanced-search-panel {
+    margin-top: 20px;
+}
+
+.advanced-search {
+    margin-top: 12px;
+}
+
+.advanced-search summary {
+    cursor: pointer;
+    text-align: center;
+    padding: 14px;
+    border: 1px solid var(--manor-gold);
+    border-radius: 6px;
+    color: var(--manor-gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: 0.08em;
+    transition: background 0.2s ease;
+}
+
+.advanced-search summary:hover {
+    background: rgba(100, 54, 143, 0.12);
+}
+
+.advanced-search-content {
+    padding: 18px 8px 8px;
+}
+
+.advanced-search-content h3 {
+    margin: 18px 0 10px;
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--manor-gold);
+}
+
+.advanced-search-content select {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    .advanced-search-content {
+        padding: 12px 2px;
+    }
+}
+
 
