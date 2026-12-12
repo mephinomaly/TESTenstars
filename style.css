@@ -2109,8 +2109,10 @@ body.page-leaving {
 }
 
 .quick-character-button.selected {
-    border-color: var(--accent-dark);
+    border-color: var(--manor-gold);
     background: var(--surface-soft);
+    box-shadow: 0 0 8px rgba(253, 211, 92, 0.2);
+}
 }
 
 /* Quick filter buttons */
