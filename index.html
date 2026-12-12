@@ -174,150 +174,35 @@ document.documentElement.dataset.theme = savedTheme || "dark";
 
 
             <section class="manor-panel manor-feature-panel">
-
-                <h2>✦ A Little Help From The Residents</h2>
-
-                <div class="homepage-feature-row">
-
-                    <div class="undead-quick-filters">
-                        <div class="feature-heading">
-                            UNDEAD QUICK FILTERS
-                        </div>
-
-                        <div id="undead-quick-grid" class="undead-quick-grid">
-                            <p>Loading characters...</p>
-                        </div>
-                    </div>
-
-                    <div class="latest-update" id="latest-update">
-                        <div class="feature-heading">
-                            LATEST UPDATE ✧
-                        </div>
-
-                        <div id="latest-update-content">
-                            <p>Loading latest update...</p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </section>
+    <h2>✦ A Little Help From The Residents</h2>
+    <div class="homepage-feature-row">
+        <div class="undead-quick-filters">
+            <div class="feature-heading">UNDEAD QUICK FILTERS</div>
+            <div id="undead-quick-grid" class="undead-quick-grid">
+                <p>Loading characters...</p>
+            </div>
+        </div>
+    </div>
+</section>
 
 
             <section class="manor-panel" id="how-to-browse">
+    <h2>♛ How to Browse the Collection</h2>
+    <p>
+        Looking for something particular? Use the advanced search
+        in the right-hand panel to browse by character, agency,
+        story type and translation status.
+    </p>
 
-                <h2>♛ How to Browse the Collection</h2>
-
-                <p>
-                    Looking for something particular? Open the
-                    advanced search to browse by character, agency,
-                    story type and translation status.
-                </p>
-
-                <details class="advanced-search">
-                    <summary>✧ OPEN ADVANCED SEARCH ✧</summary>
-
-                    <div class="advanced-search-content">
-
-                        <h3>Browse characters by agency</h3>
-
-                        <div id="agency-tabs"
-                             class="agency-tabs"
-                             aria-label="Choose an agency">
-                        </div>
-
-                        <h3 id="agency-heading" class="agency-heading"></h3>
-
-                        <div id="character-grid" class="character-grid">
-                            <p>Loading characters...</p>
-                        </div>
-
-                        <h3>Filter translations</h3>
-
-                        <div class="filter-row">
-
-                            <select id="unit-filter" aria-label="Filter by unit">
-                                <option value="">All units</option>
-                                <option value="fine">fine</option>
-                                <option value="trickstar">Trickstar</option>
-                                <option value="ryuseitai">RYUSEITAI</option>
-                                <option value="alkaloid">ALKALOID</option>
-                                <option value="eden">Eden</option>
-                                <option value="valkyrie">Valkyrie</option>
-                                <option value="undead">UNDEAD</option>
-                                <option value="rabits">Ra*bits</option>
-                                <option value="akatsuki">AKATSUKI</option>
-                                <option value="mellow-dear-us">MELLOW DEAR US</option>
-                                <option value="knights">Knights</option>
-                            </select>
-
-                            <select id="type-filter" aria-label="Filter by story type">
-                                <option value="">All story types</option>
-                                <option value="event">Event story</option>
-                                <option value="scout">Scout story</option>
-                                <option value="idol">Idol story</option>
-                                <option value="main">Main story</option>
-                                <option value="other">Other</option>
-                            </select>
-
-                            <div class="status-filter-group">
-                                <span class="status-filter-heading">
-                                    Translation status
-                                </span>
-
-                                <label>
-                                    <input type="checkbox" class="status-filter" value="complete">
-                                    Complete
-                                </label>
-
-                                <label>
-                                    <input type="checkbox" class="status-filter" value="in-progress">
-                                    In progress
-                                </label>
-
-                                <label>
-                                    <input type="checkbox" class="status-filter" value="needs-proofreading">
-                                    Needs proofreading
-                                </label>
-                            </div>
-
-                            <button class="clear-button"
-                                    id="clear-filters"
-                                    type="button">
-                                Clear filters
-                            </button>
-
-                        </div>
-                    </div>
-                </details>
-
-                <div class="quick-filters" aria-label="Quick story filters">
-                    <button class="quick-filter active" type="button" data-type="">
-                        All
-                    </button>
-
-                    <button class="quick-filter" type="button" data-type="event">
-                        Event
-                    </button>
-
-                    <button class="quick-filter" type="button" data-type="scout">
-                        Scout
-                    </button>
-
-                    <button class="quick-filter" type="button" data-type="idol">
-                        Idol
-                    </button>
-
-                    <button class="quick-filter" type="button" data-type="main">
-                        Main
-                    </button>
-
-                    <button class="quick-filter" type="button" data-type="other">
-                        Other
-                    </button>
-                </div>
-
-            </section>
+    <div class="quick-filters" aria-label="Quick story filters">
+        <button class="quick-filter active" type="button" data-type="">All</button>
+        <button class="quick-filter" type="button" data-type="event">Event</button>
+        <button class="quick-filter" type="button" data-type="scout">Scout</button>
+        <button class="quick-filter" type="button" data-type="idol">Idol</button>
+        <button class="quick-filter" type="button" data-type="main">Main</button>
+        <button class="quick-filter" type="button" data-type="other">Other</button>
+    </div>
+</section>
 
         </div>
 
@@ -325,51 +210,113 @@ document.documentElement.dataset.theme = savedTheme || "dark";
         <!-- RIGHT COLUMN: THE OTHER RESIDENTS -->
         <aside class="manor-sidebar manor-right">
 
-            <section class="manor-panel">
-                <h2>♡ Kaoru's Picks</h2>
+    <section class="manor-panel" id="latest-update">
+        <h2>✧ Latest Update</h2>
+        <div id="latest-update-content">
+            <p>Loading latest update...</p>
+        </div>
+    </section>
 
-                <p class="character-note kaoru">
-                    "Looking for something to sweep you off your feet?
-                    Perhaps I can recommend a story..."
-                </p>
+    <section class="manor-panel">
+        <h2>⌕ Advanced Search</h2>
 
-                <p class="panel-small">
-                    A few romantic and charming tales await.
-                </p>
-            </section>
+        <details class="advanced-search">
+            <summary>✧ OPEN ADVANCED SEARCH ✧</summary>
 
-            <section class="manor-panel">
-                <h2>✧ Adonis' Reading Room</h2>
+            <div class="advanced-search-content">
+                <h3>Browse characters by agency</h3>
 
-                <p class="character-note adonis">
-                    "If you are unsure where to begin, choose a character
-                    you like. I will help you find something."
-                </p>
+                <div id="agency-tabs" class="agency-tabs"
+                     aria-label="Choose an agency"></div>
 
-                <a class="manor-side-link" href="#archive">
-                    → Find your next story
-                </a>
-            </section>
+                <h3 id="agency-heading" class="agency-heading"></h3>
 
-            <section class="manor-panel" id="house-rules">
-                <h2>⚑ Koga's House Rules</h2>
+                <div id="character-grid" class="character-grid">
+                    <p>Loading characters...</p>
+                </div>
 
-                <p class="character-note koga">
-                    "OI! Don't just go running around the manor!
-                    Read the rules first!"
-                </p>
+                <h3>Filter translations</h3>
 
-                <a class="manor-side-link" href="./rules.html">
-                    → Read the house rules
-                </a>
+                <div class="filter-row">
+                    <select id="unit-filter">
+                        <!-- KEEP ALL YOUR EXISTING UNIT OPTIONS HERE -->
+                    </select>
 
-                <p class="panel-small">
-                    Please respect translation guidelines
-                    and do not repost translations without permission.
-                </p>
-            </section>
+                    <select id="type-filter">
+                        <!-- KEEP ALL YOUR EXISTING STORY TYPE OPTIONS HERE -->
+                    </select>
 
-        </aside>
+                    <div class="status-filter-group">
+                        <span class="status-filter-heading">
+                            Translation status
+                        </span>
+
+                        <label>
+                            <input type="checkbox" class="status-filter"
+                                   value="complete">
+                            Complete
+                        </label>
+
+                        <label>
+                            <input type="checkbox" class="status-filter"
+                                   value="in-progress">
+                            In progress
+                        </label>
+
+                        <label>
+                            <input type="checkbox" class="status-filter"
+                                   value="needs-proofreading">
+                            Needs proofreading
+                        </label>
+                    </div>
+
+                    <button class="clear-button" id="clear-filters"
+                            type="button">
+                        Clear filters
+                    </button>
+                </div>
+            </div>
+        </details>
+    </section>
+
+    <section class="manor-panel">
+        <h2>♡ Kaoru's Picks</h2>
+        <p class="character-note kaoru">
+            "Looking for something to sweep you off your feet?
+            Perhaps I can recommend a story..."
+        </p>
+        <p class="panel-small">
+            A few romantic and charming tales await.
+        </p>
+    </section>
+
+    <section class="manor-panel">
+        <h2>✧ Adonis' Reading Room</h2>
+        <p class="character-note adonis">
+            "If you are unsure where to begin, choose a character
+            you like. I will help you find something."
+        </p>
+        <a class="manor-side-link" href="#archive">
+            → Find your next story
+        </a>
+    </section>
+
+    <section class="manor-panel" id="house-rules">
+        <h2>⚑ Koga's House Rules</h2>
+        <p class="character-note koga">
+            "OI! Don't just go running around the manor!
+            Read the rules first!"
+        </p>
+        <a class="manor-side-link" href="./rules.html">
+            → Read the house rules
+        </a>
+        <p class="panel-small">
+            Please respect translation guidelines and do not repost
+            translations without permission.
+        </p>
+    </section>
+
+</aside>
 
     </div>
 
@@ -384,6 +331,7 @@ document.documentElement.dataset.theme = savedTheme || "dark";
 
         <div id="story-list">
             <div class="empty-state">Loading archive...</div>
+            
         </div>
 
     </section>
