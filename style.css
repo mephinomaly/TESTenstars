@@ -4498,3 +4498,18 @@ main.container {
     letter-spacing: 0.5px !important;
     line-height: normal !important;
 }
+.event-labels {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.event-labels #story-status {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    margin: 0;
+}
