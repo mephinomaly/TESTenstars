@@ -834,6 +834,38 @@ function clearFilters() {
     renderStoriesWithTransition();
 }
 
+// KAORU'S PICKS — RANDOM STORY GENERATOR
+
+function setupKaoruPicks(allStories) {
+    const surpriseButton = document.getElementById("kaoru-surprise");
+    const resultContainer = document.getElementById("kaoru-pick-result");
+
+    if (!surpriseButton || !resultContainer || !allStories.length) {
+        return;
+    }
+
+    let previousPick = null;
+
+    surpriseButton.addEventListener("click", () => {
+        let availableStories = allStories;
+
+        // Avoid picking the same story twice in a row.
+        if (allStories.length > 1 && previousPick) {
+            availableStories = allStories.filter(
+                story => story !== previousPick
+            );
+        }
+
+        const pickedStory = availableStories[
+            Math.floor(Math.random() * availableStories.length)
+        ];
+
+        previousPick = pickedStory;
+
+        window.location.href = pickedStory.url;
+    });
+}
+
 
 // LOAD ARCHIVE DATA
 
