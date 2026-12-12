@@ -3967,3 +3967,231 @@ main.container {
     outline-offset: 3px;
 }
 
+/* ========================================
+   STORY HOMEPAGE — THE MANOR LIBRARY
+======================================== */
+
+/* Story title and cover */
+.story-hero {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: center;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 38px auto 34px;
+    padding: 28px 34px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.story-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 2px;
+    box-shadow: 5px 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+.story-hero h1 {
+    margin: 0;
+    color: var(--accent-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+}
+
+/* Main book-directory and information layout */
+.story-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(250px, 0.85fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 28px;
+}
+
+/* Chapter directory */
+.chapters {
+    margin: 0;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+}
+
+.chapters h2 {
+    margin: 0 0 24px;
+    padding-bottom: 14px;
+    color: var(--accent-dark);
+    border-bottom: 1px solid var(--border);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.04em;
+}
+
+.chapter-group {
+    margin: 28px 0;
+}
+
+.chapter-group h3 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    color: var(--accent-dark);
+    border-bottom: 1px solid var(--border);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+}
+
+/* Individual chapter entries */
+.chapter-group a,
+.chapter-group a:visited {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 7px 0;
+    padding: 12px 15px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    border-radius: 2px;
+    color: var(--text);
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.chapter-group a:hover {
+    background: var(--surface);
+    border-color: var(--accent);
+    border-left-color: var(--accent);
+    color: var(--accent-dark);
+    transform: translateX(3px);
+}
+
+/* Character icons assigned to each chapter */
+.chapter-characters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-width: 100%;
+}
+
+.chapter-characters img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+/* Event information sidebar */
+.event-info {
+    padding: 22px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+}
+
+.event-info h2 {
+    margin-top: 0;
+    padding-bottom: 12px;
+    color: var(--accent-dark);
+    border-bottom: 1px solid var(--border);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.event-info h3 {
+    margin-top: 22px;
+    margin-bottom: 9px;
+    color: var(--accent-dark);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.event-type {
+    display: inline-block;
+    padding: 5px 11px;
+    background: var(--accent);
+    color: #493F55;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+/* Story-wide character portraits */
+.event-info .story-characters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.event-info .story-characters img {
+    width: 46px;
+    height: 46px;
+    padding: 3px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+/* Credits */
+.story-credits {
+    margin: 12px 0 16px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .story-hero {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 18px;
+        margin: 24px auto;
+        padding: 18px;
+    }
+
+    .story-hero h1 {
+        font-size: clamp(1.35rem, 6vw, 2rem);
+    }
+
+    .story-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .chapters {
+        padding: 20px 16px;
+    }
+
+    .event-info {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .story-hero {
+        grid-template-columns: 85px minmax(0, 1fr);
+        gap: 13px;
+        padding: 14px;
+    }
+}
+
