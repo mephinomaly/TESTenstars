@@ -3597,3 +3597,47 @@ main.container {
     filter: brightness(0.82) contrast(1.05) saturate(0.9);
 }
 
+/* =================================
+   SOFT ARCHIVE PAGE TRANSITION
+================================= */
+
+@keyframes archivePageFade {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#story-list .story-card {
+    animation: archivePageFade 0.45s ease both;
+}
+
+/* Stagger the cards slightly for a softer effect */
+#story-list .story-card:nth-child(2) {
+    animation-delay: 0.05s;
+}
+
+#story-list .story-card:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+#story-list .story-card:nth-child(4) {
+    animation-delay: 0.15s;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    #story-list .story-card {
+        animation: none;
+    }
+
+    :root[data-theme="dark"] .story-card img {
+        transition: none;
+    }
+}
+
