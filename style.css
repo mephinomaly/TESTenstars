@@ -4,6 +4,15 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
+.advanced-search-content .character-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px 8px;
+}
+
 /* =========================================
    01. THE MANOR — COLOUR PALETTE
 ========================================= */
@@ -3739,28 +3748,22 @@ main.container {
 }
 
 
-/* ========================================
-   ADVANCED SEARCH — COMPACT CHARACTER GRID
-======================================== */
 
-.advanced-search-content .character-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    justify-items: center;
-    align-items: center;
-    gap: 10px 6px;
-}
-
+/* ADVANCED SEARCH — SMALLER CHARACTER PORTRAITS */
 
 .advanced-search-content .character-grid {
     display: flex;
-    flex-direction: row;
     flex-wrap: wrap;
     justify-content: flex-start;
-    align-items: center;
-    gap: 10px 8px;
+    gap: 16px;
 }
 
+.advanced-search-content .character-button {
+    width: 54px;
+    height: 54px;
+    padding: 3px;
+    border-width: 2px;
+}
 
 .advanced-search-content .character-button img {
     width: 100%;
