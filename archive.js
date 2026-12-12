@@ -833,7 +833,51 @@ function clearFilters() {
     renderUndeadQuickFilters();
     renderStoriesWithTransition();
 }
+// KAORU'S PICKS — RANDOM STORY GENERATOR
 
+function setupKaoruPicks(allStories) {
+    const surpriseButton = document.getElementById("kaoru-surprise");
+    const resultContainer = document.getElementById("kaoru-pick-result");
+
+    if (!surpriseButton || !resultContainer || !allStories.length) {
+        return;
+    }
+
+    let previousPick = null;
+
+    surpriseButton.addEventListener("click", () => {
+        let availableStories = allStories;
+
+        if (allStories.length > 1 && previousPick) {
+            availableStories = allStories.filter(
+                story => story !== previousPick
+            );
+        }
+
+        const pickedStory = availableStories[
+            Math.floor(Math.random() * availableStories.length)
+        ];
+
+        previousPick = pickedStory;
+
+        resultContainer.replaceChildren();
+
+        const storyLink = document.createElement("a");
+        storyLink.href = pickedStory.url;
+        storyLink.className = "kaoru-pick-result-link";
+        storyLink.textContent = `♡ ${pickedStory.title}`;
+
+        const resultNote = makeElement(
+            "p",
+            "panel-small",
+            "A little surprise from Kaoru~"
+        );
+
+        resultContainer.append(storyLink, resultNote);
+
+        surpriseButton.textContent = "→ Surprise me again";
+    });
+}
 
 // LOAD ARCHIVE DATA
 
@@ -852,6 +896,7 @@ characters = data.characters || [];
 stories = data.stories || [];
 
 setupAdonisQuiz();
+setupKaoruPicks(stories);
 
 renderCharacters();
 
