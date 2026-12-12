@@ -1,1 +1,154 @@
 
+/* =========================================
+   ADONIS' STUDY
+========================================= */
+
+.adonis-study-page {
+    padding-top: 25px;
+    padding-bottom: 40px;
+}
+
+.adonis-study-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 220px;
+    gap: 20px;
+    align-items: start;
+}
+
+/* INTRODUCTION */
+
+.adonis-study-intro {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.adonis-study-intro h1 {
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: 0.04em;
+    margin: 15px 0;
+}
+
+.adonis-study-intro .manor-eyebrow {
+    color: var(--adonis-color, #915DA3);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+}
+
+.adonis-study-intro .manor-intro {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    line-height: 1.9;
+}
+
+/* WELCOME PANEL */
+
+.adonis-study-welcome h2 {
+    color: #915DA3;
+}
+
+.adonis-study-welcome > p:not(.character-note) {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ACTIVITY COLLECTION */
+
+.adonis-activities {
+    padding: 22px;
+}
+
+.adonis-activities .archive-heading {
+    text-align: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.adonis-activities .archive-heading h2 {
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+}
+
+.adonis-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* EMPTY COLLECTION */
+
+.adonis-activity-grid .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px 15px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--text-muted, #aaa);
+    line-height: 1.8;
+}
+
+/* SIDEBAR DETAILS */
+
+.adonis-study-layout .manor-sidebar .manor-panel h2 {
+    font-family: Georgia, serif;
+    letter-spacing: 0.04em;
+}
+
+.adonis-study-layout .manor-sidebar .manor-stat {
+    text-align: center;
+    font-size: 22px;
+    color: var(--manor-gold);
+    padding: 10px 0;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .adonis-study-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .adonis-study-layout .manor-right {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .adonis-study-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .adonis-study-layout .manor-left,
+    .adonis-study-layout .manor-right {
+        grid-column: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .adonis-study-layout .manor-main {
+        order: -1;
+    }
+
+    .adonis-study-intro {
+        padding: 20px 15px;
+    }
+
+    .adonis-study-intro h1 {
+        font-size: 25px;
+    }
+
+    .adonis-activities {
+        padding: 15px;
+    }
+
+    .adonis-activity-grid {
+        grid
