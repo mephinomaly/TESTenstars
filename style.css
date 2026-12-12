@@ -3416,3 +3416,149 @@ main.container {
         height: 96px;
     }
 }
+
+/* =================================
+   VICTORIAN LIBRARY ARCHIVE PAGINATION
+================================= */
+
+.archive-pagination {
+    position: relative;
+    margin-top: 24px;
+    padding: 20px 12px 12px;
+    border-top: 1px solid var(--manor-gold);
+    text-align: center;
+}
+
+/* Decorative divider */
+
+.archive-pagination::before {
+    content: "✦  ❧  ✦";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 12px;
+    background: var(--manor-panel);
+    color: var(--manor-gold);
+    font-size: 15px;
+    letter-spacing: 4px;
+}
+
+/* Story count */
+
+.pagination-info {
+    margin: 0 0 15px;
+    color: var(--muted);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1rem;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+/* Pagination layout */
+
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+/* Individual page tabs */
+
+.pagination-button {
+    position: relative;
+    min-width: 36px;
+    padding: 8px 11px;
+    border: 1px solid var(--manor-line);
+    border-radius: 2px;
+    background: var(--manor-panel-inner);
+    color: var(--manor-ink);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+
+.pagination-button:hover:not(:disabled) {
+    background: var(--manor-paper);
+    color: var(--manor-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Current page — velvet purple */
+
+.pagination-button.active {
+    border-color: var(--manor-gold);
+    background: var(--velvet);
+    color: #fff2d3;
+    box-shadow:
+        inset 0 0 0 1px var(--manor-gold),
+        0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Disabled arrows */
+
+.pagination-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* View all / paginated view */
+
+.pagination-all {
+    margin-right: 9px;
+    padding: 8px 15px;
+    border: 1px double var(--manor-gold);
+    background: var(--velvet);
+    color: #fff2d3;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.4px;
+}
+
+.pagination-all:hover:not(:disabled) {
+    background: var(--manor-gold);
+    color: #24172f;
+}
+
+/* Keyboard accessibility */
+
+.pagination-button:focus-visible {
+    outline: 2px solid var(--manor-gold);
+    outline-offset: 3px;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .archive-pagination {
+        padding: 18px 4px 10px;
+    }
+
+    .pagination-controls {
+        gap: 5px;
+    }
+
+    .pagination-button {
+        min-width: 32px;
+        padding: 7px 8px;
+        font-size: 0.85rem;
+    }
+
+    .pagination-all {
+        width: 100%;
+        margin: 0 0 7px;
+    }
+}
