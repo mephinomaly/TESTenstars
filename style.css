@@ -3850,10 +3850,11 @@ main.container {
     padding: 6px 2px 10px;
 }
 
+
 .advanced-search-content .agency-tab {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 9px 4px;
+    flex: 1 1 auto;
+    min-width: max-content;
+    padding: 9px 8px;
     white-space: nowrap;
     text-align: center;
     font-family: "Cormorant Garamond", Georgia, serif;
@@ -3867,6 +3868,7 @@ main.container {
     transition: background 0.2s ease, color 0.2s ease,
                 border-color 0.2s ease;
 }
+
 
 .advanced-search-content .agency-tab.active {
     background: #47266E;
