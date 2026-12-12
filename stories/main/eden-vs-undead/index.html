@@ -446,12 +446,15 @@
              </div>
             </section>
  
-            <aside class="event-info">
-                <h2>Event Information</h2>
+          <aside class="event-info" data-story-id="eden-vs-undead">
+    <h2>Event Information</h2>
 
-                <span class="event-type">MAIN STORY</span>
+    <div class="event-labels">
+        <span class="event-type">MAIN STORY</span>
+        <div id="story-status" class="story-statuses" aria-label="Translation status"></div>
+    </div>
 
-               <h3>Characters</h3>
+    <h3>Characters</h3>
 <div class="story-characters">
      <img
         src="../../../images/characters/undead/adonis.png"
@@ -695,5 +698,56 @@
 
     <script src="../../../page-transition.js"></script>
     <script src="../../../card-gallery.js"></script>
+    <script>
+async function loadStoryStatus() {
+    const eventPanel = document.querySelector(".event-info");
+    const statusContainer = document.getElementById("story-status");
+
+    if (!eventPanel || !statusContainer) return;
+
+    const storyId = eventPanel.dataset.storyId;
+
+    const statusLabels = {
+        "complete": "COMPLETED",
+        "in-progress": "IN PROGRESS",
+        "needs-proofreading": "NEEDS PROOFREADING"
+    };
+
+    try {
+        const response = await fetch("../../../data/stories.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load stories.json");
+        }
+
+        const data = await response.json();
+
+        const story = (data.stories || []).find(
+            item => item.id === storyId
+        );
+
+        if (!story || !story.statuses) return;
+
+        statusContainer.replaceChildren();
+
+        story.statuses.forEach(status => {
+            const label = statusLabels[status];
+
+            if (!label) return;
+
+            const badge = document.createElement("span");
+            badge.className = `story-status-badge status-${status}`;
+            badge.textContent = `✧ ${label}`;
+
+            statusContainer.appendChild(badge);
+        });
+
+    } catch (error) {
+        console.error("Could not load story status:", error);
+    }
+}
+
+loadStoryStatus();
+</script>
 </body>
 </html>
