@@ -956,6 +956,7 @@
     "title": "Eden VS UNDEAD",
     "type": "main",
     "image": "./images/stories/main/eden-vs-undead/mm.png",
+            "statuses": ["complete"],
     "characters": [
        "adonis",
       "kaoru",
