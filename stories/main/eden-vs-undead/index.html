@@ -735,11 +735,11 @@ async function loadStoryStatus() {
 
     if (!label) return;
 
-    const badge = document.createElement("span");
-    badge.className = `story-status-badge status-${status}`;
-    badge.textContent = label;
+   const badge = document.createElement("span");
+badge.className = "event-type";
+badge.textContent = label;
 
-    statusContainer.appendChild(badge);
+statusContainer.appendChild(badge);
 });
 
 } catch (error) {
