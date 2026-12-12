@@ -216,7 +216,17 @@ document.documentElement.dataset.theme = savedTheme || "dark";
                 </div>
 
             </section>
+              </div>
+
+        <!-- RIGHT COLUMN: THE OTHER RESIDENTS -->
+        <aside class="manor-sidebar manor-right">
+
+    <section class="manor-panel" id="latest-update">
+        <h2>✧ Latest Update</h2>
+        <div id="latest-update-content">
+            <p>Loading latest update...</p>
         </div>
+    </section>
 
     <section class="manor-panel">
         <h2>⌕ Advanced Search</h2>
@@ -240,11 +250,27 @@ document.documentElement.dataset.theme = savedTheme || "dark";
 
                 <div class="filter-row">
                     <select id="unit-filter">
-                        <!-- KEEP ALL YOUR EXISTING UNIT OPTIONS HERE -->
+                        <option value="">All units</option>
+                   <option value="fine">fine</option>
+                     <option value="trickstar">Trickstar</option>
+                     <option value="ryuseitai">RYUSEITAI</option>
+                   <option value="alkaloid">ALKALOID</option>
+                    <option value="eden">Eden</option>
+                     <option value="valkyrie">Valkyrie</option>
+                    <option value="undead">UNDEAD</option>
+                     <option value="rabits">Ra*bits</option>
+                    <option value="akatsuki">AKATSUKI</option>
+                    <option value="mellow-dear-us">MELLOW DEAR US</option>
+                     <option value="knights">Knights</option>
                     </select>
 
                     <select id="type-filter">
-                        <!-- KEEP ALL YOUR EXISTING STORY TYPE OPTIONS HERE -->
+                       <option value="">All story types</option>
+                    <option value="event">Event story</option>
+                    <option value="scout">Scout story</option>
+                    <option value="idol">Idol story</option>
+                    <option value="main">Main story</option>
+                    <option value="other">Other</option>
                     </select>
 
                     <div class="status-filter-group">
@@ -322,20 +348,7 @@ document.documentElement.dataset.theme = savedTheme || "dark";
     </div>
 
 
-    <!-- FULL-WIDTH TRANSLATION ARCHIVE -->
-    <section class="section manor-archive" id="archive">
-
-        <div class="archive-heading">
-            <h2>✧ THE TRANSLATION ARCHIVE ✧</h2>
-            <span class="result-count" id="result-count"></span>
-        </div>
-
-        <div id="story-list">
-            <div class="empty-state">Loading archive...</div>
-            
-        </div>
-
-    </section>
+ 
 
 </main>
 
