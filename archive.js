@@ -761,11 +761,9 @@ function renderStories() {
                     );
                 }
 
-                characterItem.appendChild(
-                    makeElement("span", "", character.name)
-                );
+               characterItem.title = character.name;
 
-                characterRow.appendChild(characterItem);
+characterRow.appendChild(characterItem);
             });
 
             expanded.appendChild(characterRow);
