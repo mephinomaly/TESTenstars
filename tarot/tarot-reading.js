@@ -257,3 +257,234 @@ const tarotDeck = [
 console.log("Natsume's tarot deck loaded:", tarotDeck.length, "cards");
 
 
+/* =========================================
+   TAROT READING SYSTEM
+========================================= */
+
+const tarotResults = document.getElementById("tarot-results");
+
+const spreadSettings = {
+    single: {
+        title: "A Message from Fate",
+        positions: ["Your Card"],
+        introduction: "The cards have a message for you..."
+    },
+
+    three: {
+        title: "Past, Present & Future",
+        positions: ["Your Past", "Your Present", "Your Future"],
+        introduction: "Let us see how your journey has unfolded, where you stand, and what may lie ahead..."
+    },
+
+    heart: {
+        title: "Matters of the Heart",
+        positions: ["Your Heart's Message"],
+        introduction: "Ohoho~ Let us see what the cards have to say about matters of the heart..."
+    },
+
+    guidance: {
+        title: "A Little Guidance",
+        positions: ["Your Guidance"],
+        introduction: "Perhaps the cards can offer a little wisdom..."
+    }
+};
+
+let currentSpread = null;
+
+
+/* RANDOM CARD DRAWING */
+
+function drawRandomCards(amount) {
+    const shuffledDeck = [...tarotDeck];
+
+    for (let i = shuffledDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [shuffledDeck[i], shuffledDeck[j]] =
+            [shuffledDeck[j], shuffledDeck[i]];
+    }
+
+    return shuffledDeck.slice(0, amount);
+}
+
+
+/* CREATE A TAROT CARD */
+
+function createTarotCard(card, position) {
+    const article = document.createElement("article");
+    article.className = "tarot-drawn-card";
+
+    const positionLabel = document.createElement("p");
+    positionLabel.className = "tarot-card-position";
+    positionLabel.textContent = position;
+
+    const cardStage = document.createElement("div");
+    cardStage.className = "tarot-card-stage";
+
+    const cardInner = document.createElement("div");
+    cardInner.className = "tarot-card-inner";
+
+    // Card back
+
+    const cardBack = document.createElement("div");
+    cardBack.className = "tarot-card-back";
+    cardBack.setAttribute("aria-label", "Face-down tarot card");
+
+    const backOrnament = document.createElement("span");
+    backOrnament.textContent = "✧";
+    backOrnament.setAttribute("aria-hidden", "true");
+
+    const backText = document.createElement("span");
+    backText.textContent = "THE WITCH'S DECK";
+
+    cardBack.append(backOrnament, backText);
+
+    // Card front
+
+    const cardFront = document.createElement("div");
+    cardFront.className = "tarot-card-front";
+
+    const image = document.createElement("img");
+    image.src = card.image;
+    image.alt = card.id.replaceAll("-", " ");
+    image.loading = "eager";
+
+    image.addEventListener("error", () => {
+        image.alt = "Tarot card image unavailable";
+        image.style.display = "none";
+
+        const fallback = document.createElement("span");
+        fallback.className = "tarot-image-fallback";
+        fallback.textContent = card.id.replaceAll("-", " ");
+
+        cardFront.appendChild(fallback);
+    }, { once: true });
+
+    cardFront.appendChild(image);
+
+    cardInner.append(cardBack, cardFront);
+    cardStage.appendChild(cardInner);
+
+    // Card interpretation
+
+    const reading = document.createElement("div");
+    reading.className = "tarot-card-reading";
+
+    const cardName = document.createElement("h3");
+    cardName.textContent = card.id
+        .split("-")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+
+    const cardSuit = document.createElement("p");
+    cardSuit.className = "tarot-card-suit";
+    cardSuit.textContent = card.suit
+        ? `MINOR ARCANA · ${card.suit.toUpperCase()}`
+        : "MAJOR ARCANA";
+
+    const meaningHeading = document.createElement("h4");
+    meaningHeading.textContent = "The Meaning";
+
+    const meaning = document.createElement("p");
+    meaning.textContent = card.meaning;
+
+    const natsumeHeading = document.createElement("h4");
+    natsumeHeading.textContent = "Natsume's Interpretation";
+
+    const commentary = document.createElement("p");
+    commentary.className = "tarot-natsume-comment";
+    commentary.textContent = `“${card.comment}”`;
+
+    reading.append(
+        cardName,
+        cardSuit,
+        meaningHeading,
+        meaning,
+        natsumeHeading,
+        commentary
+    );
+
+    article.append(positionLabel, cardStage, reading);
+
+    return article;
+}
+
+
+/* DISPLAY A READING */
+
+function drawTarotReading(spreadType) {
+    const settings = spreadSettings[spreadType];
+
+    if (!settings || !tarotResults) return;
+
+    currentSpread = spreadType;
+
+    const cards = drawRandomCards(settings.positions.length);
+
+    tarotResults.replaceChildren();
+
+    const heading = document.createElement("h2");
+    heading.className = "tarot-result-title";
+    heading.textContent = settings.title;
+
+    const introduction = document.createElement("p");
+    introduction.className = "tarot-result-introduction";
+    introduction.textContent = settings.introduction;
+
+    const cardContainer = document.createElement("div");
+    cardContainer.className = "tarot-drawn-cards";
+
+    const drawnCardElements = cards.map((card, index) => {
+        const cardElement = createTarotCard(
+            card,
+            settings.positions[index]
+        );
+
+        cardContainer.appendChild(cardElement);
+
+        return cardElement;
+    });
+
+    const redrawButton = document.createElement("button");
+    redrawButton.type = "button";
+    redrawButton.className = "tarot-redraw-button";
+    redrawButton.textContent = "✧ Consult Natsume Again ✧";
+    redrawButton.hidden = true;
+
+    redrawButton.addEventListener("click", () => {
+        drawTarotReading(currentSpread);
+    });
+
+    tarotResults.append(
+        heading,
+        introduction,
+        cardContainer,
+        redrawButton
+    );
+
+    // Reveal the cards one by one.
+
+    const revealDelay = 850;
+
+    drawnCardElements.forEach((cardElement, index) => {
+        window.setTimeout(() => {
+            cardElement.classList.add("is-revealed");
+        }, 500 + index * revealDelay);
+    });
+
+    window.setTimeout(() => {
+        redrawButton.hidden = false;
+    }, 500 + drawnCardElements.length * revealDelay);
+}
+
+
+/* CONNECT THE READING BUTTONS */
+
+document.querySelectorAll(".tarot-spread-button").forEach(button => {
+    button.addEventListener("click", () => {
+        const spreadType = button.dataset.spread;
+
+        drawTarotReading(spreadType);
+    });
+});
+
