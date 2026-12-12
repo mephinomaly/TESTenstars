@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Witch's Reading ☾</title>
+    <meta name="description" content="A mysterious tarot reading with Natsume Sakasaki.">
+
+    <script>
+        const savedTheme = localStorage.getItem("archive-theme");
+        document.documentElement.dataset.theme = savedTheme || "dark";
+    </script>
+
+   <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./tarot-reading.css">
+</head>
+
+<body>
+
+<header class="manor-header" id="top">
+    <div class="manor-header-inner">
+        <div class="manor-ornament" aria-hidden="true">
+            ✧ ━━━━━━━━━━━━━━━━━ ✧
+        </div>
+
+        <div class="manor-brand">
+            <span class="manor-eyebrow">THE UNDEAD MANOR</span>
+            <div class="brand">MEPHINOMALY</div>
+            <span class="manor-subtitle">
+                enstars stories translated by mephinomaly
+            </span>
+        </div>
+    </div>
+
+    <nav class="manor-nav" aria-label="Main navigation">
+        <div class="manor-nav-inner">
+            <a href="../index.html#top" class="manor-nav-link">Home</a>
+            <a href="../index.html#search" class="manor-nav-link">Search</a>
+            <a href="../index.html#latest-update" class="manor-nav-link">
+                Latest Updates
+            </a>
+
+            <button class="theme-button" id="theme-toggle" type="button">
+                ☀ Light mode
+            </button>
+        </div>
+    </nav>
+</header>
+
+
+<main class="tarot-page">
+
+    <section class="tarot-intro">
+        <p class="tarot-eyebrow">A PRIVATE CONSULTATION WITH NATSUME SAKASAKI</p>
+
+        <h1>✧ The Witch's Reading ✧</h1>
+
+        <p class="tarot-intro-text">
+            "Fufufu~ Have you come to learn what fate has in store for you?
+            Very well. Let us see what the cards reveal..."
+        </p>
+
+        <p class="tarot-instruction">
+            Choose a reading below, and allow the cards to reveal their secrets.
+        </p>
+    </section>
+
+
+    <section class="tarot-reading-area" aria-labelledby="tarot-choice-heading">
+
+        <h2 id="tarot-choice-heading">Choose Your Reading</h2>
+
+        <div class="tarot-spread-options">
+
+            <button
+                type="button"
+                class="tarot-spread-button"
+                data-spread="single">
+
+                <span class="tarot-spread-name">
+                    A Message from Fate
+                </span>
+
+                <span class="tarot-spread-description">
+                    Draw one card for a little guidance.
+                </span>
+
+                <span class="tarot-spread-count">
+                    ONE CARD
+                </span>
+            </button>
+
+
+            <button
+                type="button"
+                class="tarot-spread-button"
+                data-spread="three">
+
+                <span class="tarot-spread-name">
+                    Past, Present & Future
+                </span>
+
+                <span class="tarot-spread-description">
+                    Three cards reveal your journey.
+                </span>
+
+                <span class="tarot-spread-count">
+                    THREE CARDS
+                </span>
+            </button>
+
+
+            <button
+                type="button"
+                class="tarot-spread-button"
+                data-spread="heart">
+
+                <span class="tarot-spread-name">
+                    Matters of the Heart
+                </span>
+
+                <span class="tarot-spread-description">
+                    What do the cards say about love?
+                </span>
+
+                <span class="tarot-spread-count">
+                    ONE CARD
+                </span>
+            </button>
+
+
+            <button
+                type="button"
+                class="tarot-spread-button"
+                data-spread="guidance">
+
+                <span class="tarot-spread-name">
+                    A Little Guidance
+                </span>
+
+                <span class="tarot-spread-description">
+                    Perhaps the universe has some advice.
+                </span>
+
+                <span class="tarot-spread-count">
+                    ONE CARD
+                </span>
+            </button>
+
+        </div>
+
+
+        <div class="tarot-results" id="tarot-results" aria-live="polite">
+
+            <div class="tarot-welcome">
+                <p>✧</p>
+                <h3>The cards await...</h3>
+                <p>
+                    Select a reading above when you are ready.
+                    Natsume shall take care of the rest.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <p class="tarot-disclaimer">
+        Fortune-telling is for entertainment purposes only.
+        Natsume accepts no responsibility for the accuracy of his predictions.
+    </p>
+
+</main>
+
+
+<footer class="tarot-footer">
+    <a href="../index.html">Return to the manor</a>
+</footer>
+
+
+<script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    function updateThemeButton() {
+        const currentTheme =
+            document.documentElement.dataset.theme || "dark";
+
+        themeToggle.textContent =
+            currentTheme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme =
+            document.documentElement.dataset.theme || "dark";
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = newTheme;
+        localStorage.setItem("archive-theme", newTheme);
+
+        updateThemeButton();
+    });
+</script>
+
+<script src="../page-transition.js"></script>
+<script src="./tarot-reading.js"></script>
+
+</body>
+</html>
