@@ -1,0 +1,52 @@
+[
+  {
+    "id": "flower-scent",
+    "question": "You come across a flower that adapts its scent to lure you in. What would it smell like to you?",
+    "answers": [
+      { "text": "Vanilla", "scores": { "kaoru": 2 } },
+      { "text": "Amber", "scores": { "koga": 2 } },
+      { "text": "Patchouli", "scores": { "adonis": 2 } },
+      { "text": "Pomegranate", "scores": { "rei": 2 } }
+    ]
+  },
+  {
+    "id": "supermarket-shift",
+    "question": "You have to pick up a shift at your local supermarket. Where do you work?",
+    "answers": [
+      { "text": "Walmart", "scores": { "kaoru": 2 } },
+      { "text": "Tesco", "scores": { "koga": 2 } },
+      { "text": "7/1", "scores": { "adonis": 2 } },
+      { "text": "Woolworths", "scores": { "rei": 2 } }
+    ]
+  },
+  {
+    "id": "british-slang",
+    "question": "Pick a British slang phrase:",
+    "answers": [
+      { "text": "I'm on the pull tonight", "scores": { "kaoru": 2 } },
+      { "text": "It's like Blackpool Illuminations in here", "scores": { "koga": 2 } },
+      { "text": "You jammy sod!", "scores": { "adonis": 2 } },
+      { "text": "He's on the ol' wacky-backy", "scores": { "rei": 2 } }
+    ]
+  },
+  {
+    "id": "kanji",
+    "question": "What Japanese kanji speaks to you?",
+    "answers": [
+      { "text": "泳 or 遂", "scores": { "kaoru": 2 } },
+      { "text": "慌 or 祭", "scores": { "koga": 2 } },
+      { "text": "鏡 or 謙", "scores": { "adonis": 2 } },
+      { "text": "兆 or 憂", "scores": { "rei": 2 } }
+    ]
+  },
+  {
+    "id": "undead-lyric",
+    "question": "Pick an UNDEAD lyric:",
+    "answers": [
+      { "text": "We loud heart!", "scores": { "kaoru": 2 } },
+      { "text": "We loud shout!", "scores": { "koga": 2 } },
+      { "text": "We loud voice!", "scores": { "adonis": 2 } },
+      { "text": "We loud song!", "scores": { "rei": 2 } }
+    ]
+  }
+]
