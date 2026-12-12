@@ -1,27 +1,72 @@
+/* =========================================
+   00. MANOR TYPOGRAPHY
+========================================= */
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   01. THE MANOR — COLOUR PALETTE
+========================================= */
+
+/* Antique parchment — light theme */
 :root {
-    --bg: #F3EFFA;
-    --surface: #FFFFFF;
-    --surface-soft: #EAE3F5;
-    --text: #493F55;
-    --muted: #91849F;
-    --accent: #B9A3D6;
-    --accent-dark: #80649F;
-    --border: #DDD2EA;
-    --shadow: 0 4px 16px rgba(105, 82, 135, 0.08);
+    color-scheme: light;
+
+    --bg: #E9DFCD;
+    --surface: #F5EDDF;
+    --surface-soft: #E4D6C0;
+
+    --text: #33283A;
+    --muted: #796D75;
+
+    --accent: #915DA3;
+    --accent-dark: #64368F;
+
+    --border: #BDAA91;
+    --shadow: 0 5px 20px rgba(48, 30, 43, 0.12);
+
+    --gold: #A9874E;
+    --gold-light: #D2B77F;
+    --velvet: #47266E;
+    --wood: #49352F;
+
+    /* UNDEAD character colours */
+    --adonis: #915DA3;
+    --kaoru: #FDD35C;
+    --koga: #C9CACA;
+    --rei: #47266E;
+    --undead: #64368F;
 }
 
+/* Candlelit gothic — dark theme */
 :root[data-theme="dark"] {
-    --bg: #211c22;
-    --surface: #2c252e;
-    --surface-soft: #382c37;
-    --text: #f0e3eb;
-    --muted: #b9a5b2;
-    --accent: #d99eaf;
-    --accent-dark: #e8afc1;
-    --border: #493a48;
-    --shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    color-scheme: dark;
+
+    --bg: #17121B;
+    --surface: #241B2B;
+    --surface-soft: #33263D;
+
+    --text: #EEE5D8;
+    --muted: #B9A9B8;
+
+    --accent: #B58AC7;
+    --accent-dark: #D0ACDE;
+
+    --border: #59465F;
+    --shadow: 0 5px 24px rgba(0, 0, 0, 0.35);
+
+    --gold: #C6A365;
+    --gold-light: #E0C58D;
+    --velvet: #47266E;
+    --wood: #30221F;
+
+    --adonis: #B58AC7;
+    --kaoru: #FDDC79;
+    --koga: #D7D9D9;
+    --rei: #A98ACD;
+    --undead: #B58AC7;
 }
+
 
 * {
     box-sizing: border-box;
@@ -31,9 +76,24 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "Trebuchet MS", Arial, sans-serif;
+   font-family: "Source Sans 3", sans-serif;
     line-height: 1.6;
     transition: background 0.2s, color 0.2s;
+}
+/* Elegant archival headings */
+h1,
+h2,
+h3,
+h4,
+.brand {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+}
+
+/* Book-like reading text */
+p,
+.story-description {
+    font-family: "Lora", Georgia, serif;
 }
 
 .container {
