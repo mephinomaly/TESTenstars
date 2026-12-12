@@ -3562,3 +3562,24 @@ main.container {
         margin: 0 0 7px;
     }
 }
+/* PAGINATION TEXT VISIBILITY FIX */
+
+.pagination-button {
+    color: var(--text);
+}
+
+.pagination-button:hover:not(:disabled) {
+    color: var(--manor-gold);
+}
+
+.pagination-button.active {
+    color: #fff2d3;
+}
+
+.pagination-all {
+    color: #fff2d3;
+}
+
+.pagination-all:hover:not(:disabled) {
+    color: #24172f;
+}
