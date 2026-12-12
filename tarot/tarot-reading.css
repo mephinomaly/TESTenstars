@@ -464,4 +464,28 @@
     border-color: #64368F;
 }
 
+/* UNDEAD CHARACTER INTERPRETATIONS */
+
+.tarot-character-comment {
+    color: var(--text) !important;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.tarot-card-reading h4 {
+    margin-top: 17px;
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tarot-result-title {
+    line-height: 1.4;
+}
+
 
