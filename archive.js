@@ -860,17 +860,7 @@ function setupKaoruPicks(allStories) {
 
         previousPick = pickedStory;
 
-        resultContainer.replaceChildren();
-
-        const storyLink = document.createElement("a");
-        storyLink.href = pickedStory.url;
-        storyLink.className = "kaoru-pick-result-link";
-        storyLink.textContent = `♡ ${pickedStory.title}`;
-
-        const resultNote = makeElement(
-            "p",
-            "panel-small",
-            "A little surprise from Kaoru~"
+       window.location.href = pickedStory.url;
         );
 
         resultContainer.append(storyLink, resultNote);
