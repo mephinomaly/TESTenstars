@@ -4552,3 +4552,98 @@ main.container {
 #story-status {
     display: contents;
 }
+/* STORY DIRECTORY — THEME COLOURS */
+
+:root {
+    --story-panel: #211B29;
+    --story-panel-inner: #30263A;
+    --story-panel-text: #E9DFEC;
+    --story-panel-heading: #E3C78F;
+    --story-panel-accent: #D6B879;
+    --story-panel-border: #9A7A43;
+}
+
+:root[data-theme="light"] {
+    --story-panel: #F1EAF0;
+    --story-panel-inner: #E7DCE8;
+    --story-panel-text: #382B3D;
+    --story-panel-heading: #654477;
+    --story-panel-accent: #805C8E;
+    --story-panel-border: #B69A70;
+}
+/* APPLY THEME COLOURS TO STORY PANELS */
+
+.chapters,
+.event-info {
+    background: var(--story-panel);
+    color: var(--story-panel-text);
+    border-color: var(--story-panel-border);
+}
+
+.chapters {
+    box-shadow:
+        inset 0 0 0 4px var(--story-panel),
+        inset 0 0 0 5px rgba(154, 122, 67, 0.35),
+        0 5px 16px rgba(0, 0, 0, 0.15);
+}
+
+.event-info {
+    box-shadow:
+        inset 0 0 0 4px var(--story-panel),
+        inset 0 0 0 5px rgba(154, 122, 67, 0.35),
+        0 5px 16px rgba(0, 0, 0, 0.15);
+}
+
+.chapters h2,
+.event-info h2 {
+    color: var(--story-panel-heading);
+}
+
+.chapter-group h3,
+.event-info h3 {
+    color: var(--story-panel-accent);
+}
+
+.chapter-group a,
+.chapter-group a:visited {
+    background: var(--story-panel-inner);
+    color: var(--story-panel-text);
+    border-color: var(--story-panel-border);
+}
+
+.chapter-group a:hover {
+    background: var(--story-panel);
+    color: var(--story-panel-heading);
+    border-color: var(--story-panel-heading);
+}
+
+.event-info p,
+.event-info .story-credits p {
+    color: var(--story-panel-text);
+}
+
+.event-info strong {
+    color: var(--story-panel-heading);
+}
+
+.event-info .story-characters img {
+    background: var(--story-panel-inner);
+    border-color: var(--story-panel-border);
+}
+
+.story-credits {
+    background: var(--story-panel-inner);
+    border-color: var(--story-panel-border);
+}
+
+.card-cgs {
+    border-top-color: var(--story-panel-border);
+}
+
+.card-cgs summary {
+    color: var(--story-panel-heading);
+}
+
+.card-cg-pair a {
+    color: var(--story-panel-text);
+}
