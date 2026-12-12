@@ -2159,5 +2159,154 @@ body.page-leaving {
     }
 }
 
+/* =========================================
+   02. THE MANOR — MAIN MASTHEAD
+========================================= */
+
+.manor-header {
+    position: relative;
+    padding: 30px 20px 26px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(145, 93, 163, 0.13),
+            transparent 70%
+        ),
+        var(--surface);
+    border-bottom: 3px double var(--gold);
+    box-shadow: 0 5px 22px var(--shadow);
+}
+
+.manor-header-inner {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.manor-ornament {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    opacity: 0.9;
+}
+
+.manor-brand {
+    padding: 17px 10px;
+}
+
+.manor-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--gold);
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.manor-header .brand {
+    color: var(--accent-dark);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(38px, 7vw, 66px);
+    font-weight: 600;
+    letter-spacing: 7px;
+    line-height: 1.1;
+    text-shadow: 1px 2px 0 var(--shadow);
+}
+
+.manor-subtitle {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-family: "Lora", Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.manor-header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.manor-motto {
+    color: var(--muted);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.manor-header .theme-button {
+    flex-shrink: 0;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--accent-dark);
+    padding: 8px 14px;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.manor-header .theme-button:hover {
+    background: var(--velvet);
+    border-color: var(--gold-light);
+    color: #F5EDDF;
+}
+
+.manor-ornament-bottom {
+    margin-top: 17px;
+}
+
+/* Dark manor atmosphere */
+:root[data-theme="dark"] .manor-header {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(100, 54, 143, 0.22),
+            transparent 70%
+        ),
+        var(--surface);
+}
+
+/* Mobile masthead */
+@media (max-width: 600px) {
+    .manor-header {
+        padding: 22px 15px;
+    }
+
+    .manor-header .brand {
+        font-size: clamp(32px, 10vw, 46px);
+        letter-spacing: 4px;
+    }
+
+    .manor-eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .manor-subtitle {
+        font-size: 11px;
+    }
+
+    .manor-header-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .manor-motto {
+        text-align: center;
+    }
+
+    .manor-ornament {
+        letter-spacing: 2px;
+    }
+}
+
+
 
 
