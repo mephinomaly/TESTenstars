@@ -1014,4 +1014,55 @@ body.page-leaving {
 .accent-undead {
     border-color: var(--undead-purple);
 }
+/* ========================================
+   GOTHIC ARCHIVE — HEADER
+   ======================================== */
 
+.gothic-header {
+    background: var(--archive-panel);
+    border-bottom: 3px solid var(--undead-purple);
+    box-shadow: 0 4px 16px var(--archive-shadow);
+    padding-bottom: 2rem;
+}
+
+.brand {
+    color: var(--adonis-purple);
+    font-weight: bold;
+    letter-spacing: 0.15em;
+}
+
+.brand-ornament {
+    color: var(--archive-gold);
+    margin: 0 0.4rem;
+}
+
+.header-title {
+    text-align: center;
+    padding: 2rem 1rem 0;
+}
+
+.header-subtitle {
+    color: var(--adonis-purple);
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.header-title h1 {
+    color: var(--archive-text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin: 0.5rem 0;
+    text-shadow: 0 0 12px var(--undead-purple);
+}
+
+.header-description {
+    color: var(--archive-text-muted);
+    font-style: italic;
+}
+
+.header-divider {
+    color: var(--archive-gold);
+    margin-top: 1.5rem;
+    letter-spacing: 0.15em;
+}
