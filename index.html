@@ -1021,18 +1021,39 @@ body.page-leaving {
                      <option value="knights">Knights</option>
                 </select>
 
-                <select id="type-filter" aria-label="Filter by story type">
-                    <option value="">All story types</option>
-                    <option value="event">Event story</option>
-                    <option value="scout">Scout story</option>
-                    <option value="idol">Idol story</option>
-                    <option value="main">Main story</option>
-                    <option value="other">Other</option>
-                </select>
+               
+<select id="type-filter" aria-label="Filter by story type">
+    <option value="">All story types</option>
+    <option value="event">Event story</option>
+    <option value="scout">Scout story</option>
+    <option value="idol">Idol story</option>
+    <option value="main">Main story</option>
+    <option value="other">Other</option>
+</select>
 
-                <button class="clear-button" id="clear-filters" type="button">
-                    Clear filters
-                </button>
+<div class="status-filter-group">
+    <span class="status-filter-heading">Translation status</span>
+
+    <label>
+        <input type="checkbox" class="status-filter" value="complete">
+        Complete
+    </label>
+
+    <label>
+        <input type="checkbox" class="status-filter" value="in-progress">
+        In progress
+    </label>
+
+    <label>
+        <input type="checkbox" class="status-filter" value="needs-proofreading">
+        Needs proofreading
+    </label>
+</div>
+
+<button class="clear-button" id="clear-filters" type="button">
+    Clear filters
+</button>
+
             </div>
              
 <div class="status-filter-group">
