@@ -1,1 +1,353 @@
+/* =========================================
+   UNDEAD PERSONALITY QUIZ
+   Gothic manor styling
+========================================= */
 
+.personality-quiz-page {
+    width: min(900px, 92%);
+    margin: 45px auto;
+    padding: 20px 0 60px;
+}
+
+.personality-quiz-container {
+    width: 100%;
+}
+
+.personality-quiz-panel {
+    position: relative;
+    padding: clamp(25px, 5vw, 55px);
+    border: 1px solid rgba(170, 139, 82, 0.65);
+    border-radius: 4px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(38, 24, 48, 0.97),
+            rgba(20, 15, 29, 0.98)
+        );
+    box-shadow:
+        0 0 0 5px rgba(71, 38, 110, 0.12),
+        0 12px 35px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+/* ORNAMENTS */
+
+.quiz-ornament {
+    color: #b49a60;
+    font-family: Georgia, serif;
+    letter-spacing: 0.2em;
+    margin: 18px 0;
+}
+
+/* INTRO */
+
+.quiz-eyebrow {
+    color: #b49a60;
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.personality-quiz-panel h1 {
+    color: #b49a60;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 5vw, 43px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin: 20px 0;
+    text-shadow: 0 0 12px rgba(180, 154, 96, 0.15);
+}
+
+.personality-quiz-panel h2 {
+    color: #d8c9e3;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: normal;
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+.quiz-intro-text {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #d2c8d8;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.quiz-question-count {
+    color: #a99bb7;
+    font-size: 0.9rem;
+    margin: 25px 0;
+}
+
+/* BUTTONS */
+
+.quiz-button {
+    display: inline-block;
+    margin: 20px auto 10px;
+    padding: 13px 28px;
+    border: 1px solid #b49a60;
+    border-radius: 3px;
+    background: #47266e;
+    color: #f0e5d0;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.quiz-button:hover:not(:disabled) {
+    background: #64368f;
+    color: #fff8e9;
+    box-shadow: 0 0 15px rgba(180, 154, 96, 0.2);
+    transform: translateY(-2px);
+}
+
+.quiz-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* PROGRESS BAR */
+
+.quiz-progress-wrapper {
+    margin-bottom: 30px;
+}
+
+.quiz-progress-text {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: #b49a60;
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+}
+
+.quiz-progress-bar {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(180, 154, 96, 0.4);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+#quiz-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #915da3;
+    transition: width 0.35s ease;
+}
+
+/* ANSWER CHOICES */
+
+.quiz-answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 30px 0;
+}
+
+.quiz-answer {
+    min-height: 75px;
+    padding: 18px;
+    border: 1px solid rgba(180, 154, 96, 0.45);
+    border-radius: 3px;
+    background: rgba(71, 38, 110, 0.22);
+    color: #e5dce9;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.quiz-answer:hover {
+    border-color: #b49a60;
+    background: rgba(100, 54, 143, 0.4);
+    transform: translateY(-2px);
+}
+
+.quiz-answer.selected {
+    border-color: #b49a60;
+    background: rgba(100, 54, 143, 0.65);
+    color: #fff8e9;
+    box-shadow: inset 0 0 0 1px rgba(180, 154, 96, 0.25);
+}
+
+.quiz-selection-message {
+    color: #a99bb7;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* RESULTS */
+
+#quiz-result-character {
+    color: #915da3;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 6vw, 55px);
+    font-weight: normal;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 15px rgba(145, 93, 163, 0.25);
+}
+
+.quiz-result-description {
+    max-width: 600px;
+    margin: 25px auto;
+    color: #d2c8d8;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.quiz-result-flavor {
+    color: #b49a60;
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.quiz-back-link {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    color: #b49a60;
+    font-family: Georgia, serif;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.quiz-back-link:hover {
+    color: #e5d2a0;
+    text-decoration: underline;
+}
+
+/* ERROR */
+
+#quiz-error-message {
+    color: #d2c8d8;
+    line-height: 1.8;
+}
+
+/* LIGHT THEME */
+
+body.light-theme .personality-quiz-panel {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(246, 237, 222, 0.98),
+            rgba(232, 219, 204, 0.98)
+        );
+    border-color: rgba(100, 54, 143, 0.45);
+    box-shadow:
+        0 0 0 5px rgba(100, 54, 143, 0.08),
+        0 12px 30px rgba(50, 30, 40, 0.12);
+}
+
+body.light-theme .personality-quiz-panel h1 {
+    color: #47266e;
+}
+
+body.light-theme .personality-quiz-panel h2 {
+    color: #64368f;
+}
+
+body.light-theme .quiz-intro-text,
+body.light-theme .quiz-result-description {
+    color: #49394f;
+}
+
+body.light-theme .quiz-eyebrow,
+body.light-theme .quiz-ornament,
+body.light-theme .quiz-progress-text,
+body.light-theme .quiz-result-flavor {
+    color: #79552c;
+}
+
+body.light-theme .quiz-question-count,
+body.light-theme .quiz-selection-message {
+    color: #6c5b72;
+}
+
+body.light-theme .quiz-answer {
+    background: rgba(145, 93, 163, 0.08);
+    color: #392747;
+    border-color: rgba(100, 54, 143, 0.35);
+}
+
+body.light-theme .quiz-answer:hover {
+    background: rgba(145, 93, 163, 0.18);
+    border-color: #64368f;
+}
+
+body.light-theme .quiz-answer.selected {
+    background: rgba(145, 93, 163, 0.25);
+    border-color: #64368f;
+    color: #2c183b;
+}
+
+body.light-theme .quiz-back-link {
+    color: #64368f;
+}
+
+body.light-theme #quiz-error-message {
+    color: #49394f;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .personality-quiz-page {
+        width: 94%;
+        margin: 25px auto;
+        padding: 10px 0 35px;
+    }
+
+    .personality-quiz-panel {
+        padding: 25px 18px;
+    }
+
+    .quiz-answers {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        margin: 22px 0;
+    }
+
+    .quiz-answer {
+        min-height: 60px;
+        padding: 14px;
+    }
+
+    .quiz-progress-wrapper {
+        margin-bottom: 20px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .quiz-button,
+    .quiz-answer,
+    #quiz-progress-fill {
+        transition: none;
+    }
+
+    .quiz-button:hover:not(:disabled),
+    .quiz-answer:hover {
+        transform: none;
+    }
+}
