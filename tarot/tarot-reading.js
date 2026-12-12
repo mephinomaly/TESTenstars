@@ -221,13 +221,14 @@ const minorArcana = Object.entries(minorSuitData).flatMap(
 
 /* COMBINE BOTH PARTS OF THE DECK */
 
-const tarotDeck = [
-    ...majorArcana,
-    ...minorArcana
-].map(card => ({
+
+const tarotDeck = majorArcana.map(card => ({
     ...card,
     image: `../images/tarot/${card.id}.jpg`
 }));
+
+console.log("UNDEAD tarot deck loaded:", tarotDeck.length, "cards");
+
 
 
 /* CHECK THE DECK */
@@ -235,39 +236,43 @@ const tarotDeck = [
 console.log("Natsume's tarot deck loaded:", tarotDeck.length, "cards");
 
 
+
 /* =========================================
-   TAROT READING SYSTEM
+   UNDEAD TAROT READING SYSTEM
 ========================================= */
 
 const tarotResults = document.getElementById("tarot-results");
 
-const spreadSettings = {
-    single: {
-        title: "A Message from Fate",
-        positions: ["Your Card"],
-        introduction: "The cards have a message for you..."
-    },
-
-    three: {
-        title: "Past, Present & Future",
-        positions: ["Your Past", "Your Present", "Your Future"],
-        introduction: "Let us see how your journey has unfolded, where you stand, and what may lie ahead..."
-    },
-
-    heart: {
+const readers = {
+    kaoru: {
+        name: "Kaoru",
         title: "Matters of the Heart",
-        positions: ["Your Heart's Message"],
-        introduction: "Ohoho~ Let us see what the cards have to say about matters of the heart..."
+        readingType: "love",
+        introduction: "Hehe~ Leave matters of the heart to me. Let's see what the cards have to say about your love life!"
     },
 
-    guidance: {
-        title: "A Little Guidance",
-        positions: ["Your Guidance"],
-        introduction: "Perhaps the cards can offer a little wisdom..."
+    adonis: {
+        name: "Adonis",
+        title: "General Life",
+        readingType: "general",
+        introduction: "I will do my best to interpret the cards for you. I hope they can offer you some encouragement."
+    },
+
+    koga: {
+        name: "Koga",
+        title: "Career & Ambitions",
+        readingType: "career",
+        introduction: "OI! Let's see what these cards have to say about your future. Don't expect me to sugarcoat anything!"
+    },
+
+    rei: {
+        name: "Rei",
+        title: "Past, Present & Future",
+        readingType: "timeline",
+        positions: ["Your Past", "Your Present", "Your Future"],
+        introduction: "Fufufu... Let us take a little journey through time, shall we? The cards may reveal more than you expect."
     }
 };
-
-let currentSpread = null;
 
 
 /* RANDOM CARD DRAWING */
@@ -288,7 +293,7 @@ function drawRandomCards(amount) {
 
 /* CREATE A TAROT CARD */
 
-function createTarotCard(card, position) {
+function createTarotCard(card, position, readingType) {
     const article = document.createElement("article");
     article.className = "tarot-drawn-card";
 
@@ -313,7 +318,7 @@ function createTarotCard(card, position) {
     backOrnament.setAttribute("aria-hidden", "true");
 
     const backText = document.createElement("span");
-    backText.textContent = "THE WITCH'S DECK";
+    backText.textContent = "THE UNDEAD DECK";
 
     cardBack.append(backOrnament, backText);
 
@@ -343,7 +348,7 @@ function createTarotCard(card, position) {
     cardInner.append(cardBack, cardFront);
     cardStage.appendChild(cardInner);
 
-    // Card interpretation
+    // Character interpretation
 
     const reading = document.createElement("div");
     reading.className = "tarot-card-reading";
@@ -354,32 +359,21 @@ function createTarotCard(card, position) {
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
         .join(" ");
 
-    const cardSuit = document.createElement("p");
-    cardSuit.className = "tarot-card-suit";
-    cardSuit.textContent = card.suit
-        ? `MINOR ARCANA · ${card.suit.toUpperCase()}`
-        : "MAJOR ARCANA";
+    const interpretationHeading = document.createElement("h4");
+    interpretationHeading.textContent = "Their Interpretation";
 
-    const meaningHeading = document.createElement("h4");
-    meaningHeading.textContent = "The Meaning";
+    const interpretation = document.createElement("p");
+    interpretation.className = "tarot-character-comment";
 
-    const meaning = document.createElement("p");
-    meaning.textContent = card.meaning;
+    const characterMessage = card.readings?.[readingType];
 
-    const natsumeHeading = document.createElement("h4");
-    natsumeHeading.textContent = "Natsume's Interpretation";
-
-    const commentary = document.createElement("p");
-    commentary.className = "tarot-natsume-comment";
-    commentary.textContent = `“${card.comment}”`;
+    interpretation.textContent = characterMessage ||
+        "This card's message is still being prepared. Perhaps the stars have decided to keep this one a secret for now...";
 
     reading.append(
         cardName,
-        cardSuit,
-        meaningHeading,
-        meaning,
-        natsumeHeading,
-        commentary
+        interpretationHeading,
+        interpretation
     );
 
     article.append(positionLabel, cardStage, reading);
@@ -390,32 +384,44 @@ function createTarotCard(card, position) {
 
 /* DISPLAY A READING */
 
-function drawTarotReading(spreadType) {
-    const settings = spreadSettings[spreadType];
+function drawTarotReading(readerId) {
+    const reader = readers[readerId];
 
-    if (!settings || !tarotResults) return;
+    if (!reader || !tarotResults || !tarotDeck.length) {
+        return;
+    }
 
-    currentSpread = spreadType;
+    currentReader = readerId;
 
-    const cards = drawRandomCards(settings.positions.length);
+    const cardCount = readerId === "rei" ? 3 : 1;
+    const cards = drawRandomCards(cardCount);
 
     tarotResults.replaceChildren();
 
     const heading = document.createElement("h2");
     heading.className = "tarot-result-title";
-    heading.textContent = settings.title;
+    heading.textContent = `${reader.name} — ${reader.title}`;
 
     const introduction = document.createElement("p");
     introduction.className = "tarot-result-introduction";
-    introduction.textContent = settings.introduction;
+    introduction.textContent = reader.introduction;
 
     const cardContainer = document.createElement("div");
     cardContainer.className = "tarot-drawn-cards";
 
+    const positions = readerId === "rei"
+        ? reader.positions
+        : ["Your Card"];
+
+    const readingType = readerId === "rei"
+        ? ["past", "present", "future"]
+        : [reader.readingType];
+
     const drawnCardElements = cards.map((card, index) => {
         const cardElement = createTarotCard(
             card,
-            settings.positions[index]
+            positions[index],
+            readingType[index]
         );
 
         cardContainer.appendChild(cardElement);
@@ -426,11 +432,11 @@ function drawTarotReading(spreadType) {
     const redrawButton = document.createElement("button");
     redrawButton.type = "button";
     redrawButton.className = "tarot-redraw-button";
-    redrawButton.textContent = "✧ Consult Natsume Again ✧";
+    redrawButton.textContent = "✧ Ask Again ✧";
     redrawButton.hidden = true;
 
     redrawButton.addEventListener("click", () => {
-        drawTarotReading(currentSpread);
+        drawTarotReading(currentReader);
     });
 
     tarotResults.append(
@@ -440,7 +446,7 @@ function drawTarotReading(spreadType) {
         redrawButton
     );
 
-    // Reveal the cards one by one.
+    // Reveal cards one by one.
 
     const revealDelay = 850;
 
@@ -456,13 +462,12 @@ function drawTarotReading(spreadType) {
 }
 
 
-/* CONNECT THE READING BUTTONS */
+/* CONNECT THE FOUR UNDEAD READERS */
+
+let currentReader = null;
 
 document.querySelectorAll(".tarot-spread-button").forEach(button => {
     button.addEventListener("click", () => {
-        const spreadType = button.dataset.spread;
-
-        drawTarotReading(spreadType);
+        drawTarotReading(button.dataset.reader);
     });
 });
-
