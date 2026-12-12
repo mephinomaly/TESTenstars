@@ -2307,66 +2307,89 @@ body.page-leaving {
     }
 }
 
+
 /* ========================================
-   MANOR NAVIGATION
+   MIDNIGHT MANOR — RETRO NAVIGATION
 ======================================== */
 
 .manor-nav {
     position: relative;
     z-index: 10;
-    width: 100%;
+    margin: 12px auto;
+    padding: 9px;
     background: var(--surface);
-    border-top: 1px solid var(--gold);
-    border-bottom: 2px solid var(--gold);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 3px double var(--gold);
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(100, 54, 143, 0.25);
 }
 
 .manor-nav-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 12px 28px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 38px;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-.manor-nav-link {
-    position: relative;
+.manor-nav-link,
+.manor-nav .theme-button {
+    display: inline-block;
+    padding: 8px 14px;
+
+    border: 2px outset var(--gold);
+    border-radius: 0;
+    background: linear-gradient(
+        135deg,
+        var(--surface-soft),
+        var(--surface)
+    );
+
     color: var(--text);
-    font-family: "Cormorant Garamond", serif;
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
     letter-spacing: 0.08em;
     text-decoration: none;
     text-transform: uppercase;
 
-    transition: color 0.25s ease;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
 }
 
-.manor-nav-link:hover {
-    color: var(--accent);
-}
-
-.manor-nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -5px;
-    width: 0;
-    height: 1px;
+.manor-nav-link:hover,
+.manor-nav .theme-button:hover {
     background: var(--gold);
-    transition: width 0.25s ease;
+    color: #2c1838;
+    transform: translateY(-2px);
 }
 
-.manor-nav-link:hover::after {
-    width: 100%;
+.manor-nav-link:active,
+.manor-nav .theme-button:active {
+    border-style: inset;
+    transform: translateY(1px);
 }
 
 .manor-nav .theme-button {
-    margin-left: auto;
-    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+/* ========================================
+   SUBTLE OLD-INTERNET BACKGROUND TEXTURE
+======================================== */
+
+body {
+    background-color: var(--bg);
+    background-image: radial-gradient(
+        rgba(145, 93, 163, 0.13) 1px,
+        transparent 1px
+    );
+    background-size: 13px 13px;
 }
 
 /* ========================================
@@ -2374,30 +2397,31 @@ body.page-leaving {
 ======================================== */
 
 @media (max-width: 700px) {
+    .manor-nav {
+        padding: 7px;
+        margin: 10px auto;
+    }
+
     .manor-nav-inner {
         justify-content: flex-start;
-        gap: 24px;
-        padding: 12px 18px;
-
+        flex-wrap: nowrap;
         overflow-x: auto;
         overflow-y: hidden;
-        white-space: nowrap;
-
+        padding-bottom: 4px;
         scrollbar-width: thin;
         scrollbar-color: var(--gold) transparent;
     }
 
-    .manor-nav-link {
-        font-size: 1rem;
+    .manor-nav-link,
+    .manor-nav .theme-button {
         flex-shrink: 0;
+        padding: 7px 10px;
+        font-size: 11px;
     }
 
     .manor-nav .theme-button {
         margin-left: 0;
-        flex-shrink: 0;
     }
 }
-
-
 
 
