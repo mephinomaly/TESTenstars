@@ -730,21 +730,21 @@ async function loadStoryStatus() {
 
         statusContainer.replaceChildren();
 
-        story.statuses.forEach(status => {
-            const label = statusLabels[status];
+     story.statuses.forEach(status => {
+    const label = statusLabels[status];
 
-            if (!label) return;
+    if (!label) return;
 
-            const badge = document.createElement("span");
-            badge.className = `story-status-badge status-${status}`;
-            badge.textContent = `✧ ${label}`;
+    const badge = document.createElement("span");
+    badge.className = `story-status-badge status-${status}`;
+    badge.textContent = label;
 
-            statusContainer.appendChild(badge);
-        });
+    statusContainer.appendChild(badge);
+});
 
-    } catch (error) {
-        console.error("Could not load story status:", error);
-    }
+} catch (error) {
+    console.error("Could not load story status:", error);
+}
 }
 
 loadStoryStatus();
