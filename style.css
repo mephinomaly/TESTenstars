@@ -3955,9 +3955,7 @@ main.container {
         background 0.2s ease;
 }
 
-.adonis-quiz-start::after {
-    content: " →";
-}
+
 
 .adonis-quiz-start:hover {
     color: var(--manor-gold);
