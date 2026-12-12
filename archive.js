@@ -10,7 +10,11 @@ const agencyTabs = document.getElementById("agency-tabs");
 const agencyHeading = document.getElementById("agency-heading");
 const undeadQuickGrid = document.getElementById("undead-quick-grid");
 const latestUpdateContent = document.getElementById("latest-update-content");
+const archivePagination = document.getElementById("archive-pagination");
 
+const STORIES_PER_PAGE = 8;
+let currentPage = 1;
+let showAllStories = false;
 let characters = [];
 let stories = [];
 let selectedCharacters = [];
