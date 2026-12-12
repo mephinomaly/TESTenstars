@@ -2606,10 +2606,12 @@ body {
 
 .manor-layout {
     display: grid;
-    grid-template-columns: 210px minmax(0, 1fr) 220px;
-    gap: 14px;
+    grid-template-columns: 245px minmax(0, 1fr) 245px;
+    gap: 22px;
     align-items: start;
-    margin: 18px 0;
+    width: 100%;
+    max-width: 1500px;
+    margin: 22px auto;
 }
 
 .manor-sidebar,
@@ -2620,15 +2622,14 @@ body {
 .manor-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 16px;
 }
 
 .manor-main {
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 16px;
 }
-
 
 /* ==================================================
    GOTHIC SIDE PANELS
