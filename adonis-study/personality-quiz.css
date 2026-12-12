@@ -648,7 +648,7 @@ html[data-theme="light"] .manor-header .theme-button {
    18. RESPONSIVE DESIGN — TABLETS
 ========================================================= */
 
-
+@media (max-width: 1050px) {
 
     .personality-quiz-page {
         padding: 50px 25px;
@@ -659,7 +659,6 @@ html[data-theme="light"] .manor-header .theme-button {
     }
 
 }
-
 
 /* =========================================================
    19. RESPONSIVE DESIGN — MOBILE
