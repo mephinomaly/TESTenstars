@@ -3751,13 +3751,16 @@ main.container {
     gap: 10px 6px;
 }
 
-.advanced-search-content .character-button {
-    box-sizing: border-box;
-    width: 58px;
-    height: 58px;
-    padding: 3px;
-    border-width: 2px;
+
+.advanced-search-content .character-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px 8px;
 }
+
 
 .advanced-search-content .character-button img {
     width: 100%;
