@@ -4478,4 +4478,25 @@ main.container {
     color: #E6B8A8;
     border-color: #A97870;
 }
+.event-labels {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
+.story-statuses {
+    display: flex;
+    align-items: center;
+}
+
+.story-status-badge {
+    background: #49345C !important;
+    color: #F0D9A5 !important;
+    border: 1px solid #B18B4D !important;
+    border-radius: 2px !important;
+    padding: 5px 10px !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    line-height: normal !important;
+}
