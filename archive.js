@@ -1,5 +1,4 @@
 
-
 const characterGrid = document.getElementById("character-grid");
 const storyList = document.getElementById("story-list");
 const searchInput = document.getElementById("search");
@@ -13,8 +12,10 @@ const latestUpdateContent = document.getElementById("latest-update-content");
 const archivePagination = document.getElementById("archive-pagination");
 
 const STORIES_PER_PAGE = 8;
+
 let currentPage = 1;
 let showAllStories = false;
+
 let characters = [];
 let stories = [];
 let selectedCharacters = [];
@@ -26,7 +27,6 @@ const statusLabels = {
     "in-progress": "In progress",
     "needs-proofreading": "Needs proofreading"
 };
-
 
 const agencies = [
     { id: "starmaker", name: "STARMAKER PRODUCTION" },
@@ -50,6 +50,9 @@ function makeElement(tag, className, text) {
     return element;
 }
 
+
+// UNDEAD QUICK FILTERS
+
 function renderUndeadQuickFilters() {
     undeadQuickGrid.replaceChildren();
 
@@ -58,10 +61,7 @@ function renderUndeadQuickFilters() {
     );
 
     undeadCharacters.forEach(character => {
-        const button = makeElement(
-            "button",
-            "quick-character-button"
-        );
+        const button = makeElement("button", "quick-character-button");
 
         button.type = "button";
 
@@ -126,17 +126,21 @@ function renderUndeadQuickFilters() {
         undeadQuickGrid.appendChild(button);
     });
 }
+
+
+// LATEST UPDATE
+
 function renderLatestUpdate() {
     latestUpdateContent.replaceChildren();
 
     const latestStory = stories
         .filter(story => story.latestChapter && story.latestChapter.dateAdded)
-       .sort((a, b) =>
-    new Date(b.latestChapter.dateAdded) -
-    new Date(a.latestChapter.dateAdded) ||
-    new Date(b.dateAdded) -
-    new Date(a.dateAdded)
-)[0];
+        .sort((a, b) =>
+            new Date(b.latestChapter.dateAdded) -
+            new Date(a.latestChapter.dateAdded) ||
+            new Date(b.dateAdded) -
+            new Date(a.dateAdded)
+        )[0];
 
     if (!latestStory) {
         latestUpdateContent.textContent = "No updates available yet ✧";
@@ -194,6 +198,10 @@ function renderLatestUpdate() {
 
     latestUpdateContent.appendChild(layout);
 }
+
+
+// CHARACTER DIRECTORY
+
 function renderCharacters() {
     characterGrid.replaceChildren();
     agencyTabs.replaceChildren();
@@ -201,7 +209,6 @@ function renderCharacters() {
     const agency = agencies.find(item => item.id === currentAgency);
 
     agencyHeading.textContent = agency ? agency.name : "";
-
 
     agencies.forEach(item => {
         const button = makeElement(
@@ -214,89 +221,70 @@ function renderCharacters() {
         button.classList.toggle("active", item.id === currentAgency);
         button.setAttribute("aria-pressed", item.id === currentAgency);
 
-       button.addEventListener("click", () => {
-    if (currentAgency === item.id) return;
+        button.addEventListener("click", () => {
+            if (currentAgency === item.id) return;
 
-    characterGrid.classList.add("changing");
+            characterGrid.classList.add("changing");
 
-    setTimeout(() => {
-        currentAgency = item.id;
-        renderCharacters();
-        characterGrid.classList.remove("changing");
-    }, 300);
-});
+            setTimeout(() => {
+                currentAgency = item.id;
+                renderCharacters();
+                characterGrid.classList.remove("changing");
+            }, 300);
+        });
 
         agencyTabs.appendChild(button);
     });
 
- 
     const agencyCharacters = characters.filter(
         character => character.agency === currentAgency
     );
 
+    const units = [...new Set(
+        agencyCharacters.map(character => character.unit)
+    )];
 
-const units = [...new Set(
-    agencyCharacters.map(character => character.unit)
-)];
+    const unitOrders = {
+        starmaker: ["fine", "trickstar", "ryuseitai", "alkaloid"],
+        "cosmic-production": ["eden", "valkyrie", "2wink", "crazyb"],
+        "rhythm-link": ["undead", "rabits", "akatsuki", "mellow-dear-us"],
+        "new-dimension": ["knights", "switch"]
+    };
 
-const unitOrders = {
-    starmaker: [
-        "fine",
-        "trickstar",
-        "ryuseitai",
-        "alkaloid"
-    ],
-    "cosmic-production": [
-        "eden",
-        "valkyrie",
-        "2wink",
-        "crazyb"
-    ],
-    "rhythm-link": [
-        "undead",
-        "rabits",
-        "akatsuki",
-        "mellow-dear-us"
-    ],
-    "new-dimension": [
-        "knights",
-        "switch"
-    ]
-};
+    const unitOrder = unitOrders[currentAgency] || [];
 
-const unitOrder = unitOrders[currentAgency] || [];
+    units.sort((a, b) => {
+        const indexA = unitOrder.indexOf(a);
+        const indexB = unitOrder.indexOf(b);
 
-units.sort((a, b) => {
-    const indexA = unitOrder.indexOf(a);
-    const indexB = unitOrder.indexOf(b);
-
-    return (indexA === -1 ? Infinity : indexA) -
-           (indexB === -1 ? Infinity : indexB);
-});
+        return (indexA === -1 ? Infinity : indexA) -
+            (indexB === -1 ? Infinity : indexB);
+    });
 
     const unitNames = {
-    fine: "fine",
-    trickstar: "Trickstar",
-    ryuseitai: "RYUSEITAI",
-    alkaloid: "ALKALOID",
-    undead: "UNDEAD",
-    rabits: "Ra*bits",
-    akatsuki: "AKATSUKI",
-    "mellow-dear-us": "MELLOW DEAR US",
-    eden: "Eden",
-    valkyrie: "Valkyrie",
-    "2wink": "2wink",
-    crazyb: "Crazy:B",
-    knights: "Knights",
-    switch: "Switch"
-};
+        fine: "fine",
+        trickstar: "Trickstar",
+        ryuseitai: "RYUSEITAI",
+        alkaloid: "ALKALOID",
+        undead: "UNDEAD",
+        rabits: "Ra*bits",
+        akatsuki: "AKATSUKI",
+        "mellow-dear-us": "MELLOW DEAR US",
+        eden: "Eden",
+        valkyrie: "Valkyrie",
+        "2wink": "2wink",
+        crazyb: "Crazy:B",
+        knights: "Knights",
+        switch: "Switch"
+    };
 
     units.forEach(unit => {
         const unitCharacters = agencyCharacters.filter(
             character => character.unit === unit
         );
-const unitSection = makeElement("div", "unit-section");
-    
+
+        const unitSection = makeElement("div", "unit-section");
+
         const allSelected = unitCharacters.every(character =>
             selectedCharacters.includes(character.id)
         );
@@ -328,18 +316,18 @@ const unitSection = makeElement("div", "unit-section");
                 });
             }
 
-           renderCharacters();
-renderUndeadQuickFilters();
-renderStoriesWithTransition();
+            renderCharacters();
+            renderUndeadQuickFilters();
+            renderStoriesWithTransition();
         });
 
-      unitSection.appendChild(unitButton);
+        unitSection.appendChild(unitButton);
 
-   
         const characterRow = makeElement("div", "unit-characters");
 
         unitCharacters.forEach(character => {
             const button = makeElement("button", "character-button");
+
             button.type = "button";
 
             button.classList.toggle(
@@ -394,16 +382,16 @@ renderStoriesWithTransition();
                     selectedCharacters.push(character.id);
                 }
 
-               renderCharacters();
-renderUndeadQuickFilters();
-renderStoriesWithTransition();
+                renderCharacters();
+                renderUndeadQuickFilters();
+                renderStoriesWithTransition();
             });
 
             characterRow.appendChild(button);
         });
 
-      unitSection.appendChild(characterRow);
-characterGrid.appendChild(unitSection);
+        unitSection.appendChild(characterRow);
+        characterGrid.appendChild(unitSection);
     });
 
     if (agencyCharacters.length === 0) {
@@ -413,6 +401,112 @@ characterGrid.appendChild(unitSection);
     }
 }
 
+
+// ARCHIVE PAGINATION
+
+function renderArchivePagination(totalStories, totalPages) {
+    if (!archivePagination) return;
+
+    archivePagination.replaceChildren();
+
+    if (totalStories <= STORIES_PER_PAGE) return;
+
+    const info = makeElement(
+        "p",
+        "pagination-info",
+        showAllStories
+            ? `Showing all ${totalStories} stories`
+            : `Showing ${(currentPage - 1) * STORIES_PER_PAGE + 1}–${Math.min(
+                currentPage * STORIES_PER_PAGE,
+                totalStories
+            )} of ${totalStories} stories`
+    );
+
+    archivePagination.appendChild(info);
+
+    const controls = makeElement("div", "pagination-controls");
+
+    const allButton = makeElement(
+        "button",
+        "pagination-button pagination-all",
+        showAllStories ? "Paginated View" : "View All Stories"
+    );
+
+    allButton.type = "button";
+
+    allButton.addEventListener("click", () => {
+        showAllStories = !showAllStories;
+        currentPage = 1;
+        renderStories();
+    });
+
+    controls.appendChild(allButton);
+
+    if (!showAllStories) {
+        const previous = makeElement(
+            "button",
+            "pagination-button",
+            "‹ Previous"
+        );
+
+        previous.type = "button";
+        previous.disabled = currentPage === 1;
+
+        previous.addEventListener("click", () => {
+            currentPage--;
+            renderStories();
+        });
+
+        controls.appendChild(previous);
+
+        for (let page = 1; page <= totalPages; page++) {
+            const button = makeElement(
+                "button",
+                "pagination-button",
+                String(page)
+            );
+
+            button.type = "button";
+
+            button.classList.toggle(
+                "active",
+                page === currentPage
+            );
+
+            if (page === currentPage) {
+                button.setAttribute("aria-current", "page");
+            }
+
+            button.addEventListener("click", () => {
+                currentPage = page;
+                renderStories();
+            });
+
+            controls.appendChild(button);
+        }
+
+        const next = makeElement(
+            "button",
+            "pagination-button",
+            "Next ›"
+        );
+
+        next.type = "button";
+        next.disabled = currentPage === totalPages;
+
+        next.addEventListener("click", () => {
+            currentPage++;
+            renderStories();
+        });
+
+        controls.appendChild(next);
+    }
+
+    archivePagination.appendChild(controls);
+}
+
+
+// STORY ARCHIVE
 
 function renderStories() {
     const search = searchInput.value.trim().toLowerCase();
@@ -433,88 +527,109 @@ function renderStories() {
         const matchesSearch = searchableText.includes(search);
 
         const unitCharacters = unitFilter.value
-    ? characters
-        .filter(character => character.unit === unitFilter.value)
-        .map(character => character.id)
-    : [];
+            ? characters
+                .filter(character => character.unit === unitFilter.value)
+                .map(character => character.id)
+            : [];
 
-const matchesUnit = unitCharacters.every(id =>
-    (story.characters || []).includes(id)
-);
+        const matchesUnit = unitCharacters.every(id =>
+            (story.characters || []).includes(id)
+        );
 
-        
-const matchesType =
-    !typeFilter.value || story.type === typeFilter.value;
+        const matchesType =
+            !typeFilter.value || story.type === typeFilter.value;
 
-const matchesCharacters = selectedCharacters.every(id =>
-    (story.characters || []).includes(id)
-);
+        const matchesCharacters = selectedCharacters.every(id =>
+            (story.characters || []).includes(id)
+        );
 
-// TRANSLATION STATUS FILTER
-const storyStatuses = story.statuses || [];
+        const storyStatuses = story.statuses || [];
 
-const matchesStatuses = selectedStatuses.every(status =>
-    storyStatuses.includes(status)
-);
+        const matchesStatuses = selectedStatuses.every(status =>
+            storyStatuses.includes(status)
+        );
 
-return (
-    matchesSearch &&
-    matchesUnit &&
-    matchesType &&
-    matchesCharacters &&
-    matchesStatuses
-);
-
+        return (
+            matchesSearch &&
+            matchesUnit &&
+            matchesType &&
+            matchesCharacters &&
+            matchesStatuses
+        );
     });
 
     storyList.replaceChildren();
+
+    if (archivePagination) {
+        archivePagination.replaceChildren();
+    }
 
     resultCount.textContent =
         filteredStories.length +
         (filteredStories.length === 1 ? " story" : " stories");
 
     if (filteredStories.length === 0) {
-        const empty = makeElement(
-            "div",
-            "empty-state",
-            "No translations found ✧ Try changing your search or filters."
+        storyList.appendChild(
+            makeElement(
+                "div",
+                "empty-state",
+                "No translations found ✧ Try changing your search or filters."
+            )
         );
 
-        storyList.appendChild(empty);
         return;
     }
 
-   filteredStories
-    .sort((a, b) => new Date(b.eventDate || "1900-01-01") - new Date(a.eventDate || "1900-01-01"))
-    .forEach(story => {
-const card = makeElement("details", "story-card");
+    filteredStories.sort((a, b) =>
+        new Date(b.eventDate || "1900-01-01") -
+        new Date(a.eventDate || "1900-01-01")
+    );
 
-if (story.type === "idol") {
-    card.classList.add("idol-story-card");
-    card.addEventListener("toggle", () => {
-    card.classList.toggle("is-open", card.open);
-});
-}
+    const totalStories = filteredStories.length;
+    const totalPages = Math.ceil(totalStories / STORIES_PER_PAGE);
 
-if (story.id === "backdoor") {
-    card.classList.add("backdoor-story-card");
-}
+    if (!showAllStories) {
+        currentPage = Math.min(currentPage, totalPages);
+    }
 
-      
+    const storiesToDisplay = showAllStories
+        ? filteredStories
+        : filteredStories.slice(
+            (currentPage - 1) * STORIES_PER_PAGE,
+            currentPage * STORIES_PER_PAGE
+        );
+
+    storiesToDisplay.forEach(story => {
+        const card = makeElement("details", "story-card");
+
+        if (story.type === "idol") {
+            card.classList.add("idol-story-card");
+        }
+
+        if (story.id === "backdoor") {
+            card.classList.add("backdoor-story-card");
+        }
+
+        card.addEventListener("toggle", () => {
+            card.classList.toggle("is-open", card.open);
+        });
+
         const summary = makeElement("summary", "story-card-summary");
 
-        
         const thumbnail = makeElement("div", "story-thumbnail");
 
         if (story.image) {
             const image = document.createElement("img");
+
             if (story.id === "backdoor") {
-    thumbnail.classList.add("backdoor-thumbnail");
-    thumbnail.style.setProperty(
-        "--thumbnail-image",
-        `url("${story.image}")`
-    );
-}
+                thumbnail.classList.add("backdoor-thumbnail");
+
+                thumbnail.style.setProperty(
+                    "--thumbnail-image",
+                    `url("${story.image}")`
+                );
+            }
+
             image.src = story.image;
             image.alt = story.title;
             image.loading = "lazy";
@@ -534,52 +649,46 @@ if (story.id === "backdoor") {
 
         summary.appendChild(thumbnail);
 
+        const heading = makeElement("div", "story-heading");
 
-       
-const heading = makeElement("div", "story-heading");
+        heading.appendChild(
+            makeElement("h3", "story-title", story.title)
+        );
 
-heading.appendChild(
-    makeElement("h3", "story-title", story.title)
-);
+        const typeName = (story.type || "story")
+            .replace(/[-_]/g, " ")
+            .replace(/\b\w/g, letter => letter.toUpperCase());
 
-const typeName = (story.type || "story")
-    .replace(/[-_]/g, " ")
-    .replace(/\b\w/g, letter => letter.toUpperCase());
+        heading.appendChild(
+            makeElement("span", "story-type", typeName)
+        );
 
-heading.appendChild(
-    makeElement("span", "story-type", typeName)
-);
+        const statusContainer = makeElement("div", "story-statuses");
 
-// TRANSLATION STATUS LABELS
-const statusContainer = makeElement("div", "story-statuses");
+        (story.statuses || []).forEach(status => {
+            if (!statusLabels[status]) return;
 
-(story.statuses || []).forEach(status => {
-    if (!statusLabels[status]) return;
+            const tag = makeElement(
+                "span",
+                `status-tag status-${status}`,
+                statusLabels[status]
+            );
 
-    const tag = makeElement(
-        "span",
-        `status-tag status-${status}`,
-        statusLabels[status]
-    );
+            statusContainer.appendChild(tag);
+        });
 
-    statusContainer.appendChild(tag);
-});
+        if (statusContainer.children.length > 0) {
+            heading.appendChild(statusContainer);
+        }
 
-if (statusContainer.children.length > 0) {
-    heading.appendChild(statusContainer);
-}
+        summary.appendChild(heading);
 
-summary.appendChild(heading);
-
-
-      
         summary.appendChild(
             makeElement("span", "story-chevron", "⌄")
         );
 
         card.appendChild(summary);
 
-  
         const expanded = makeElement("div", "story-expanded");
 
         const storyCharacters = (story.characters || [])
@@ -604,6 +713,7 @@ summary.appendChild(heading);
 
                 if (character.image) {
                     const image = document.createElement("img");
+
                     image.src = character.image;
                     image.alt = character.name;
                     image.loading = "lazy";
@@ -639,50 +749,55 @@ summary.appendChild(heading);
             expanded.appendChild(characterRow);
         }
 
-if (story.description) {
-    expanded.appendChild(
-        makeElement("h4", "expanded-heading", "Summary")
-    );
+        if (story.description) {
+            expanded.appendChild(
+                makeElement("h4", "expanded-heading", "Summary")
+            );
 
-    const description = makeElement("p", "story-description");
-    description.innerHTML = story.description;
+            const description = makeElement("p", "story-description");
+            description.innerHTML = story.description;
 
-    expanded.appendChild(description);
-}
-   
-const link = makeElement(
-    "a",
-    "story-link",
-    "Read translation →"
-);
+            expanded.appendChild(description);
+        }
 
-link.href = story.url;
+        const link = makeElement(
+            "a",
+            "story-link",
+            "Read translation →"
+        );
 
-link.addEventListener("click", event => {
-    event.preventDefault();
+        link.href = story.url;
 
-    const destination = link.href;
+        link.addEventListener("click", event => {
+            event.preventDefault();
 
-    document.body.classList.add("page-leaving");
-    console.log("Read translation fade triggered!");
+            const destination = link.href;
 
-    setTimeout(() => {
-        window.location.href = destination;
-    }, 220);
-});
+            document.body.classList.add("page-leaving");
 
-expanded.appendChild(link);
+            setTimeout(() => {
+                window.location.href = destination;
+            }, 220);
+        });
+
+        expanded.appendChild(link);
         card.appendChild(expanded);
 
         storyList.appendChild(card);
     });
+
+    renderArchivePagination(totalStories, totalPages);
 }
 
+
+// TRANSITIONS
 
 let storyTransitionTimer;
 
 function renderStoriesWithTransition() {
     clearTimeout(storyTransitionTimer);
+
+    currentPage = 1;
 
     storyList.classList.add("is-updating");
 
@@ -695,6 +810,9 @@ function renderStoriesWithTransition() {
     }, 90);
 }
 
+
+// CLEAR FILTERS
+
 function clearFilters() {
     searchInput.value = "";
     unitFilter.value = "";
@@ -702,6 +820,9 @@ function clearFilters() {
 
     selectedCharacters = [];
     selectedStatuses = [];
+
+    currentPage = 1;
+    showAllStories = false;
 
     document.querySelectorAll(".status-filter").forEach(input => {
         input.checked = false;
@@ -712,6 +833,8 @@ function clearFilters() {
     renderStoriesWithTransition();
 }
 
+
+// LOAD ARCHIVE DATA
 
 async function loadArchive() {
     try {
@@ -727,28 +850,37 @@ async function loadArchive() {
         stories = data.stories || [];
 
         renderCharacters();
-renderUndeadQuickFilters();
-renderLatestUpdate();
-renderStories();
+        renderUndeadQuickFilters();
+        renderLatestUpdate();
+        renderStories();
 
     } catch (error) {
         console.error(error);
 
-        characterGrid.textContent = "Could not load character information.";
+        characterGrid.textContent =
+            "Could not load character information.";
 
         storyList.textContent =
             "Could not load the archive. Please check data/stories.json.";
     }
 }
 
+
+// SEARCH
+
 searchInput.addEventListener("input", renderStoriesWithTransition);
+
+
+// UNIT FILTER
 
 unitFilter.addEventListener("change", () => {
     renderCharacters();
     renderStoriesWithTransition();
 });
 
-// TRANSLATION STATUS FILTER EVENTS
+
+// TRANSLATION STATUS FILTERS
+
 document.querySelectorAll(".status-filter").forEach(input => {
     input.addEventListener("change", () => {
         selectedStatuses = Array.from(
@@ -760,6 +892,7 @@ document.querySelectorAll(".status-filter").forEach(input => {
 });
 
 
+// QUICK FILTER BUTTONS
 
 const quickFilterButtons = document.querySelectorAll(".quick-filter");
 
@@ -780,7 +913,6 @@ quickFilterButtons.forEach(button => {
     });
 });
 
-
 typeFilter.addEventListener("change", () => {
     updateQuickFilterButtons();
     renderStoriesWithTransition();
@@ -794,6 +926,8 @@ document.getElementById("clear-filters")
 
 updateQuickFilterButtons();
 
+
+// THEME TOGGLE
 
 const themeButton = document.getElementById("theme-toggle");
 
@@ -819,4 +953,8 @@ themeButton.addEventListener("click", () => {
 });
 
 updateThemeButton();
+
+
+// INITIALISE
+
 loadArchive();
