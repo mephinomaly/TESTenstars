@@ -15,6 +15,7 @@ const STORIES_PER_PAGE = 8;
 
 let currentPage = 1;
 let showAllStories = false;
+let storyTransitionTimer;
 
 let characters = [];
 let stories = [];
@@ -35,12 +36,6 @@ const agencies = [
     { id: "new-dimension", name: "NEW DIMENSION" }
 ];
 
-const unitNames = {
-    undead: "UNDEAD",
-    eden: "Eden",
-    alkaloid: "ALKALOID"
-};
-
 function makeElement(tag, className, text) {
     const element = document.createElement(tag);
 
@@ -48,6 +43,27 @@ function makeElement(tag, className, text) {
     if (text !== undefined) element.textContent = text;
 
     return element;
+}
+
+
+// ARCHIVE TRANSITION
+
+function renderStoriesWithTransition(resetPage = true) {
+    clearTimeout(storyTransitionTimer);
+
+    if (resetPage) {
+        currentPage = 1;
+    }
+
+    storyList.classList.add("is-updating");
+
+    storyTransitionTimer = setTimeout(() => {
+        renderStories();
+
+        requestAnimationFrame(() => {
+            storyList.classList.remove("is-updating");
+        });
+    }, 220);
 }
 
 
@@ -437,7 +453,7 @@ function renderArchivePagination(totalStories, totalPages) {
     allButton.addEventListener("click", () => {
         showAllStories = !showAllStories;
         currentPage = 1;
-        renderStories();
+        renderStoriesWithTransition(false);
     });
 
     controls.appendChild(allButton);
@@ -453,8 +469,10 @@ function renderArchivePagination(totalStories, totalPages) {
         previous.disabled = currentPage === 1;
 
         previous.addEventListener("click", () => {
+            if (currentPage <= 1) return;
+
             currentPage--;
-            renderStories();
+            renderStoriesWithTransition(false);
         });
 
         controls.appendChild(previous);
@@ -478,8 +496,10 @@ function renderArchivePagination(totalStories, totalPages) {
             }
 
             button.addEventListener("click", () => {
+                if (currentPage === page) return;
+
                 currentPage = page;
-                renderStories();
+                renderStoriesWithTransition(false);
             });
 
             controls.appendChild(button);
@@ -495,8 +515,10 @@ function renderArchivePagination(totalStories, totalPages) {
         next.disabled = currentPage === totalPages;
 
         next.addEventListener("click", () => {
+            if (currentPage >= totalPages) return;
+
             currentPage++;
-            renderStories();
+            renderStoriesWithTransition(false);
         });
 
         controls.appendChild(next);
@@ -790,28 +812,6 @@ function renderStories() {
 }
 
 
-
-// TRANSITIONS
-
-let storyTransitionTimer;
-
-function renderStoriesWithTransition() {
-    clearTimeout(storyTransitionTimer);
-
-    currentPage = 1;
-
-    storyList.classList.add("is-updating");
-
-    storyTransitionTimer = setTimeout(() => {
-        renderStories();
-
-        requestAnimationFrame(() => {
-            storyList.classList.remove("is-updating");
-        });
-    }, 90);
-}
-
-
 // CLEAR FILTERS
 
 function clearFilters() {
@@ -869,7 +869,9 @@ async function loadArchive() {
 
 // SEARCH
 
-searchInput.addEventListener("input", renderStoriesWithTransition);
+searchInput.addEventListener("input", () => {
+    renderStoriesWithTransition();
+});
 
 
 // UNIT FILTER
