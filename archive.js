@@ -487,6 +487,9 @@ const card = makeElement("details", "story-card");
 
 if (story.type === "idol") {
     card.classList.add("idol-story-card");
+    card.addEventListener("toggle", () => {
+    card.classList.toggle("is-open", card.open);
+});
 }
 
 if (story.id === "backdoor") {
