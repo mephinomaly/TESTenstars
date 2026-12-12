@@ -272,9 +272,9 @@
 }
 
 .tarot-card-stage {
-    width: 190px;
+    width: 180px;
     max-width: 100%;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 300 / 527;
     margin: 0 auto;
     perspective: 1000px;
 }
@@ -428,9 +428,9 @@
         max-width: 240px;
     }
 
-    .tarot-card-stage {
-        width: 180px;
-    }
+   .tarot-card-stage {
+    width: 170px;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
