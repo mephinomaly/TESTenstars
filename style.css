@@ -4513,3 +4513,30 @@ main.container {
     align-items: center !important;
     margin: 0;
 }
+.event-labels {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px;
+}
+
+.event-labels .event-type {
+    margin: 0;
+}
+
+.event-labels #story-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0;
+}
+
+.story-status-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #493F55;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
