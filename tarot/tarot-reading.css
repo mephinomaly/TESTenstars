@@ -224,3 +224,219 @@
         min-height: 115px;
     }
 }
+
+/* =========================================
+   TAROT CARD REVEAL
+========================================= */
+
+.tarot-result-title {
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.tarot-result-introduction {
+    max-width: 600px;
+    margin: 12px auto 30px;
+    color: var(--text-muted);
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.tarot-drawn-cards {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin: 30px auto;
+}
+
+.tarot-drawn-card {
+    width: 210px;
+    max-width: 100%;
+    text-align: center;
+}
+
+.tarot-card-position {
+    margin-bottom: 13px;
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+}
+
+.tarot-card-stage {
+    width: 190px;
+    max-width: 100%;
+    aspect-ratio: 2 / 3;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.tarot-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.9s ease;
+}
+
+.tarot-drawn-card.is-revealed .tarot-card-inner {
+    transform: rotateY(180deg);
+}
+
+.tarot-card-back,
+.tarot-card-front {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 2px solid var(--manor-gold);
+    border-radius: 5px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+.tarot-card-back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: #24172E;
+    outline: 1px solid rgba(197, 161, 94, 0.6);
+    outline-offset: -9px;
+    color: #D6B879;
+}
+
+.tarot-card-back span:first-child {
+    font-size: 55px;
+}
+
+.tarot-card-back span:last-child {
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+}
+
+.tarot-card-front {
+    transform: rotateY(180deg);
+    background: #24172E;
+}
+
+.tarot-card-front img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tarot-image-fallback {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    color: #E3C78F;
+    font-family: Georgia, serif;
+    text-transform: capitalize;
+}
+
+.tarot-card-reading {
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.tarot-drawn-card.is-revealed .tarot-card-reading {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tarot-card-reading h3 {
+    margin: 0 0 7px;
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+.tarot-card-suit {
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+}
+
+.tarot-card-reading h4 {
+    margin: 15px 0 6px;
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.tarot-card-reading p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.tarot-card-reading .tarot-natsume-comment {
+    color: var(--text-muted);
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.tarot-redraw-button {
+    display: block;
+    margin: 35px auto 10px;
+    padding: 13px 22px;
+    background: var(--manor-panel-inner);
+    border: 1px solid var(--manor-line);
+    color: var(--manor-gold);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.tarot-redraw-button:hover {
+    background: var(--manor-panel);
+    border-color: var(--manor-gold);
+}
+
+.tarot-redraw-button:focus-visible {
+    outline: 2px solid var(--manor-gold);
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .tarot-drawn-cards {
+        gap: 30px;
+    }
+
+    .tarot-drawn-card {
+        width: 100%;
+        max-width: 240px;
+    }
+
+    .tarot-card-stage {
+        width: 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarot-card-inner,
+    .tarot-card-reading {
+        transition: none;
+    }
+}
+
