@@ -3749,28 +3749,27 @@ main.container {
 
 
 
-
-/* ========================================
-   ADVANCED SEARCH — CHARACTER DIRECTORY
-======================================== */
+/* ADVANCED SEARCH — TWO UNITS PER ROW */
 
 .advanced-search-content .character-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 22px 24px;
 }
 
-/* Each unit gets its own visual section */
+/* Keep each unit together as its own block */
 .advanced-search-content .unit-section {
+    min-width: 0;
     width: 100%;
-    padding-bottom: 15px;
+    padding-bottom: 14px;
     border-bottom: 1px dotted var(--manor-line);
 }
 
-/* Unit headings */
+/* Unit name */
 .advanced-search-content .unit-heading {
     display: block;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 15px;
     font-weight: bold;
@@ -3778,20 +3777,21 @@ main.container {
     color: var(--manor-gold);
 }
 
-/* Two characters per horizontal row */
+/* Keep characters in a horizontal row within their own unit */
 .advanced-search-content .unit-characters {
-    display: grid;
-    grid-template-columns: repeat(2, 58px);
-    justify-content: start;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px 18px;
+    justify-content: flex-start;
+    gap: 10px;
 }
 
-/* Smaller character portraits */
+/* Character portraits */
 .advanced-search-content .character-button {
     box-sizing: border-box;
-    width: 58px;
-    height: 58px;
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
     padding: 3px;
     border-width: 2px;
 }
@@ -3804,7 +3804,7 @@ main.container {
     border-radius: 50%;
 }
 
-/* Selection indicators */
+/* Smaller selection markers */
 .advanced-search-content .character-button.selected,
 .advanced-search-content .character-button.unit-selected:not(.selected) {
     border-width: 3px;
@@ -3820,3 +3820,9 @@ main.container {
     border-width: 1px;
 }
 
+/* Stack units on narrow screens */
+@media (max-width: 600px) {
+    .advanced-search-content .character-grid {
+        grid-template-columns: 1fr;
+    }
+}
