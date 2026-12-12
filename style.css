@@ -3277,4 +3277,142 @@ main.container {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+/* =====================================
+   STORY CARD CONTENT
+===================================== */
 
+.story-card {
+    background: var(--manor-paper);
+    color: var(--manor-ink);
+    border: 2px solid var(--manor-line);
+    box-shadow: 0 4px 0 rgba(0,0,0,.2);
+}
+
+.story-card-summary {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.story-thumbnail {
+    width: 82px;
+    height: 105px;
+    overflow: hidden;
+    background: var(--manor-panel-inner);
+    border: 1px solid var(--manor-line);
+}
+
+.story-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story-heading {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.story-title {
+    margin: 0 0 6px;
+    color: var(--manor-ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+}
+
+.story-type {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.story-statuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 7px;
+}
+
+.story-chevron {
+    align-self: center;
+    font-size: 18px;
+    transition: transform .2s ease;
+}
+
+.story-card[open] .story-chevron {
+    transform: rotate(180deg);
+}
+
+.story-expanded {
+    padding: 12px;
+    border-top: 1px dotted var(--manor-line);
+    overflow-wrap: anywhere;
+}
+
+.story-expanded .expanded-heading {
+    margin: 10px 0 6px;
+    color: var(--manor-gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 15px;
+}
+
+.story-description {
+    color: var(--manor-ink);
+    font-family: "Lora", Georgia, serif;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.story-character-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.story-character {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+}
+
+.story-character img,
+.story-character-placeholder {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.story-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: var(--manor-panel);
+    border: 1px solid var(--manor-line);
+    color: var(--manor-gold);
+    font-weight: bold;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.story-link:hover {
+    background: var(--manor-panel-inner);
+}
+
+/* Smaller card layout on phones */
+@media (max-width: 600px) {
+    .story-card-summary {
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+    }
+
+    .story-thumbnail {
+        width: 76px;
+        height: 96px;
+    }
+}
