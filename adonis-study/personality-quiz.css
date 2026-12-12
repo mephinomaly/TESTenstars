@@ -2,7 +2,25 @@
    UNDEAD PERSONALITY QUIZ
    Gothic manor styling
 ========================================= */
+.manor-header {
+    position: relative;
+    padding: 30px 20px 26px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(145, 93, 163, 0.13),
+            transparent 70%
+        ),
+        var(--surface);
+    border-bottom: 3px double var(--gold);
+    box-shadow: 0 5px 22px var(--shadow);
+}
 
+.manor-header-inner {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    text-align: center;
+}
 .personality-quiz-page {
     width: min(900px, 92%);
     margin: 45px auto;
