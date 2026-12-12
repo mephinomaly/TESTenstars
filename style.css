@@ -3583,3 +3583,17 @@ main.container {
 .pagination-all:hover:not(:disabled) {
     color: #24172f;
 }
+
+/* =================================
+   DARK MODE — MOODY STORY THUMBNAILS
+================================= */
+
+:root[data-theme="dark"] .story-card img {
+    filter: brightness(0.68) contrast(1.08) saturate(0.82);
+    transition: filter 0.35s ease;
+}
+
+:root[data-theme="dark"] .story-card:hover img {
+    filter: brightness(0.82) contrast(1.05) saturate(0.9);
+}
+
