@@ -48,5 +48,49 @@
       { "text": "We loud voice!", "scores": { "adonis": 2 } },
       { "text": "We loud song!", "scores": { "rei": 2 } }
     ]
+  },
+    {
+    "id": "time-of-day",
+    "question": "Pick a time of day:",
+    "answers": [
+      { "text": "Midday", "scores": { "kaoru": 2 } },
+      { "text": "Dusk", "scores": { "koga": 2 } },
+      { "text": "Dawn", "scores": { "adonis": 2 } },
+      { "text": "Midnight", "scores": { "rei": 2 } }
+    ]
+  },
+  {
+    "id": "eccentric",
+    "question": "Pick an eccentric:",
+    "answers": [
+      { "text": "Kanata", "scores": { "kaoru": 2 } },
+      { "text": "Natsume", "scores": { "koga": 2 } },
+      { "text": "Wataru", "scores": { "adonis": 2 } },
+      { "text": "Shu", "scores": { "rei": 2 } }
+    ]
+  },
+  {
+    "id": "chiikawa",
+    "question": "Pick a Chiikawa character:",
+    "answers": [
+      { "text": "Chiikawa", "scores": { "kaoru": 2 } },
+      { "text": "Momonga", "scores": { "koga": 2 } },
+      { "text": "Hachiware", "scores": { "adonis": 2 } },
+      { "text": "Usagi", "scores": { "rei": 2 } }
+    ]
+  },
+  {
+    "id": "space-launch",
+    "question": "Pick an idol to launch into space:",
+    "answers": [
+      { "text": "Izumi Sena", "scores": { "kaoru": 2 } },
+      { "text": "Fuyume", "scores": { "kaoru": 2 } },
+      { "text": "Mao Isara", "scores": { "koga": 2 } },
+      { "text": "Aira Shiratori", "scores": { "koga": 2 } },
+      { "text": "Nozomi Madoka", "scores": { "adonis": 2 } },
+      { "text": "Hinata Aoi", "scores": { "adonis": 2 } },
+      { "text": "Tsumugi Aoba", "scores": { "rei": 2 } },
+      { "text": "HiMERU", "scores": { "rei": 2 } }
+    ]
   }
 ]
