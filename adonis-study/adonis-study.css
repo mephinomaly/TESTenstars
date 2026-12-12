@@ -23,11 +23,12 @@
 }
 
 .adonis-study-intro h1 {
-    color: var(--manor-gold);
+    color: #915DA3;
     font-family: Georgia, serif;
     font-size: clamp(24px, 3vw, 34px);
     letter-spacing: 0.04em;
     margin: 15px 0;
+    text-shadow: 0 0 8px rgba(145, 93, 163, 0.15);
 }
 
 .adonis-study-intro .manor-eyebrow {
