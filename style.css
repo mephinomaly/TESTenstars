@@ -4540,3 +4540,15 @@ main.container {
     font-weight: 700;
     letter-spacing: 0.5px;
 }
+.event-labels {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#story-status {
+    display: contents;
+}
