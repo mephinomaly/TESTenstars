@@ -2573,4 +2573,504 @@ body {
     }
 }
 
+/* ==================================================
+   MIDNIGHT MANOR — HOMEPAGE LAYOUT
+================================================== */
+
+/* Manor-specific colour palette */
+
+:root {
+    --manor-panel: #f0e5c9;
+    --manor-panel-inner: #e5d5b0;
+    --manor-paper: #fff2d3;
+    --manor-ink: #34233f;
+    --manor-gold: #a87520;
+    --manor-line: #8b672f;
+    --manor-shadow: 0 6px 0 #b6a27c, 0 0 15px #64368f22;
+}
+
+:root[data-theme="dark"] {
+    --manor-panel: #24172f;
+    --manor-panel-inner: #30203c;
+    --manor-paper: #eadbb7;
+    --manor-ink: #34233f;
+    --manor-gold: #fdd35c;
+    --manor-line: #b99558;
+    --manor-shadow: 0 7px 0 #0b0710, 0 0 18px #64368f66;
+}
+
+
+/* ==================================================
+   THREE-COLUMN HOMEPAGE
+================================================== */
+
+.manor-layout {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) 220px;
+    gap: 14px;
+    align-items: start;
+    margin: 18px 0;
+}
+
+.manor-sidebar,
+.manor-main {
+    min-width: 0;
+}
+
+.manor-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.manor-main {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+
+/* ==================================================
+   GOTHIC SIDE PANELS
+================================================== */
+
+.manor-panel {
+    min-width: 0;
+    padding: 13px;
+
+    background: var(--manor-panel);
+    color: var(--text);
+
+    border: 3px double var(--manor-line);
+    box-shadow: var(--manor-shadow);
+}
+
+.manor-panel h2 {
+    margin: 0 0 10px;
+    padding-bottom: 7px;
+
+    color: var(--manor-gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+
+    border-bottom: 1px dotted var(--manor-line);
+}
+
+.manor-panel p {
+    margin: 8px 0;
+}
+
+.panel-small {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   CHARACTER NOTES
+================================================== */
+
+.character-note {
+    padding: 9px;
+    background: var(--manor-panel-inner);
+    border-left: 4px solid var(--adonis);
+    font-family: "Lora", Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.55;
+}
+
+.character-note.rei {
+    border-color: #a77bdf;
+}
+
+.character-note.kaoru {
+    border-color: var(--kaoru);
+}
+
+.character-note.adonis {
+    border-color: var(--adonis);
+}
+
+.character-note.koga {
+    border-color: var(--koga);
+}
+
+
+/* ==================================================
+   SIDE PANEL LINKS
+================================================== */
+
+.manor-side-link {
+    display: block;
+    margin: 7px 0;
+    padding: 7px 9px;
+
+    background: var(--manor-panel-inner);
+    border: 1px solid var(--manor-line);
+
+    color: var(--text);
+    font-size: 12px;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.manor-side-link:hover {
+    color: var(--manor-gold);
+    transform: translateX(3px);
+}
+
+
+/* ==================================================
+   THE RESIDENTS
+================================================== */
+
+.manor-residents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.resident {
+    padding: 8px 3px;
+    background: var(--manor-panel-inner);
+    border: 1px solid var(--manor-line);
+    text-align: center;
+    font-size: 11px;
+}
+
+.resident span {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 19px;
+}
+
+.resident.rei {
+    color: #c8a7ff;
+}
+
+.resident.adonis {
+    color: var(--adonis);
+}
+
+.resident.kaoru {
+    color: var(--kaoru);
+}
+
+.resident.koga {
+    color: var(--koga);
+}
+
+
+/* ==================================================
+   ARCHIVE LEDGER
+================================================== */
+
+.manor-stat {
+    color: var(--manor-gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 34px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* ==================================================
+   CENTRAL PARCHMENT WELCOME PANEL
+================================================== */
+
+.manor-paper {
+    padding: 20px;
+
+    background: var(--manor-paper);
+    color: var(--manor-ink);
+
+    border: 5px double #9d7a3d;
+
+    box-shadow:
+        inset 0 0 20px rgba(157, 122, 61, 0.13),
+        0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.manor-paper h1 {
+    margin: 7px 0 12px;
+    color: #47266e;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(23px, 3vw, 32px);
+    text-align: center;
+}
+
+.manor-intro {
+    max-width: 650px;
+    margin: 9px auto;
+    color: var(--manor-ink);
+    font-family: "Lora", Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+}
+
+.paper-ornament {
+    margin: 5px 0;
+    color: #9d7a3d;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-align: center;
+}
+
+
+/* ==================================================
+   SEARCH BOX — PARCHMENT STYLE
+================================================== */
+
+.manor-paper .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    max-width: 600px;
+    margin: 18px auto 12px;
+    padding: 9px 12px;
+
+    background: #fff2d3;
+    border: 2px solid #b99558;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+
+    color: #47266e;
+}
+
+.manor-paper .search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 3px;
+
+    background: transparent;
+    border: 0;
+    outline: none;
+
+    color: #34233f;
+    font-family: "Lora", Georgia, serif;
+    font-size: 14px;
+}
+
+.manor-paper .search-box input::placeholder {
+    color: #796d75;
+}
+
+
+/* ==================================================
+   FEATURE PANEL
+================================================== */
+
+.manor-feature-panel {
+    background: var(--manor-panel);
+}
+
+.homepage-feature-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.feature-heading {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+
+    color: var(--manor-gold);
+    border-bottom: 1px dotted var(--manor-line);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+
+/* ==================================================
+   ADVANCED SEARCH PANEL
+================================================== */
+
+.advanced-search {
+    margin-top: 10px;
+    border: 1px solid var(--manor-line);
+    background: var(--manor-panel-inner);
+}
+
+.advanced-search > summary {
+    padding: 10px;
+    color: var(--manor-gold);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-align: center;
+}
+
+.advanced-search > summary:hover {
+    background: var(--manor-panel);
+}
+
+.advanced-search-content {
+    padding: 12px;
+    border-top: 1px dotted var(--manor-line);
+}
+
+.manor-panel .advanced-search-content h3 {
+    color: var(--manor-gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 15px;
+}
+
+.manor-panel .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.manor-panel .filter-row select {
+    min-width: 0;
+    flex: 1 1 150px;
+    padding: 8px;
+    background: var(--manor-paper);
+    border: 1px solid var(--manor-line);
+    color: var(--manor-ink);
+}
+
+
+/* ==================================================
+   QUICK FILTER BUTTONS
+================================================== */
+
+.manor-main .quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.manor-main .quick-filter {
+    padding: 6px 10px;
+    border: 2px outset var(--manor-line);
+    border-radius: 0;
+
+    background: var(--manor-panel-inner);
+    color: var(--text);
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.manor-main .quick-filter:hover,
+.manor-main .quick-filter.active {
+    background: var(--manor-gold);
+    color: #2c1838;
+}
+
+
+/* ==================================================
+   FULL-WIDTH ARCHIVE
+================================================== */
+
+.manor-archive {
+    margin: 22px 0;
+    padding: 16px;
+
+    background: var(--manor-panel);
+    border: 3px double var(--manor-line);
+    box-shadow: var(--manor-shadow);
+}
+
+.manor-archive .archive-heading {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px double var(--manor-line);
+}
+
+.manor-archive .archive-heading h2 {
+    color: var(--manor-gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: 0.1em;
+}
+
+
+/* ==================================================
+   RESPONSIVE LAYOUT
+================================================== */
+
+@media (max-width: 900px) {
+    .manor-layout {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+
+    .manor-right {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .manor-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .manor-main {
+        order: 1;
+        width: 100%;
+    }
+
+    .manor-left {
+        order: 2;
+        width: 100%;
+    }
+
+    .manor-right {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .homepage-feature-row {
+        grid-template-columns: 1fr;
+    }
+
+    .manor-paper {
+        padding: 13px;
+    }
+
+    .manor-archive {
+        padding: 11px;
+    }
+
+    .manor-residents {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==================================================
+   ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .manor-layout *,
+    .manor-layout *::before,
+    .manor-layout *::after {
+        transition: none !important;
+    }
+}
+
 
