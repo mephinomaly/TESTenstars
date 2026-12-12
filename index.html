@@ -1,113 +1,1080 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+     
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNDEAD's Midnight Archive ☾</title>
-<style>
-:root{--bg:#170f20;--panel:#24172f;--panel2:#30203c;--paper:#eadbb7;--ink:#34233f;--text:#f3e9d7;--muted:#c2adca;--unit:#64368f;--rei:#47266e;--adonis:#915da3;--kaoru:#fdd35c;--koga:#c9caca;--gold:#fdd35c;--line:#b99558;--shadow:0 7px 0 #0b0710,0 0 18px #64368f66}
-:root[data-theme="light"]{--bg:#d9cba9;--panel:#f0e5c9;--panel2:#e5d5b0;--paper:#fff2d3;--ink:#34233f;--text:#34233f;--muted:#695575;--line:#8b672f;--gold:#a87520;--shadow:0 6px 0 #b6a27c,0 0 15px #64368f22}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Georgia,"Times New Roman",serif;background-image:radial-gradient(#64368f22 1px,transparent 1px);background-size:13px 13px}
-a{color:inherit}button{font:inherit;cursor:pointer}
-.wrap{width:min(1180px,calc(100% - 28px));margin:auto}
-.masthead{padding:20px 0 12px;text-align:center;position:relative}
-.kicker{letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:var(--gold)}
-h1{margin:5px 0;font-size:clamp(30px,6vw,62px);letter-spacing:.08em;text-shadow:3px 3px #0b0710;color:var(--gold)}
-.subtitle{font-style:italic;color:var(--muted)}
-.moon{font-size:36px;position:absolute;right:5%;top:22px;color:var(--gold)}
-.bat{position:absolute;left:5%;top:30px;font-size:27px;background:none;border:0;filter:drop-shadow(0 0 5px #a875ff);transition:transform .3s}
-.bat:hover{transform:rotate(-15deg) scale(1.2)}
-.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:10px;border:3px double var(--line);background:var(--panel);box-shadow:var(--shadow)}
-.nav a,.nav button{border:2px outset var(--line);background:linear-gradient(135deg,var(--panel2),var(--panel));padding:7px 14px;text-decoration:none;color:var(--text);font:bold 12px Georgia;letter-spacing:.08em;text-transform:uppercase}
-.nav a:hover,.nav button:hover{background:var(--gold);color:#2c1838}
-.notice{margin:12px 0;padding:5px 12px;border:1px dashed var(--line);color:var(--gold);text-align:center;font-size:12px;background:var(--panel)}
-.layout{display:grid;grid-template-columns:210px minmax(0,1fr) 220px;gap:14px;margin:16px 0}
-.panel{background:var(--panel);border:3px double var(--line);padding:13px;box-shadow:var(--shadow);min-width:0}
-.panel h2,.panel h3{margin:0 0 9px;color:var(--gold);font-size:15px;letter-spacing:.09em;text-transform:uppercase;border-bottom:1px dotted var(--line);padding-bottom:6px}
-.panel p{margin:8px 0}.side-link{display:block;margin:6px 0;padding:6px 8px;background:var(--panel2);border:1px solid var(--line);text-decoration:none;font-size:13px}
-.side-link:hover{color:var(--gold);transform:translateX(2px)}
-.portrait-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.portrait{padding:7px 3px;border:1px solid var(--line);text-align:center;font-size:12px;background:var(--panel2)}
-.portrait b{display:block;font-size:17px}
-.rei{color:#c8a7ff}.adonis{color:var(--adonis)}.kaoru{color:var(--kaoru)}.koga{color:var(--koga)}
-.paper{background:var(--paper);color:var(--ink);padding:18px;border:5px double #9d7a3d;box-shadow:inset 0 0 20px #9d7a3d22}
-.paper h2{color:#47266e;border-bottom:2px solid #b99558;text-align:center;font-size:23px;margin:0 0 12px}
-.intro{text-align:center;font-style:italic}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.tools input,.tools select{min-width:0;flex:1;padding:8px;border:1px solid #9d7a3d;background:#fff2d3;color:#34233f}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.story{padding:12px;border:2px solid #b99558;background:#fff2d3;color:#34233f;box-shadow:3px 3px 0 #c4ad7c}
-.story small{display:block;color:#6b5578;letter-spacing:.08em;text-transform:uppercase}
-.story h3{margin:5px 0;font-size:17px;color:#47266e}
-.story a{font-weight:bold;color:#64368f}
-.tag{display:inline-block;padding:2px 7px;margin:4px 3px 0 0;background:#64368f;color:white;font:10px Arial;letter-spacing:.07em}
-.guide{border-left:4px solid var(--adonis);padding:8px;background:var(--panel2);font-size:13px}
-.guide.kaoru{border-color:var(--kaoru)}.guide.rei{border-color:#a77bdf}.guide.koga{border-color:var(--koga)}
-.stat{font-size:22px;color:var(--gold);font-weight:bold;text-align:center}
-.fact{font-size:13px;font-style:italic}
-.footer{text-align:center;padding:15px;margin:12px 0;border:3px double var(--line);background:var(--panel);color:var(--muted);font-size:12px}
-#secret{display:none;padding:10px;margin-top:8px;border:1px dashed var(--gold);color:var(--gold)}#secret.show{display:block}
-@media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.right .panel{margin:0}}
-@media(max-width:600px){.wrap{width:calc(100% - 16px)}.moon{right:0;top:7px;font-size:25px}.bat{left:0;top:8px}.masthead{padding-top:35px}.layout{display:flex;flex-direction:column}.left{order:2}.main{order:1}.right{order:3;display:flex;flex-direction:column}.cards{grid-template-columns:1fr}.nav a,.nav button{padding:7px 9px;font-size:10px}.paper{padding:12px}.sidepanel-mobile details>summary{cursor:pointer;color:var(--gold)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mephi's Directory ☾</title>
+    <meta name="description" content="mephinomaly's translation archive.">
+
+    <script>
+        const savedTheme = localStorage.getItem("archive-theme");
+        if (savedTheme) {
+            document.documentElement.dataset.theme = savedTheme;
+        }
+    </script>
+
+    <style>
+       :root {
+    color-scheme: light;
+    --bg: #F3EFFA;
+    --surface: #FFFFFF;
+    --surface-soft: #EAE3F5;
+    --text: #493F55;
+    --muted: #91849F;
+    --accent: #B9A3D6;
+    --accent-dark: #80649F;
+    --border: #DDD2EA;
+    --shadow: 0 5px 20px rgba(105, 82, 135, 0.08);
+}
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #211d24;
+            --surface: #2d2731;
+            --surface-soft: #3a303b;
+            --text: #f0e5ec;
+            --muted: #b6a3b0;
+            --accent: #d69ab3;
+            --accent-dark: #f0b5cc;
+            --border: #493b49;
+            --shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            line-height: 1.6;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(100% - 36px, 920px);
+            margin: 0 auto;
+        }
+
+       header {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--accent-dark);
+        }
+
+        .theme-button {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 50px;
+            padding: 8px 13px;
+           font-family: inherit;
+font-size: 13px;
+font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 10px 38px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 6vw, 46px);
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 650px;
+            margin: 25px auto 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box span {
+            color: var(--muted);
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+        }
+
+        .section {
+            margin: 28px 0;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .homepage-feature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .latest-update,
+        .undead-quick-filters {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+
+        .feature-heading {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            margin-bottom: 14px;
+            color: var(--accent-dark);
+        }
+        .undead-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .quick-character-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 6px 2px;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quick-character-button img,
+        .quick-character-button .character-placeholder {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .quick-character-button:hover {
+            background: var(--surface-soft);
+        }
+
+        .quick-character-button.selected {
+            border-color: var(--accent-dark);
+            background: var(--surface-soft);
+        }
+
+        .quick-character-name {
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+     
+        .latest-story-title {
+            font-size: 17px;
+            margin: 0 0 6px;
+            color: var(--text);
+        }
+
+        .latest-chapter-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0 0 10px;
+            color: var(--accent-dark);
+        }
+
+        .latest-characters {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--muted);
+            margin: 0 0 14px;
+        }
+
+        .latest-link {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--accent-dark);
+            text-decoration: none;
+        }
+
+        .latest-link:hover {
+            text-decoration: underline;
+        }
+.latest-update-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.latest-update-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.latest-update-image {
+    display: block;
+    width: 130px;
+    max-width: 38%;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .latest-update-layout {
+        gap: 10px;
+    }
+
+    .latest-update-image {
+        width: 110px;
+        max-width: 35%;
+    }
+}
+
+      .character-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+    column-gap: 20px;
+            transition: opacity 300ms ease, transform 300ms ease;
+}
+      .character-grid.changing {
+    opacity: 0;
+    transform: translateY(6px);
+}
+    .unit-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-width: 0;
+}
+
+.unit-heading {
+    align-self: flex-start;
+}
+.agency-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+}
+
+.agency-tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.agency-tab:hover {
+    border-color: var(--accent-dark);
+}
+
+.agency-tab.active {
+    background: var(--accent-dark);
+    color: #FFFFFF;
+    border-color: var(--accent-dark);
+}
+.agency-heading {
+    margin: 0 0 16px;
+    font-size: 20px;
+    color: var(--text);
+}
+
+.unit-heading {
+    grid-column: 1 / -1;
+    justify-self: start;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 5px 12px;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.unit-heading:hover {
+    border-color: var(--accent-dark);
+}
+
+.unit-heading.selected {
+    background: var(--accent-dark);
+    color: #FFFFFF;
+    border-color: var(--accent-dark);
+}
+.unit-characters {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 2px;
+}
+
+ .character-button {
+    position: relative;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.character-button:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+.character-button.selected {
+    border: 4px solid #493F55;
+    background: #493F55;
+    box-shadow: 0 0 0 3px #FFFFFF;
+}
+
+.character-button.selected::after {
+    content: "✓";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #493F55;
+    border: 2px solid #493F55;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: bold;
+}
+.character-button.unit-selected:not(.selected) {
+    border: 4px dashed #493F55;
+    background: #493F55;
+    box-shadow: 0 0 0 3px #FFFFFF;
+}
+
+.character-button.unit-selected:not(.selected)::after {
+    content: "U";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #493F55;
+    border: 2px solid #493F55;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.character-button img,
+.character-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    flex: 0 0 auto;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.character-placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--surface-soft);
+    color: var(--accent-dark);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+        .character-name {
+            display: block;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .filter-row select {
+            flex: 1;
+            min-width: 145px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 10px;
+                      cursor: pointer;
+        }
+
+        .clear-button {
+            border: none;
+            background: transparent;
+            color: var(--accent-dark);
+            font-size: 12px;
+            text-decoration: underline;
+            padding: 8px 0;
+                      cursor: pointer;
+        }
+
+        .archive-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .archive-heading h2 {
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            margin: 0;
+        }
+
+        .result-count {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .story-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .story-unit {
+            display: inline-block;
+            font-size: 10px;
+            color: var(--accent-dark);
+            background: var(--surface-soft);
+            border-radius: 30px;
+            padding: 3px 10px;
+            margin-bottom: 7px;
+        }
+
+        .story-card h3 {
+            font-size: 17px;
+            margin: 0 0 5px;
+        }
+
+        .story-description,
+        .story-characters {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 4px 0;
+        }
+
+        .story-link {
+            display: inline-block;
+            color: var(--accent-dark);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .story-link:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 13px;
+            text-align: center;
+            padding: 35px 18px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+            padding: 25px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (min-width: 650px) {
+    .character-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 600px) {
+    .character-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .unit-section {
+        min-width: 0;
+    }
+
+    .unit-characters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 5px 3px 10px;
+        scrollbar-width: thin;
+    }
+
+    .character-button {
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+        flex: 0 0 54px;
+    }
+}
+
+        @media (max-width: 600px) {
+            .homepage-feature-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .latest-update,
+            .undead-quick-filters {
+                padding: 14px;
+            }
+
+            .undead-quick-grid {
+                gap: 4px;
+            }
+
+            .quick-character-button img,
+            .quick-character-button .character-placeholder {
+                width: 54px;
+                height: 54px;
+            }
+        }
+        .advanced-search {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin: 18px 0 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .advanced-search summary {
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            color: var(--accent-dark);
+            list-style: none;
+        }
+
+        .advanced-search summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .advanced-search summary::after {
+            content: "+";
+            float: right;
+            font-size: 18px;
+        }
+
+        .advanced-search[open] summary::after {
+            content: "−";
+        }
+
+        .advanced-search-content {
+            padding-top: 18px;
+        }
+        
+
+#story-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 16px;
+    align-items: start;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#story-list.is-updating {
+    opacity: 0;
+    transform: translateY(5px);
+}
+
+
+.story-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    overflow: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s;
+}
+
+.story-card:hover {
+    border-color: var(--accent);
+}
+.story-card-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    cursor: pointer;
+    list-style: none;
+    min-width: 0;
+    min-height: 130px;
+     justify-content: flex-start;
+}
+
+.story-card-summary::-webkit-details-marker {
+    display: none;
+}
+
+.story-thumbnail {
+    width: 160px;
+    aspect-ratio: 512 / 233;
+    min-width: 160px;
+    flex: 0 0 160px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.story-thumbnail img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.story-image-placeholder {
+    color: var(--accent-dark);
+    font-size: 25px;
+}
+
+.story-heading {
+    flex: 1;
+    min-width: 0;
+    align-self: center;
+}
+
+.story-title {
+    margin: 0;
+    font-size: 15px;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.story-type {
+    display: block;
+    margin-top: 6px;
+}
+
+.story-type {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+}
+.story-chevron {
+    font-size: 22px;
+    color: var(--accent-dark);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.story-card[open] .story-chevron {
+    transform: rotate(180deg);
+}
+.story-expanded {
+    border-top: 1px solid var(--border);
+    padding: 14px;
+}
+
+.expanded-heading {
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+.story-character-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.story-character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 65px;
+    text-align: center;
+    font-size: 11px;
+}
+
+.story-character img,
+.story-character-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.story-character-placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--surface-soft);
+    color: var(--accent-dark);
+}
+
+.story-description {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+
+.story-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    text-decoration: none;
+}
+
+.story-link:hover {
+    text-decoration: underline;
+}
+@media (max-width: 600px) {
+    #story-list {
+        grid-template-columns: 1fr;
+    }
+
+    .story-thumbnail {
+        width: 110px;
+        min-width: 110px;
+        flex: 0 0 110px;
+    }
+
+    .story-title {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+body {
+    opacity: 0;
+    transition: opacity 220ms ease;
+}
+
+body.page-ready {
+    opacity: 1;
+}
+
+body.page-leaving {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
+}
+       header {
+    background: var(--surface);
+}
+         .contact-note {
+    margin-top: 18px;
+    padding: 14px;
+    border-top: none;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact-note p {
+    margin: 4px 0;
+}
+
+.contact-note a {
+    color: var(--accent-dark);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.contact-note a:hover {
+    color: var(--text);
+}
+.idol-story-card .story-card-summary {
+    min-height: 134px;
+}
+.idol-story-card .story-thumbnail {
+    width: 110px;
+    min-width: 110px;
+    flex: 0 0 110px;
+    aspect-ratio: 1 / 1;
+}
+.idol-story-card .story-title {
+    font-size: 18px;
+    line-height: 1.3;
+}
+.idol-story-card .story-type {
+    font-size: 11px;
+}
+.backdoor-story-card .story-card-summary {
+    min-height: 158px;
+}
+.backdoor-story-card .story-thumbnail {
+    width: 90px;
+    min-width: 90px;
+    flex: 0 0 90px;
+    aspect-ratio: 375 / 533;
+    height: auto;
+    object-fit: contain;
+}
+
+        .quick-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 32px;
+    margin-bottom: 20px;
+    position: relative;
+    clear: both;
+}
+
+.quick-filter {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quick-filter:hover,
+.quick-filter.active {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #FFFFFF;
+}
+    </style>
 </head>
+
 <body>
-<div class="wrap">
-<header class="masthead">
-<button class="bat" id="bat" aria-label="A suspicious little bat">🦇</button><div class="moon">☾</div>
-<div class="kicker">A private collection of translated tales</div>
-<h1>UNDEAD'S ARCHIVE</h1><div class="subtitle">Welcome, nocturnal visitor, to the Midnight Library.</div>
+
+<header>
+    <div class="container topbar">
+        <div class="brand">MEPHINOMALY ☾</div>
+        <button class="theme-button" id="theme-toggle" type="button">
+            ☾ Dark mode
+        </button>
+    </div>
 </header>
-<nav class="nav" aria-label="Main navigation">
-<a href="#archive">✦ Story Archive</a><a href="#characters">✦ The Residents</a><a href="#guide">✦ How to Browse</a><a href="#rules">✦ House Rules</a><button id="theme">☼ / ☾ Theme</button>
-</nav>
-<div class="notice">✧ The library is open after dusk. Mind the bats, and please return your stories. ✧</div>
-<div class="layout">
-<aside class="left">
-<section class="panel"><h2>☾ Rei's Index</h2><p class="guide rei">“Come in, little visitor. Allow me to show you around our collection.”</p>
-<a class="side-link" href="#archive">→ Browse all stories</a><a class="side-link" href="#characters">→ Search by character</a><a class="side-link" href="#guide">→ Archive guide</a><a class="side-link" href="#rules">→ Translation notes</a>
-</section>
-<section class="panel" id="characters" style="margin-top:12px"><h2>✦ The Residents</h2><div class="portrait-list">
-<div class="portrait rei"><b>♛</b>Rei Sakuma</div><div class="portrait adonis"><b>✧</b>Adonis Otogari</div><div class="portrait kaoru"><b>☀</b>Kaoru Hakaze</div><div class="portrait koga"><b>♜</b>Koga Oogami</div>
-</div><p style="font-size:11px">Each has claimed a corner of the archive…</p></section>
-<section class="panel" style="margin-top:12px"><h2>Archive ledger</h2><div class="stat">∞</div><p style="text-align:center;font-size:12px">Stories waiting to be explored</p><p style="font-size:11px">Real translation totals can be wired in from the archive data in a later pass.</p></section>
-</aside>
-<main class="main" id="archive">
-<section class="paper">
-<h2>✧ The Story Stacks ✧</h2><p class="intro">Browse the tales gathered beneath UNDEAD's moon. Search the shelves; the archive will reveal what it holds.</p>
-<div class="tools"><input id="search" placeholder="Search the shelves…" aria-label="Search stories"><select id="sort" aria-label="Sort stories"><option value="featured">Featured order</option><option value="az">Title A–Z</option></select></div>
-<div class="cards" id="cards">
-<article class="story"><small>Story shelf · sample card</small><h3>Moonlit Marginalia</h3><p>A placeholder card to demonstrate the parchment archive styling.</p><span class="tag">UNDEAD</span><span class="tag">REI</span><p><a href="#guide">Explore shelf →</a></p></article>
-<article class="story"><small>Story shelf · sample card</small><h3>Velvet & Silver</h3><p>Actual story cards from your JSON will replace these mock entries.</p><span class="tag">KAORU</span><span class="tag">ADONIS</span><p><a href="#guide">Explore shelf →</a></p></article>
-<article class="story"><small>Story shelf · sample card</small><h3>Howling at the Archive</h3><p>Decorative motifs, but readable titles and controls remain clear.</p><span class="tag">KOGA</span><span class="tag">UNDEAD</span><p><a href="#rules">Explore shelf →</a></p></article>
-<article class="story"><small>Story shelf · sample card</small><h3>The Keeper's Notes</h3><p>Search and sorting in this mockup are just a visual prototype.</p><span class="tag">LIBRARY</span><span class="tag">GUIDE</span><p><a href="#guide">Explore shelf →</a></p></article>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>mephi's directory ☾</h1>
+        <p>please take some time to read my rules, which can be found <a href="./rules.html">here</a>!</p>
+
+        <label class="search-box">
+            <span>⌕</span>
+            <input
+                id="search"
+                type="search"
+                placeholder="Search stories, characters, events..."
+                autocomplete="off"
+            >
+        </label>
+    </section>
+
+    
+<section class="section">
+    <div class="section-heading">✧ FILTERS ✧</div>
+
+
+<div class="homepage-feature-row">
+
+    <div class="undead-quick-filters">
+        <div class="feature-heading">UNDEAD QUICK FILTERS</div>
+        <div id="undead-quick-grid" class="undead-quick-grid">
+            <p>Loading characters...</p>
+        </div>
+    </div>
+
+    <div class="latest-update" id="latest-update">
+        <div class="feature-heading">LATEST UPDATE ✧</div>
+        <div id="latest-update-content">
+            <p>Loading latest update...</p>
+        </div>
+    </div>
+
 </div>
+
+    </div>
+    <details class="advanced-search">
+        <summary>ADVANCED SEARCH</summary>
+
+        <div class="advanced-search-content">
+
+            <h3>Browse characters by agency</h3>
+
+            <div id="agency-tabs" class="agency-tabs" aria-label="Choose an agency">
+            </div>
+
+            <h3 id="agency-heading" class="agency-heading"></h3>
+
+            <div id="character-grid" class="character-grid">
+                <p>Loading characters...</p>
+            </div>
+
+            <h3>Filter translations</h3>
+
+            <div class="filter-row">
+                <select id="unit-filter" aria-label="Filter by unit">
+                    <option value="">All units</option>
+                   <option value="fine">fine</option>
+                     <option value="trickstar">Trickstar</option>
+                     <option value="ryuseitai">RYUSEITAI</option>
+                   <option value="alkaloid">ALKALOID</option>
+                    <option value="eden">Eden</option>
+                     <option value="valkyrie">Valkyrie</option>
+                    <option value="undead">UNDEAD</option>
+                     <option value="rabits">Ra*bits</option>
+                    <option value="akatsuki">AKATSUKI</option>
+                    <option value="mellow-dear-us">MELLOW DEAR US</option>
+                     <option value="knights">Knights</option>
+                </select>
+
+                <select id="type-filter" aria-label="Filter by story type">
+                    <option value="">All story types</option>
+                    <option value="event">Event story</option>
+                    <option value="scout">Scout story</option>
+                    <option value="idol">Idol story</option>
+                    <option value="main">Main story</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <button class="clear-button" id="clear-filters" type="button">
+                    Clear filters
+                </button>
+            </div>
+
+        </div>
+    </details>
+         <div class="quick-filters" aria-label="Quick story filters">
+    <button class="quick-filter active" type="button" data-type="">All</button>
+    <button class="quick-filter" type="button" data-type="event">Event</button>
+    <button class="quick-filter" type="button" data-type="scout">Scout</button>
+    <button class="quick-filter" type="button" data-type="idol">Idol</button>
+    <button class="quick-filter" type="button" data-type="main">Main</button>
+    <button class="quick-filter" type="button" data-type="other">Other</button>
+</div>
+
 </section>
-<section class="panel" id="guide" style="margin-top:12px"><h2>♛ Rei's Welcome</h2><p>“The shelves are arranged by story and character. Use the search field to summon a title, or narrow your search with the archive's filters. Even the oldest tome can be found… eventually.”</p></section>
+
+
+    <section class="section">
+        <div class="archive-heading">
+            <h2>TRANSLATION ARCHIVE</h2>
+            <span class="result-count" id="result-count"></span>
+        </div>
+
+        <div id="story-list">
+            <div class="empty-state">Loading archive...</div>
+        </div>
+    </section>
+
 </main>
-<aside class="right">
-<section class="panel"><h2>♡ Kaoru's Picks</h2><p class="guide kaoru">“Looking for a story to sweep you off your feet? Try wandering into a shelf you haven't visited yet.”</p><a class="side-link" href="#archive">A tale for tonight →</a></section>
-<section class="panel"><h2>✧ Adonis' Guide</h2><p class="guide">“If you are unsure where to begin, choose a character you like. I can help you find stories featuring them.”</p><a class="side-link" href="#characters">Meet the residents →</a></section>
-<section class="panel" id="rules"><h2>⚑ Koga's Rules</h2><p class="guide koga">“Oi! Read the notes before you go digging through the archive!”</p><a class="side-link" href="#rules">Translation / usage notes →</a><p style="font-size:11px">Respect the translator's guidelines. Please do not repost translations without permission.</p></section>
-<section class="panel"><h2>☽ Fact from the crypt</h2><p class="fact" id="fact">Tap the button for a verified fact or quote once a sourced fact list is connected.</p><button class="side-link" id="factbtn" style="width:100%;text-align:left">Another fact, please →</button></section>
-</aside>
-</div>
-<footer class="footer">✦ UNDEAD'S MIDNIGHT LIBRARY ✦<br>Curated with care by Mephi · bat sightings welcome<br><span style="color:var(--gold)">☾</span> <button id="footerbat" style="border:0;background:none;color:inherit">a tiny bat rests here</button> <span style="color:var(--gold)">☽</span><div id="secret">The bat has delivered a secret note: “The night is young. Keep exploring.” 🦇</div></footer>
-</div>
-<script>
-const root=document.documentElement, themeBtn=document.getElementById('theme');
-themeBtn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';});
-const secret=document.getElementById('secret');
-function reveal(){secret.classList.toggle('show');}
-document.getElementById('bat').addEventListener('click',reveal);
-document.getElementById('footerbat').addEventListener('click',reveal);
-const facts=[
-"Fact generator placeholder: connect a curated, sourced Enstars fact-and-quote dataset here.",
-"Quote of the night placeholder: only verified in-game lines will be used in the live archive.",
-"Rei's note: the library's fact cabinet is still being catalogued."
-];
-let factIndex=0;document.getElementById('factbtn').addEventListener('click',()=>{factIndex=(factIndex+1)%facts.length;document.getElementById('fact').textContent=facts[factIndex];});
-const search=document.getElementById('search');search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('.story').forEach(card=>card.hidden=!card.textContent.toLowerCase().includes(q));});
-document.getElementById('sort').addEventListener('change',e=>{const cards=document.getElementById('cards');const items=[...cards.children];if(e.target.value==='az')items.sort((a,b)=>a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent));else items.sort((a,b)=>items.indexOf(a)-items.indexOf(b));items.forEach(item=>cards.appendChild(item));});
-</script>
-</body></html>
+<footer>
+    <div class="contact-note">
+        <p><strong>Found a problem with the archive?</strong></p>
+        <p>
+            Please feel free to contact me on
+            <a href="https://mephinomaly.tumblr.com/" target="_blank" rel="noopener noreferrer">
+                Tumblr ☾.
+            </a>
+            Thanks!
+        </p>
+    </div>
+</footer>
+
+<script src="./archive.js"></script>
+<script src="./page-transition.js"></script>
+</body>
+</html>
