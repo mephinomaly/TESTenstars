@@ -9,10 +9,8 @@
     <meta name="description" content="mephinomaly's translation archive.">
 
     <script>
-        const savedTheme = localStorage.getItem("archive-theme");
-        if (savedTheme) {
-            document.documentElement.dataset.theme = savedTheme;
-        }
+      const savedTheme = localStorage.getItem("archive-theme");
+document.documentElement.dataset.theme = savedTheme || "dark";
     </script>
 
   <link rel="stylesheet" href="./style.css">
@@ -21,7 +19,8 @@
 <body>
 
 
-<header class="manor-header">
+
+<header class="manor-header" id="top">
     <div class="manor-header-inner">
 
         <div class="manor-ornament" aria-hidden="true">
@@ -34,7 +33,7 @@
             <div class="brand">MEPHINOMALY</div>
 
             <span class="manor-subtitle">
-                A Private Collection of Stories & Translations
+                A Private Collection of Stories &amp; Translations
             </span>
         </div>
 
@@ -42,10 +41,6 @@
             <span class="manor-motto">
                 Enter freely, and of your own will.
             </span>
-
-            <button class="theme-button" id="theme-toggle" type="button">
-                ☾ Dark mode
-            </button>
         </div>
 
         <div class="manor-ornament manor-ornament-bottom"
@@ -54,7 +49,21 @@
         </div>
 
     </div>
+
+    <nav class="manor-nav" aria-label="Main navigation">
+        <div class="manor-nav-inner">
+            <a href="#top" class="manor-nav-link">Home</a>
+            <a href="#undead" class="manor-nav-link">UNDEAD</a>
+            <a href="#how-to-browse" class="manor-nav-link">How to Browse</a>
+            <a href="#house-rules" class="manor-nav-link">House Rules</a>
+
+            <button class="theme-button" id="theme-toggle" type="button">
+                ☀ Light mode
+            </button>
+        </div>
+    </nav>
 </header>
+
 
 
 <main class="container">
