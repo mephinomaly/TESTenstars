@@ -3687,3 +3687,49 @@ main.container {
     border-top-color: #8b6a9e;
 }
 
+/* ========================================
+   VICTORIAN MANOR — ORNAMENTAL HEADINGS
+======================================== */
+
+.manor-sidebar h2,
+.manor-main h2,
+.manor-sidebar h3,
+.manor-main h3 {
+    position: relative;
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: 0.08em;
+}
+
+/* Decorative gold divider beneath headings */
+.manor-sidebar h2::after,
+.manor-main h2::after,
+.manor-sidebar h3::after,
+.manor-main h3::after {
+    content: "❧  ✦  ❧";
+    display: block;
+    margin: 7px auto 0;
+    color: var(--manor-gold);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    line-height: 1;
+}
+
+/* Dark mode engraving effect */
+:root[data-theme="dark"] .manor-sidebar h2,
+:root[data-theme="dark"] .manor-main h2,
+:root[data-theme="dark"] .manor-sidebar h3,
+:root[data-theme="dark"] .manor-main h3 {
+    text-shadow: 0 1px 5px rgba(100, 54, 143, 0.3);
+}
+
+/* Keep headings tidy on mobile */
+@media (max-width: 700px) {
+    .manor-sidebar h2::after,
+    .manor-main h2::after,
+    .manor-sidebar h3::after,
+    .manor-main h3::after {
+        margin-top: 5px;
+    }
+}
+
