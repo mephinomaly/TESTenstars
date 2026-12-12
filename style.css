@@ -3835,3 +3835,60 @@ main.container {
         grid-template-columns: 1fr;
     }
 }
+
+/* ADVANCED SEARCH — AGENCY TABS */
+
+.advanced-search-content .agency-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    overflow-x: auto;
+    padding: 6px 2px 10px;
+}
+
+/* Individual agency buttons */
+.advanced-search-content .agency-tab {
+    flex: 1 0 auto;
+    min-width: 0;
+    padding: 9px 10px;
+    white-space: nowrap;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    background: var(--manor-panel-inner);
+    color: var(--text);
+    border: 1px solid var(--manor-line);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* Selected agency — deep purple and antique gold */
+.advanced-search-content .agency-tab.active {
+    background: #47266E;
+    color: #FDD35C;
+    border: 1px solid #FDD35C;
+    box-shadow: inset 0 0 0 1px rgba(253, 211, 92, 0.2);
+}
+
+/* Hover */
+.advanced-search-content .agency-tab:hover:not(.active) {
+    background: var(--manor-panel);
+    border-color: var(--manor-gold);
+}
+
+/* Mobile: keep one row and allow horizontal scrolling */
+@media (max-width: 600px) {
+    .advanced-search-content .agency-tabs {
+        justify-content: flex-start;
+    }
+
+    .advanced-search-content .agency-tab {
+        flex: 0 0 auto;
+    }
+}
+
