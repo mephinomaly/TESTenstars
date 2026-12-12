@@ -153,3 +153,178 @@
 
     .adonis-activity-grid {
         grid
+
+      
+/* =========================================
+   ADONIS' GOTHIC ACTIVITY CARDS
+========================================= */
+
+.adonis-activity-card {
+    --activity-accent: #915DA3;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-height: 260px;
+    padding: 22px 18px;
+
+    text-align: center;
+    text-decoration: none;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(100, 54, 143, 0.18),
+            rgba(25, 15, 35, 0.96)
+        );
+
+    border: 1px solid rgba(145, 93, 163, 0.45);
+    border-radius: 4px;
+
+    box-shadow:
+        inset 0 0 25px rgba(71, 38, 110, 0.18),
+        0 4px 12px rgba(0, 0, 0, 0.2);
+
+    color: var(--text);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Ornamental top detail */
+
+.activity-ornament {
+    color: var(--activity-accent);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+}
+
+/* Icon */
+
+.activity-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 5px rgba(145, 93, 163, 0.25));
+}
+
+/* Card title */
+
+.adonis-activity-card h3 {
+    color: var(--activity-accent);
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+/* Description */
+
+.adonis-activity-card p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 16px;
+    flex-grow: 1;
+}
+
+/* Character label */
+
+.activity-character {
+    color: var(--activity-accent);
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+/* Enter link */
+
+.activity-enter {
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    padding-top: 10px;
+    border-top: 1px solid rgba(145, 93, 163, 0.3);
+    width: 100%;
+}
+
+/* Hover */
+
+.adonis-activity-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--activity-accent);
+
+    box-shadow:
+        inset 0 0 30px rgba(71, 38, 110, 0.25),
+        0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.adonis-activity-card:focus-visible {
+    outline: 2px solid var(--activity-accent);
+    outline-offset: 4px;
+}
+
+/* Individual character accents */
+
+.adonis-card-tarot {
+    --activity-accent: #64368F;
+}
+
+.adonis-card-personality {
+    --activity-accent: #915DA3;
+}
+
+.adonis-card-story {
+    --activity-accent: #47266E;
+}
+
+.adonis-card-quotes {
+    --activity-accent: #C9CACA;
+}
+
+.adonis-card-tomato {
+    --activity-accent: #B85C55;
+}
+
+.adonis-card-photo {
+    --activity-accent: #FDD35C;
+}
+
+/* Light theme */
+
+html[data-theme="light"] .adonis-activity-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(145, 93, 163, 0.12),
+            rgba(245, 237, 230, 0.96)
+        );
+
+    box-shadow:
+        inset 0 0 20px rgba(71, 38, 110, 0.08),
+        0 3px 10px rgba(71, 38, 110, 0.08);
+}
+
+html[data-theme="light"] .adonis-activity-card p {
+    color: #35283D;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .adonis-activity-card {
+        transition: none;
+    }
+
+    .adonis-activity-card:hover {
+        transform: none;
+    }
+}
+
