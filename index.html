@@ -1027,6 +1027,176 @@ body.page-leaving {
     color: #D99AA4;
 }
 
+/* =================================
+   MANOR BUTTON & INTERACTION STYLES
+================================= */
+
+/* Shared button transitions */
+.theme-button,
+.agency-tab,
+.unit-heading,
+.character-button,
+.quick-character-button,
+.quick-filter,
+.clear-button {
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Theme toggle */
+.theme-button {
+    border: 1px solid var(--accent-dark);
+    border-radius: 3px;
+    background: var(--surface-soft);
+    color: var(--accent-dark);
+    padding: 9px 15px;
+    letter-spacing: 0.5px;
+}
+
+.theme-button:hover {
+    background: var(--accent-dark);
+    color: var(--bg);
+    box-shadow: 0 3px 12px var(--shadow);
+}
+
+/* Agency navigation */
+.agency-tab {
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    letter-spacing: 0.5px;
+}
+
+.agency-tab:hover {
+    border-color: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+.agency-tab.active {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #FFFFFF;
+}
+
+/* Unit filter buttons */
+.unit-heading {
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+}
+
+.unit-heading:hover {
+    border-color: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+.unit-heading.selected {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #FFFFFF;
+}
+
+/* Character portrait buttons */
+.character-button {
+    border-color: var(--border);
+}
+
+.character-button:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-dark);
+    box-shadow: 0 0 0 3px var(--surface-soft);
+}
+
+.character-button.selected {
+    border: 3px solid var(--accent-dark);
+    background: var(--surface-soft);
+    box-shadow: 0 0 0 2px var(--accent-dark);
+}
+
+/* UNDEAD character quick filters */
+.quick-character-button {
+    border-radius: 3px;
+}
+
+.quick-character-button:hover {
+    background: var(--surface-soft);
+    transform: translateY(-2px);
+}
+
+.quick-character-button.selected {
+    border-color: var(--accent-dark);
+    background: var(--surface-soft);
+}
+
+/* Quick filter buttons */
+.quick-filter {
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.quick-filter:hover {
+    border-color: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+.quick-filter.active {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #FFFFFF;
+}
+
+/* Clear filters */
+.clear-button {
+    color: var(--accent-dark);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent-dark);
+}
+
+.clear-button:hover {
+    color: var(--text);
+    border-bottom-style: solid;
+}
+
+/* Keyboard accessibility */
+.theme-button:focus-visible,
+.agency-tab:focus-visible,
+.unit-heading:focus-visible,
+.character-button:focus-visible,
+.quick-character-button:focus-visible,
+.quick-filter:focus-visible,
+.clear-button:focus-visible {
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .theme-button,
+    .agency-tab,
+    .unit-heading,
+    .character-button,
+    .quick-character-button,
+    .quick-filter,
+    .clear-button {
+        transition: none;
+    }
+
+    .agency-tab:hover,
+    .unit-heading:hover,
+    .character-button:hover,
+    .quick-character-button:hover,
+    .quick-filter:hover {
+        transform: none;
+    }
+}
+
     </style>
 </head>
 
