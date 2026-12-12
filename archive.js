@@ -1,4 +1,5 @@
 
+
 const characterGrid = document.getElementById("character-grid");
 const storyList = document.getElementById("story-list");
 const searchInput = document.getElementById("search");
@@ -13,7 +14,15 @@ const latestUpdateContent = document.getElementById("latest-update-content");
 let characters = [];
 let stories = [];
 let selectedCharacters = [];
+let selectedStatuses = [];
 let currentAgency = "starmaker";
+
+const statusLabels = {
+    "complete": "Complete",
+    "in-progress": "In progress",
+    "needs-proofreading": "Needs proofreading"
+};
+
 
 const agencies = [
     { id: "starmaker", name: "STARMAKER PRODUCTION" },
@@ -429,19 +438,29 @@ const matchesUnit = unitCharacters.every(id =>
     (story.characters || []).includes(id)
 );
 
-        const matchesType =
-            !typeFilter.value || story.type === typeFilter.value;
+        
+const matchesType =
+    !typeFilter.value || story.type === typeFilter.value;
 
-        const matchesCharacters = selectedCharacters.every(id =>
-            (story.characters || []).includes(id)
-        );
+const matchesCharacters = selectedCharacters.every(id =>
+    (story.characters || []).includes(id)
+);
 
-        return (
-            matchesSearch &&
-            matchesUnit &&
-            matchesType &&
-            matchesCharacters
-        );
+// TRANSLATION STATUS FILTER
+const storyStatuses = story.statuses || [];
+
+const matchesStatuses = selectedStatuses.every(status =>
+    storyStatuses.includes(status)
+);
+
+return (
+    matchesSearch &&
+    matchesUnit &&
+    matchesType &&
+    matchesCharacters &&
+    matchesStatuses
+);
+
     });
 
     storyList.replaceChildren();
@@ -509,21 +528,42 @@ if (story.id === "backdoor") {
         summary.appendChild(thumbnail);
 
 
-        const heading = makeElement("div", "story-heading");
+       
+const heading = makeElement("div", "story-heading");
 
-        heading.appendChild(
-            makeElement("h3", "story-title", story.title)
-        );
+heading.appendChild(
+    makeElement("h3", "story-title", story.title)
+);
 
-        const typeName = (story.type || "story")
-            .replace(/[-_]/g, " ")
-            .replace(/\b\w/g, letter => letter.toUpperCase());
+const typeName = (story.type || "story")
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, letter => letter.toUpperCase());
 
-        heading.appendChild(
-            makeElement("span", "story-type", typeName)
-        );
+heading.appendChild(
+    makeElement("span", "story-type", typeName)
+);
 
-        summary.appendChild(heading);
+// TRANSLATION STATUS LABELS
+const statusContainer = makeElement("div", "story-statuses");
+
+(story.statuses || []).forEach(status => {
+    if (!statusLabels[status]) return;
+
+    const tag = makeElement(
+        "span",
+        `status-tag status-${status}`,
+        statusLabels[status]
+    );
+
+    statusContainer.appendChild(tag);
+});
+
+if (statusContainer.children.length > 0) {
+    heading.appendChild(statusContainer);
+}
+
+summary.appendChild(heading);
+
 
       
         summary.appendChild(
@@ -647,16 +687,24 @@ function renderStoriesWithTransition() {
         });
     }, 90);
 }
+
 function clearFilters() {
     searchInput.value = "";
     unitFilter.value = "";
     typeFilter.value = "";
-    selectedCharacters = [];
 
-  renderCharacters();
-renderUndeadQuickFilters();
-renderStoriesWithTransition();
+    selectedCharacters = [];
+    selectedStatuses = [];
+
+    document.querySelectorAll(".status-filter").forEach(input => {
+        input.checked = false;
+    });
+
+    renderCharacters();
+    renderUndeadQuickFilters();
+    renderStoriesWithTransition();
 }
+
 
 async function loadArchive() {
     try {
@@ -692,6 +740,18 @@ unitFilter.addEventListener("change", () => {
     renderCharacters();
     renderStoriesWithTransition();
 });
+
+// TRANSLATION STATUS FILTER EVENTS
+document.querySelectorAll(".status-filter").forEach(input => {
+    input.addEventListener("change", () => {
+        selectedStatuses = Array.from(
+            document.querySelectorAll(".status-filter:checked")
+        ).map(checkbox => checkbox.value);
+
+        renderStoriesWithTransition();
+    });
+});
+
 
 
 const quickFilterButtons = document.querySelectorAll(".quick-filter");
