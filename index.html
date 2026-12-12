@@ -299,12 +299,17 @@ document.documentElement.dataset.theme = savedTheme || "dark";
     <section class="manor-panel">
         <h2>♡ Kaoru's Picks</h2>
         <p class="character-note kaoru">
-            "Looking for something to sweep you off your feet?
-            Perhaps I can recommend a story..."
+            "Choosing just one is pretty difficult, right? How about this one? I think you'll like it~""
         </p>
-        <p class="panel-small">
-            A few romantic and charming tales await.
-        </p>
+         <button
+        type="button"
+        class="manor-side-link kaoru-surprise-button"
+        id="kaoru-surprise">
+        → Surprise me
+    </button>
+
+    <div id="kaoru-pick-result" aria-live="polite"></div>
+</section>
     </section>
 
     <section class="manor-panel">
