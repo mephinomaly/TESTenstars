@@ -185,6 +185,84 @@ document.documentElement.dataset.theme = savedTheme || "dark";
     </div>
 </section>
 
+<section class="manor-panel advanced-search-panel">
+    <h2>⌕ The Search Chambers</h2>
+
+    <details class="advanced-search">
+        <summary>✧ OPEN THE ADVANCED SEARCH ✧</summary>
+
+        <div class="advanced-search-content">
+            <h3>Browse characters by agency</h3>
+
+            <div id="agency-tabs" class="agency-tabs"
+                 aria-label="Choose an agency"></div>
+
+            <h3 id="agency-heading" class="agency-heading"></h3>
+
+            <div id="character-grid" class="character-grid">
+                <p>Loading characters...</p>
+            </div>
+
+            <h3>Filter translations</h3>
+
+            <div class="filter-row">
+                <select id="unit-filter">
+                    <option value="">All units</option>
+                    <option value="fine">fine</option>
+                    <option value="trickstar">Trickstar</option>
+                    <option value="ryuseitai">RYUSEITAI</option>
+                    <option value="alkaloid">ALKALOID</option>
+                    <option value="eden">Eden</option>
+                    <option value="valkyrie">Valkyrie</option>
+                    <option value="undead">UNDEAD</option>
+                    <option value="rabits">Ra*bits</option>
+                    <option value="akatsuki">AKATSUKI</option>
+                    <option value="mellow-dear-us">MELLOW DEAR US</option>
+                    <option value="knights">Knights</option>
+                </select>
+
+                <select id="type-filter">
+                    <option value="">All story types</option>
+                    <option value="event">Event story</option>
+                    <option value="scout">Scout story</option>
+                    <option value="idol">Idol story</option>
+                    <option value="main">Main story</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <div class="status-filter-group">
+                    <span class="status-filter-heading">
+                        Translation status
+                    </span>
+
+                    <label>
+                        <input type="checkbox" class="status-filter"
+                               value="complete">
+                        Complete
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="status-filter"
+                               value="in-progress">
+                        In progress
+                    </label>
+
+                    <label>
+                        <input type="checkbox" class="status-filter"
+                               value="needs-proofreading">
+                        Needs proofreading
+                    </label>
+                </div>
+
+                <button class="clear-button" id="clear-filters"
+                        type="button">
+                    Clear filters
+                </button>
+            </div>
+        </div>
+    </details>
+</section>
+
 
             <section class="manor-panel" id="how-to-browse">
     <h2>♛ How to Browse the Collection</h2>
@@ -228,83 +306,7 @@ document.documentElement.dataset.theme = savedTheme || "dark";
         </div>
     </section>
 
-    <section class="manor-panel">
-        <h2>⌕ Advanced Search</h2>
-
-        <details class="advanced-search">
-            <summary>✧ OPEN ADVANCED SEARCH ✧</summary>
-
-            <div class="advanced-search-content">
-                <h3>Browse characters by agency</h3>
-
-                <div id="agency-tabs" class="agency-tabs"
-                     aria-label="Choose an agency"></div>
-
-                <h3 id="agency-heading" class="agency-heading"></h3>
-
-                <div id="character-grid" class="character-grid">
-                    <p>Loading characters...</p>
-                </div>
-
-                <h3>Filter translations</h3>
-
-                <div class="filter-row">
-                    <select id="unit-filter">
-                        <option value="">All units</option>
-                   <option value="fine">fine</option>
-                     <option value="trickstar">Trickstar</option>
-                     <option value="ryuseitai">RYUSEITAI</option>
-                   <option value="alkaloid">ALKALOID</option>
-                    <option value="eden">Eden</option>
-                     <option value="valkyrie">Valkyrie</option>
-                    <option value="undead">UNDEAD</option>
-                     <option value="rabits">Ra*bits</option>
-                    <option value="akatsuki">AKATSUKI</option>
-                    <option value="mellow-dear-us">MELLOW DEAR US</option>
-                     <option value="knights">Knights</option>
-                    </select>
-
-                    <select id="type-filter">
-                       <option value="">All story types</option>
-                    <option value="event">Event story</option>
-                    <option value="scout">Scout story</option>
-                    <option value="idol">Idol story</option>
-                    <option value="main">Main story</option>
-                    <option value="other">Other</option>
-                    </select>
-
-                    <div class="status-filter-group">
-                        <span class="status-filter-heading">
-                            Translation status
-                        </span>
-
-                        <label>
-                            <input type="checkbox" class="status-filter"
-                                   value="complete">
-                            Complete
-                        </label>
-
-                        <label>
-                            <input type="checkbox" class="status-filter"
-                                   value="in-progress">
-                            In progress
-                        </label>
-
-                        <label>
-                            <input type="checkbox" class="status-filter"
-                                   value="needs-proofreading">
-                            Needs proofreading
-                        </label>
-                    </div>
-
-                    <button class="clear-button" id="clear-filters"
-                            type="button">
-                        Clear filters
-                    </button>
-                </div>
-            </div>
-        </details>
-    </section>
+   
 
     <section class="manor-panel">
         <h2>♡ Kaoru's Picks</h2>
