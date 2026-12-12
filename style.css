@@ -1331,29 +1331,38 @@ font-weight: bold;
     color: #FFFFFF;
     border-color: var(--accent-dark);
 }
-.unit-characters {
-    grid-column: 1 / -1;
+
+/* Keep all members of a unit on one line */
+.advanced-search-content .unit-characters {
     display: flex;
-    flex-wrap: wrap;
-    gap: 13px;
-    margin-bottom: 2px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    min-width: 0;
 }
 
- .character-button {
-    position: relative;
-    border: 2px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    border-radius: 50%;
-    width: 80px;
-    height: 80px;
-    padding: 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: 0.2s;
+/* Portraits shrink slightly to fit five across */
+.advanced-search-content .character-button {
+    box-sizing: border-box;
+    flex: 1 1 48px;
+    min-width: 0;
+    max-width: 48px;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 3px;
+    border-width: 2px;
 }
+
+.advanced-search-content .character-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
 
 .character-button:hover {
     transform: translateY(-3px);
