@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adonis' Study ☾ | Mephi's Directory</title>
+    <meta name="description" content="A very scientific story quiz prepared by Adonis.">
+
+    <script>
+        const savedTheme = localStorage.getItem("archive-theme");
+        document.documentElement.dataset.theme = savedTheme || "dark";
+    </script>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header class="manor-header" id="top">
+        <div class="manor-header-inner">
+            <div class="manor-ornament" aria-hidden="true">
+                ✧ ━━━━━━━━━━━━━━━━━ ✧
+            </div>
+
+            <div class="manor-brand">
+                <span class="manor-eyebrow">THE UNDEAD MANOR</span>
+                <div class="brand">MEPHINOMALY</div>
+                <span class="manor-subtitle">
+                    enstars stories translated by mephinomaly
+                </span>
+            </div>
+        </div>
+
+        <nav class="manor-nav" aria-label="Main navigation">
+            <div class="manor-nav-inner">
+                <a href="./index.html#top" class="manor-nav-link">Home</a>
+                <a href="./index.html#search" class="manor-nav-link">Search</a>
+                <a href="./index.html#latest-update" class="manor-nav-link">
+                    Latest Updates
+                </a>
+
+                <button class="theme-button" id="theme-toggle" type="button">
+                    ☀ Light mode
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="manor-main">
+        <section class="manor-panel adonis-quiz-panel">
+            <div class="manor-ornament" aria-hidden="true">
+                ✧ ━━━━━━━ ☾ ━━━━━━━ ✧
+            </div>
+
+            <h1>Adonis' Study</h1>
+
+            <p class="character-note adonis">
+                "Please make yourself comfortable. I have prepared a small
+                quiz to help you find a story for the evening."
+            </p>
+
+            <div id="adonis-quiz">
+                <p class="adonis-quiz-intro">
+                    Answer a few very scientific questions.
+                    The results may or may not be scientifically valid.
+                </p>
+
+                <button
+                    type="button"
+                    class="adonis-quiz-start"
+                    id="adonis-quiz-start">
+                    Begin the very scientific quiz ✧
+                </button>
+            </div>
+
+            <p class="adonis-quiz-back">
+                <a href="./index.html">↶ Return to the manor</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="./adonis-quiz.js"></script>
+</body>
+</html>
