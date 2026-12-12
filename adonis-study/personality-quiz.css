@@ -351,3 +351,78 @@ body.light-theme #quiz-error-message {
         transform: none;
     }
 }
+/* =========================================
+   PERSONALITY QUIZ — MANOR HEADER FIX
+========================================= */
+
+.personality-quiz-page .manor-header,
+body .manor-header {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 30px 20px 26px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(145, 93, 163, 0.13),
+            transparent 70%
+        ),
+        var(--surface);
+    border-bottom: 3px double var(--gold);
+    box-shadow: 0 5px 22px var(--shadow);
+    box-sizing: border-box;
+}
+
+.manor-header-inner {
+    display: block;
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.manor-logo {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+}
+
+.manor-header .manor-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px auto;
+    padding: 9px;
+    background: var(--surface);
+    border: 3px double var(--gold);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+.manor-header .manor-nav a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 2px outset var(--gold);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.manor-header .manor-nav a:hover {
+    background: var(--gold);
+    color: #2c1838;
+}
+
+.manor-header .theme-toggle {
+    display: inline-block;
+    margin-top: 10px;
+}
