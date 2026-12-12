@@ -7,120 +7,98 @@
  
 /* MAJOR ARCANA — 22 CARDS */
 
-const majorArcana = [
 
+const majorArcana = [
     {
         id: "the-fool",
-        meaning: "A new beginning, an unexpected opportunity, and the courage to take a leap into the unknown.",
-        comment: "Fufufu~! A new adventure awaits! Whether you are ready for it is another matter entirely."
+        readings: {
+            love: "Fufu, maybe you should say yes to that date...",
+            general: "Change is scary, but don't let that stop you from trying new things.",
+            career: "Looks like somethin' pretty exciting's gonna happen to ya real soon. That's only if you say yes, though.",
+            past: "Perhaps you were too hasty in the beginning.",
+            present: "You stand at the precipice of something new. Won't you take a look at what life has in store for you?",
+            future: "Adventure is waiting for you, if you give it a chance."
+        }
     },
     {
         id: "the-magician",
-        meaning: "You already possess the skills and resources you need. It is time to put them to use.",
-        comment: "The tools are in your hands. Surely you can manage something with them... surely?"
+        readings: {
+            love: "If you make the first move and throw a wink or two in there, something beautiful's gonna bloom! But, uh, just be wary of people who seem too good to be true...",
+            general: "You have everything you need to shape your own future. I believe in you.",
+            career: "You might get a chance to show off soon! So keep yer head up and be proud of what you can do!",
+            past: "Your keen mind and wit lead you to where you are now.",
+            present: "Isn't it high time you put your talents to good use?",
+            future: "An opportunity to turn your ambitions into reality lies in your future. Ooo, how exciting! 🎵"
+        }
     },
     {
         id: "the-high-priestess",
-        meaning: "Trust your intuition. Not everything needs to be understood immediately.",
-        comment: "There are secrets yet to be revealed. Perhaps you should stop asking questions and listen to your instincts."
+        readings: {
+            love: "Someone's got a crush on you! Listen to your heart and she'll take you exactly where you need to be.",
+            general: "Do not rush when it comes to decision making. Something important may reveal itself if given time.",
+            career: "Make sure you've got all the information possible before making a decision, alright?! And keep your plans to yourself, you never know who's listenin'...",
+            past: "There may have been unspoken feelings or an important truth you failed to recognise. Your intuition may have been trying to tell you something all along...",
+            present: "You stand before a mystery yet to be unravelled. Look inward, my dear. The answers you seek may already reside within you.",
+            future: "A revelation awaits you. Something once hidden may soon come to light, bringing with it a newfound understanding. Have patience, for all shall be revealed in due time."
+        }
     },
     {
         id: "the-empress",
-        meaning: "Creativity, comfort, abundance, and the importance of caring for yourself and others.",
-        comment: "You deserve a little luxury. I suggest accepting this gracious permission to indulge yourself."
+        readings: {
+            love: "Ooh, someone's in for a little romance! This card speaks of affection, warmth and a love that has plenty of room to blossom. You may find yourself being cherished by someone special, or perhaps it's time to let someone into your heart. Don't be afraid to spoil yourself a little, either. You deserve to be adored!",
+            general: "",
+            career: "Looks like your hard work could finally start paying off! Keep workin' at what you're good at, but don't forget t'take care of yourself, either. You won't get anywhere if ya run yourself into the ground!",
+            past: "Comfort or affection may have shaped the person you are today. Perhaps someone once gave you the love and care you needed to flourish.",
+            present: "You are surrounded by opportunities for growth and happiness. Nurture the things you hold dear as even the smallest seed may blossom into something beautiful.",
+            future: "A prosperous and fulfilling period awaits you, if you are patient enough."
+        }
     },
     {
         id: "the-emperor",
-        meaning: "Structure, stability, responsibility, and taking control of a situation.",
-        comment: "Someone must take charge. If nobody else volunteers, perhaps it shall have to be you."
+        readings: {
+            love: "Hmm, it seems someone might be looking for something a little more serious! Perhaps someone dependable is waiting to sweep you off your feet. Just be careful not to let your desire for security turn into possessiveness. After all, love should never feel like a cage!",
+            general: "You may find yourself in a position where others depend on you. Have confidence in your abilities and don't shy away from responsibility. Remember, true strength means knowing when to protect those around you.",
+            career: "Quit messin' around and get your act together! If you wanna get anywhere, you're gonna need a proper plan and the determination to see it through. Don't expect success to just fall into your lap!",
+            past: "Past responsibilities taught you the importance of standing on your own two feet.",
+            present: "It is time to take command of your circumstances. Do not allow uncertainty to dictate your actions, as a steady hand shall guide you through.",
+            future: "Greater responsibility or a position of influence may await you. Through patience, discipline and determination, you shall build something that will stand the test of time."
+        }
     },
     {
         id: "the-hierophant",
-        meaning: "Tradition, learning, guidance, and discovering wisdom through established knowledge.",
-        comment: "Perhaps there is something to be learned from those who came before you. How dreadfully sensible."
+        readings: {
+            love: "You may find yourself drawn to someone who wants something serious and long-lasting. After all, a little romance is wonderful, but having someone who shares your dreams and understands your heart? That's something truly special.",
+            general: "Don't be afraid to seek advice from those you trust. You may also find yourself becoming part of something meaningful. Remember to stay true to your beliefs, even when others disagree.",
+            career: "You can't expect to get anywhere if you refuse to learn from people who've been doin' this longer than you! Don't think you're too good to ask for advice, alright? But don't just blindly follow orders either, you gotta do what works for you!",
+            past: "The values and lessons passed down to you have played an important role in shaping who you are today. Perhaps a teacher or someone you greatly admired once guided you along your path.",
+            present: "Seek the wisdom of those who have walked this path before you. Do not let pride prevent you from accepting a helping hand.",
+            future: "You may find yourself drawn towards a community or path that shares your deepest beliefs. Sometimes, the oldest traditions hold the answers we seek."
+        }
     },
     {
         id: "the-lovers",
-        meaning: "Connection, affection, important choices, and the values that bring people together.",
-        comment: "Ah, love! Or perhaps simply the difficult task of deciding what you actually want."
+        readings: {
+            love: "It seems romance might be in the air. Don't be afraid to open your heart and let yourself fall in love. Just remember, a truly wonderful romance needs more than butterflies in your stomach. Trust and a little mutual affection go a long way!",
+            general: "You may soon face an important decision, so consider what truly matters to you before choosing your path. A sincere heart will rarely lead you astray.",
+            career: "You're gonna find yourself working alongside someone who thinks the same as you. Just make sure you're both on the same page, alright? And if you've gotta make a decision, figure out what YOU actually want.",
+            past: "A meaningful relationship or an important decision made with your heart may have shaped the path you walk today. Perhaps someone once entered your life and changed it in ways you never expected.",
+            present: "Your heart stands before an important choice. Consider what you truly desire, my dear, and whether the connections you cherish reflect your deepest values. Do not mistake fleeting desire for forever.",
+            future: "A meaningful connection or romantic encounter may await you. Yet remember, even fate leaves certain choices in our hands."
+        }
     },
     {
         id: "the-chariot",
-        meaning: "Determination, ambition, and pushing forward despite obstacles.",
-        comment: "Forward! Forward! Do not let a little inconvenience stop you now."
-    },
-    {
-        id: "strength",
-        meaning: "Patience, compassion, inner courage, and learning to manage difficult emotions.",
-        comment: "True strength is not always loud. Though I suppose you may still complain a little."
-    },
-    {
-        id: "the-hermit",
-        meaning: "Reflection, solitude, and taking time away from distractions to find your own answers.",
-        comment: "A little time alone may do you good. Try not to disappear for several weeks, though."
-    },
-    {
-        id: "wheel-of-fortune",
-        meaning: "A change in circumstances, unexpected opportunities, and the unpredictable nature of fate.",
-        comment: "The wheel turns! Whether it turns in your favour remains to be seen. How exciting."
-    },
-    {
-        id: "justice",
-        meaning: "Honesty, fairness, accountability, and facing the consequences of your decisions.",
-        comment: "The truth has a habit of appearing eventually. I do hope you have been behaving yourself."
-    },
-    {
-        id: "the-hanged-man",
-        meaning: "A pause, a change in perspective, and accepting that some things cannot be rushed.",
-        comment: "Perhaps you should stop struggling against the situation. Have you considered simply waiting?"
-    },
-    {
-        id: "death",
-        meaning: "The end of one chapter and the beginning of another. Transformation and necessary change.",
-        comment: "Do not look so frightened! This is about change, not your untimely demise. Probably."
-    },
-    {
-        id: "temperance",
-        meaning: "Balance, moderation, patience, and finding a peaceful middle ground.",
-        comment: "A little restraint would not hurt. Though I cannot promise that I practise what I preach."
-    },
-    {
-        id: "the-devil",
-        meaning: "Temptation, unhealthy attachments, indulgence, and recognising what holds you back.",
-        comment: "Oh? Something has caught your attention, has it? I wonder whether it is good for you."
-    },
-    {
-        id: "the-tower",
-        meaning: "Sudden disruption, unexpected revelations, and the collapse of something unstable.",
-        comment: "Fufufu~! Something may come crashing down. Perhaps keep your favourite possessions somewhere safe."
-    },
-    {
-        id: "the-star",
-        meaning: "Hope, renewal, inspiration, and finding reasons to believe in a brighter future.",
-        comment: "Look up! Even the darkest night has its stars. How wonderfully sentimental."
-    },
-    {
-        id: "the-moon",
-        meaning: "Uncertainty, imagination, hidden fears, and situations that are not quite what they seem.",
-        comment: "Not everything is as it appears. Then again, perhaps you simply need more sleep."
-    },
-    {
-        id: "the-sun",
-        meaning: "Joy, success, confidence, warmth, and a period of happiness or clarity.",
-        comment: "How dazzling! It seems the universe has decided to be rather nice to you for once."
-    },
-    {
-        id: "judgement",
-        meaning: "Self-reflection, awakening, forgiveness, and an opportunity to move forward.",
-        comment: "It is time to answer the call! Preferably after you have finished whatever you are doing."
-    },
-    {
-        id: "the-world",
-        meaning: "Completion, achievement, fulfilment, and reaching the end of an important journey.",
-        comment: "What a splendid conclusion! Take a moment to appreciate how far you have come."
+        readings: {
+            love: "Be careful not to force a relationship or try to control the other person's feelings. But if you talk to one another honestly, that'll help a bunch.",
+            general: "Take control of your circumstances rather than allowing setbacks to discourage you. You have the strength and determination to overcome challenges.",
+            career: "You're making progress! But, oi, don't let this get to your head! 'Cos that'll send you straight back down to the bottom.",
+            past: "You may have overcome significant obstacles through persistence.",
+            present: "Conflicting priorities or emotions may be pulling you in different directions; find a way to balance them.",
+            future: "You may soon find yourself moving toward a goal with renewed confidence and purpose."
+        }
     }
-
 ];
+
 
 
 /* MINOR ARCANA — 56 CARDS */
