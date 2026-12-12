@@ -932,6 +932,101 @@ body.page-leaving {
     border-color: var(--accent-dark);
     color: #FFFFFF;
 }
+         
+/* =================================
+   TRANSLATION STATUS FILTERS
+================================= */
+
+.status-filter-group {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.status-filter-heading {
+    flex-basis: 100%;
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.status-filter-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.status-filter-group label:hover {
+    color: var(--accent-dark);
+}
+
+.status-filter-group input[type="checkbox"] {
+    accent-color: var(--accent-dark);
+    cursor: pointer;
+    width: 14px;
+    height: 14px;
+}
+
+/* Story status labels */
+
+.story-statuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+}
+
+.status-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.status-complete {
+    color: #55745A;
+    background: rgba(119, 151, 123, 0.10);
+}
+
+.status-in-progress {
+    color: #89651F;
+    background: rgba(178, 139, 67, 0.10);
+}
+
+.status-needs-proofreading {
+    color: #98545E;
+    background: rgba(173, 115, 123, 0.10);
+}
+
+/* Dark theme adjustments */
+
+:root[data-theme="dark"] .status-complete {
+    color: #A6C9A8;
+}
+
+:root[data-theme="dark"] .status-in-progress {
+    color: #E0BE76;
+}
+
+:root[data-theme="dark"] .status-needs-proofreading {
+    color: #D99AA4;
+}
+
     </style>
 </head>
 
