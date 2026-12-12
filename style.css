@@ -3921,3 +3921,11 @@ main.container {
     }
 }
 
+/* UNDEAD QUICK FILTERS — SELECTED OUTLINE */
+
+.undead-quick-filter.selected {
+    outline: 2px solid var(--manor-gold);
+    outline-offset: 3px;
+    box-shadow: 0 0 8px rgba(253, 211, 92, 0.25);
+}
+
