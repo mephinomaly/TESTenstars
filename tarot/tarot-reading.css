@@ -440,3 +440,28 @@
     }
 }
 
+/* UNDEAD TAROT READERS */
+
+.tarot-reader-name {
+    color: var(--manor-gold);
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.tarot-spread-button[data-reader="kaoru"]:hover {
+    border-color: #FDD35C;
+}
+
+.tarot-spread-button[data-reader="adonis"]:hover {
+    border-color: #915DA3;
+}
+
+.tarot-spread-button[data-reader="koga"]:hover {
+    border-color: #C9CACA;
+}
+
+.tarot-spread-button[data-reader="rei"]:hover {
+    border-color: #64368F;
+}
+
+
