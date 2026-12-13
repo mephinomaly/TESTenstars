@@ -128,6 +128,30 @@
    
       { "text": "I'm a 100% sober", "scores": { "rei": 1 } }
     ]
+  },
+    {
+    "id": "different-unit",
+    "question": "You have to produce a different unit. Who are you settling for?",
+    "answers": [
+   
+      { "text": "RYUSEITAI", "scores": { "kaoru": 1 } },
+       { "text": "Eden", "scores": { "kaoru": 1 } },
+     { "text": "Mellow Dear Us", "scores": { "kaoru": 1 } },
+       { "text": "MaM", "scores": { "kaoru": 1 } },
+      { "text": "Trickstar", "scores": { "koga": 1 } },
+       { "text": "Crazy B", "scores": { "koga": 1 } },
+       { "text": "Switch", "scores": { "koga": 1 } },
+      { "text": "Double Face", "scores": { "koga": 1 } },
+      { "text": "ALKALOID", "scores": { "adonis": 1 } },
+       { "text": "Rabits", "scores": { "adonis": 1 } },
+       { "text": "AKATSUKI", "scores": { "adonis": 1 } },
+       { "text": "Special For Princess", "scores": { "adonis": 1 } },
+   { "text": "Valkyrie", "scores": { "rei": 1 } },
+      { "text": "fine", "scores": { "rei": 1 } },
+        { "text": "2wink", "scores": { "rei": 1 } },
+        { "text": "Knights", "scores": { "rei": 1 } }
+    ]
   }
+
 
 ]
