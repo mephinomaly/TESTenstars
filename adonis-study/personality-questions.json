@@ -117,7 +117,7 @@
   },
    {
     "id": "out-of-context",
-    "question": "Pick an out of context UNDEAD quote",
+    "question": "Pick an UNDEAD quote",
     "answers": [
    
       { "text": "Someone inside you? What?", "scores": { "kaoru": 1 } },
@@ -193,6 +193,50 @@
       { "text": "Long Island iced tea", "scores": { "adonis": 1 } },
    
       { "text": "A pint of Stella", "scores": { "rei": 1 } }
+    ]
+  },
+   {
+    "id": "bullet-mellow",
+    "question": "You have to kill a member of Mellow Dear Us. Who's getting the bullet to the head?",
+    "answers": [
+   
+      { "text": "Juis", "scores": { "kaoru": 1 } },
+    
+      { "text": "Nozomi", "scores": { "koga": 1 } },
+     
+      { "text": "Mashu", "scores": { "adonis": 1 } },
+   
+      { "text": "Chitose", "scores": { "rei": 1 } }
+    ]
+  },
+  {
+    "id": "stuck-island",
+    "question": "You're stuck on a deserted island. You have to sacrifice a member of Crazy:B to survive. Who do you pick?",
+    "answers": [
+   
+      { "text": "Kohaku", "scores": { "kaoru": 1 } },
+    
+      { "text": "HiMERU", "scores": { "koga": 1 } },
+     
+      { "text": "Rinne", "scores": { "adonis": 1 } },
+   
+      { "text": "Niki", "scores": { "rei": 1 } }
+    ]
+  },
+    {
+    "id": "twisted-wonderland",
+    "question": "What dorm would you be in from Twisted Wonderland?",
+    "answers": [
+   
+      { "text": "Pomefiore", "scores": { "kaoru":  } },
+    
+      { "text": "Savanaclaw", "scores": { "koga": 1 } },
+        { "text": "Ignihyde", "scores": { "koga": 1 } },
+    
+      { "text": "Heartslabyul", "scores": { "adonis": 1 } },
+      { "text": "Scarabia", "scores": { "adonis": 1 } },
+   { "text": "Diasomnia", "scores": { "rei": 1 } },
+      { "text": "Octavinelle", "scores": { "rei", "kaoru": 1 } }
     ]
   }
 
