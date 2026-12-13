@@ -17,7 +17,7 @@ const quizCharacters = {
     kaoru: {
         name: "Kaoru Hakaze",
         description:
-            "Largely unphased by unusual characters, ou're sociable and charming, and value deep connection with others. Beneath your easygoing exterior, there may be more depth than others expect.",
+            "Largely unphased by unusual characters, you're sociable and charming, and value deep connections with others. Beneath your easygoing exterior, there may be more depth than others expect.",
         flavor:
             "Fufu, two Kaoru Hakazes, you say? Maybe fate brought us together~"
     },
