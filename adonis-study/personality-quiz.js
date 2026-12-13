@@ -175,8 +175,12 @@ async function startQuiz() {
    DISPLAY QUESTION
 ========================================= */
 
+
 function displayQuestion() {
     answerLocked = false;
+
+    // Remove special styling left over from the space-launch question.
+    answersContainer.classList.remove("space-launch-grid");
 
     const question = selectedQuestions[currentQuestionIndex];
 
@@ -191,7 +195,6 @@ function displayQuestion() {
         `Question ${questionNumber} of ${totalQuestions}`;
 
     progressPercent.textContent = `${percentage}%`;
-
     progressFill.style.width = `${percentage}%`;
 
     questionElement.textContent = question.question;
@@ -203,27 +206,33 @@ function displayQuestion() {
 
     nextButton.disabled = true;
 
-   if (question.id === "space-launch") {
-    displaySpaceLaunchAnswers(question);
-    return;
-}
+    // Special image cards for the space-launch question.
+    if (question.id === "space-launch") {
+        displaySpaceLaunchAnswers(question);
+        return;
+    }
 
-const shuffledAnswers = shuffleArray(question.answers);
+    // Regular answer buttons for every other question.
+    const shuffledAnswers = shuffleArray(question.answers);
 
-shuffledAnswers.forEach(answer => {
-    const button = document.createElement("button");
-    button.textContent = answer.text;
-    button.addEventListener("click", () => selectAnswer(answer, button));
-    answersContainer.appendChild(button);
-});
+    shuffledAnswers.forEach(answer => {
+        const button = document.createElement("button");
 
-        answersContainer.appendChild(answerButton);
+        button.textContent = answer.text;
+
+        button.addEventListener("click", () => {
+            selectAnswer(answer, button);
+        });
+
+        answersContainer.appendChild(button);
     });
 }
+
 
 /* =========================================
    SELECT ANSWER AND AUTO-ADVANCE
 ========================================= */
+
 
 function selectAnswer(answer, clickedButton) {
     if (answerLocked) {
@@ -249,13 +258,22 @@ function selectAnswer(answer, clickedButton) {
         }
     });
 
-   selectionMessage.textContent = "";
+    selectionMessage.textContent = "";
 
-currentQuestionIndex++;
+    currentQuestionIndex++;
 
-if (currentQuestionIndex < selectedQuestions.length) {
-    displayQuestion();
-   function displaySpaceLaunchAnswers(question) {
+    if (currentQuestionIndex < selectedQuestions.length) {
+        displayQuestion();
+    } else {
+        displayResult();
+    }
+}
+
+/* =========================================
+   SPACE LAUNCH QUESTION
+========================================= */
+
+function displaySpaceLaunchAnswers(question) {
     const imageNames = {
         "HiMERU": "himeru",
         "Nozomi Madoka": "nozomi",
@@ -312,14 +330,12 @@ function selectSpaceLaunchAnswer(answer, clickedButton) {
         }
     });
 
-    // Award the selected answer's points.
     Object.entries(answer.scores).forEach(([character, points]) => {
         if (scores.hasOwnProperty(character)) {
             scores[character] += points;
         }
     });
 
-    // Wait for the launch animation before moving on.
     setTimeout(() => {
         answersContainer.classList.remove("space-launch-grid");
 
@@ -332,10 +348,7 @@ function selectSpaceLaunchAnswer(answer, clickedButton) {
         }
     }, 1200);
 }
-} else {
-    displayResult();
-}
-}
+
 
 /* =========================================
    CALCULATE AND DISPLAY RESULT
