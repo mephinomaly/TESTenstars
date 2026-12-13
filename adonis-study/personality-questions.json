@@ -167,7 +167,7 @@
     ]
   },
    {
-    "id": "pet",
+    "id": "pick-pet",
     "question": "Pick a pet",
     "answers": [
    
