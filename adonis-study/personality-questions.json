@@ -239,20 +239,15 @@
       { "text": "Octavinelle", "scores": { "rei": 1 } }
     ]
   },
-  {
+   {
     "id": "adonis-merch",
     "question": "Pick some Adonis merch I own",
     "answers": [
-   
-      { "image": "potrait.jpg", "scores": { "kaoru": 1 } },
-    
-      { "image": "manju.jpg", "scores": { "koga": 1 } },
-     
-      { "image": "badge.jpg", "scores": { "adonis": 1 } },
-   
-      { "image": "keychain.jpg", "scores": { "rei": 1 } }
+      { "text": "Portrait", "image": "potrait.jpg", "scores": { "kaoru": 1 } },
+      { "text": "Manju", "image": "manju.jpg", "scores": { "koga": 1 } },
+      { "text": "Badge", "image": "badge.jpg", "scores": { "adonis": 1 } },
+      { "text": "Keychain", "image": "keychain.jpg", "scores": { "rei": 1 } }
     ]
-  },
-
-
+  }
 ]
+
