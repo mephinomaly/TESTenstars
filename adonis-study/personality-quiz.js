@@ -215,17 +215,22 @@ function displayQuestion() {
     // Regular answer buttons for every other question.
     const shuffledAnswers = shuffleArray(question.answers);
 
-    shuffledAnswers.forEach(answer => {
-        const button = document.createElement("button");
+  
+shuffledAnswers.forEach(answer => {
+    const button = document.createElement("button");
 
-        button.textContent = answer.text;
+    // Apply the gothic answer-card styling.
+    button.classList.add("quiz-answer-card");
 
-        button.addEventListener("click", () => {
-            selectAnswer(answer, button);
-        });
+    button.textContent = answer.text;
 
-        answersContainer.appendChild(button);
+    button.addEventListener("click", () => {
+        selectAnswer(answer, button);
     });
+
+    answersContainer.appendChild(button);
+});
+
 }
 
 
