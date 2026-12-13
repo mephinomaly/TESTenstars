@@ -984,6 +984,7 @@ html[data-theme="light"] #quiz-answers .quiz-answer-card.selected {
 .space-launch-card {
     position: relative;
     display: flex;
+   overflow: hidden;
     flex-direction: column;
     align-items: center;
     gap: 8px;
@@ -998,10 +999,10 @@ html[data-theme="light"] #quiz-answers .quiz-answer-card.selected {
 
 .space-launch-card img {
     width: 100%;
-    height: 220px;
-    object-fit: cover;
-    object-position: center;
-    display: block
+    aspect-ratio: 316 / 450;
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
 
 .space-launch-card span {
