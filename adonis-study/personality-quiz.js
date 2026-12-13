@@ -2,7 +2,7 @@
 /* =========================================
    UNDEAD PERSONALITY QUIZ
 ========================================= */
-
+console.log("QUIZ SCRIPT STARTED");
 const questionBankURL = "./personality-questions.json";
 
 const characters = {
@@ -302,3 +302,4 @@ errorRetryButton.addEventListener("click", loadQuestions);
 ========================================= */
 
 loadQuestions();
+console.log("QUIZ SCRIPT FINISHED — startQuiz:", typeof startQuiz);
