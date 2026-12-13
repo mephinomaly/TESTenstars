@@ -153,20 +153,21 @@ async function loadQuestions() {
    START / RESTART QUIZ
 ========================================= */
 
-function startQuiz() {
+async function startQuiz() {
     if (allQuestions.length < 7) {
-        loadQuestions();
+        await loadQuestions();
+    }
+
+    if (allQuestions.length < 7) {
+        console.error("Quiz cannot start: questions are unavailable.");
         return;
     }
 
     resetScores();
-
     currentQuestionIndex = 0;
-
     selectedQuestions = shuffleArray(allQuestions).slice(0, 7);
 
     showScreen(quizQuestionScreen);
-
     displayQuestion();
 }
 
