@@ -5,7 +5,7 @@
 console.log("QUIZ SCRIPT STARTED");
 const questionBankURL = "./personality-questions.json";
 
-const characters = {
+const quizCharacters = {
     adonis: {
         name: "Adonis Otogari",
         description:
