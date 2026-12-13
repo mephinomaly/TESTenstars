@@ -180,7 +180,10 @@ function displayQuestion() {
     answerLocked = false;
 
     // Remove special styling left over from the space-launch question.
-    answersContainer.classList.remove("space-launch-grid");
+   answersContainer.classList.remove(
+    "space-launch-grid",
+    "image-answer-grid"
+);
 
     const question = selectedQuestions[currentQuestionIndex];
 
@@ -206,22 +209,25 @@ function displayQuestion() {
 
     nextButton.disabled = true;
 
-    // Special image cards for the space-launch question.
-    if (question.id === "space-launch") {
-        displaySpaceLaunchAnswers(question);
-        return;
-    }
+ // Special image cards for the space-launch question.
+if (question.id === "space-launch") {
+    displaySpaceLaunchAnswers(question);
+    return;
+}
 
-    // Regular answer buttons for every other question.
-    const shuffledAnswers = shuffleArray(question.answers);
+// Picture answers for questions that contain an image property.
+if (question.answers.some(answer => answer.image)) {
+    displayImageAnswers(question);
+    return;
+}
 
-  
+// Regular shuffled answer buttons for every other question.
+const shuffledAnswers = shuffleArray(question.answers);
+
 shuffledAnswers.forEach(answer => {
     const button = document.createElement("button");
 
-    // Apply the gothic answer-card styling.
     button.classList.add("quiz-answer-card");
-
     button.textContent = answer.text;
 
     button.addEventListener("click", () => {
@@ -230,9 +236,37 @@ shuffledAnswers.forEach(answer => {
 
     answersContainer.appendChild(button);
 });
-
 }
 
+/* =========================================
+   DISPLAY PICTURE ANSWERS
+========================================= */
+
+function displayImageAnswers(question) {
+    answersContainer.classList.add("image-answer-grid");
+
+    question.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.classList.add("quiz-image-answer");
+        button.type = "button";
+
+        const img = document.createElement("img");
+        img.src = `../images/quiz/${answer.image}`;
+        img.alt = answer.text;
+
+        const label = document.createElement("span");
+        label.textContent = answer.text;
+
+        button.appendChild(img);
+        button.appendChild(label);
+
+        button.addEventListener("click", () => {
+            selectAnswer(answer, button);
+        });
+
+        answersContainer.appendChild(button);
+    });
+}
 
 /* =========================================
    SELECT ANSWER AND AUTO-ADVANCE
@@ -303,16 +337,13 @@ function displaySpaceLaunchAnswers(question) {
         image.src = `../images/quiz/${imageNames[answer.text]}.jpg`;
         image.alt = answer.text;
 
-      
-
         button.appendChild(image);
-        
 
         button.addEventListener("click", () => {
             selectSpaceLaunchAnswer(answer, button);
         });
- answersContainer.appendChild(button);
-       
+
+        answersContainer.appendChild(button);
     });
 }
 
@@ -341,7 +372,10 @@ function selectSpaceLaunchAnswer(answer, clickedButton) {
     });
 
     setTimeout(() => {
-        answersContainer.classList.remove("space-launch-grid");
+        answersContainer.classList.remove(
+    "space-launch-grid",
+    "image-answer-grid"
+);
 
         currentQuestionIndex++;
 
