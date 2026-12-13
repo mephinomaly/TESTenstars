@@ -4,39 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Which UNDEAD Member Are You? | Adonis' Study</title>
+    <title>The Witch's Reading ☾</title>
+    <meta name="description" content="A mysterious tarot reading with UNDEAD.">
 
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="./personality-quiz.css">
+    <script>
+        const savedTheme = localStorage.getItem("archive-theme");
+        document.documentElement.dataset.theme = savedTheme || "dark";
+    </script>
+
+   <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./tarot-reading.css">
 </head>
 
 <body>
 
-  
-<!-- MANOR HEADER -->
 <header class="manor-header" id="top">
     <div class="manor-header-inner">
-
         <div class="manor-ornament" aria-hidden="true">
             ✧ ━━━━━━━━━━━━━━━━━ ✧
         </div>
 
         <div class="manor-brand">
             <span class="manor-eyebrow">THE UNDEAD MANOR</span>
-
             <div class="brand">MEPHINOMALY</div>
-
             <span class="manor-subtitle">
                 enstars stories translated by mephinomaly
             </span>
         </div>
-
     </div>
 
     <nav class="manor-nav" aria-label="Main navigation">
         <div class="manor-nav-inner">
-            <a href="../index.html" class="manor-nav-link">Home</a>
-            <a href="./adonis-study.html#activities" class="manor-nav-link">Activities</a>
+            <a href="../index.html#top" class="manor-nav-link">Home</a>
+            <a href="../index.html#search" class="manor-nav-link">Search</a>
+            <a href="../index.html#latest-update" class="manor-nav-link">
+                Latest Updates
+            </a>
 
             <button class="theme-button" id="theme-toggle" type="button">
                 ☀ Light mode
