@@ -303,17 +303,16 @@ function displaySpaceLaunchAnswers(question) {
         image.src = `../images/quiz/${imageNames[answer.text]}.jpg`;
         image.alt = answer.text;
 
-        const name = document.createElement("span");
-        name.textContent = answer.text;
+      
 
         button.appendChild(image);
-        button.appendChild(name);
+        
 
         button.addEventListener("click", () => {
             selectSpaceLaunchAnswer(answer, button);
         });
-
-        answersContainer.appendChild(button);
+ answersContainer.appendChild(button);
+       
     });
 }
 
