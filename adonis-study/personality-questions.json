@@ -33,10 +33,29 @@
     "id": "kanji",
     "question": "What Japanese kanji speaks to you?",
     "answers": [
-      { "text": "泳 or 遂", "scores": { "kaoru": 2 } },
-      { "text": "慌 or 祭", "scores": { "koga": 2 } },
-      { "text": "鏡 or 謙", "scores": { "adonis": 2 } },
-      { "text": "兆 or 憂", "scores": { "rei": 2 } }
+      { "text": "泳",
+        "scores": {"kaoru": 1 } },
+      "answers": [
+      { "text": "遂",
+        "scores": {"kaoru": 1 } },
+          "answers": [
+      { "text": "慌",
+        "scores": {"koga": 1 } },
+              "answers": [
+      { "text": "祭",
+        "scores": {"koga": 1 } },
+                  "answers": [
+      { "text": "鏡",
+        "scores": {"adonis": 1 } },
+                      "answers": [
+      { "text": "謙",
+        "scores": {"adonis": 1 } },
+                         "answers": [
+      { "text": "兆",
+        "scores": {"rei": 1 } },
+                           "answers": [
+      { "text": "憂",
+        "scores": {"rei": 1 } }
     ]
   },
   {
