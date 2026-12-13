@@ -997,11 +997,11 @@ html[data-theme="light"] #quiz-answers .quiz-answer-card.selected {
 }
 
 .space-launch-card img {
-    display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    height: 220px;
     object-fit: cover;
-    border-radius: 8px;
+    object-position: center;
+    display: block
 }
 
 .space-launch-card span {
