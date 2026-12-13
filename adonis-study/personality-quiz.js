@@ -250,20 +250,15 @@ function selectAnswer(answer, clickedButton) {
         }
     });
 
-    selectionMessage.textContent = "The manor has heard your answer...";
+   selectionMessage.textContent = "";
 
-    // Brief pause to show the selected answer before advancing.
-   setTimeout(() => {
-    currentQuestionIndex++;
+currentQuestionIndex++;
 
-    if (currentQuestionIndex < selectedQuestions.length) {
-        displayQuestion();
-    } else {
-        console.log("QUIZ FINISHED — showing results");
-        console.log("Final scores:", scores);
-        displayResult();
-    }
-}, 350);
+if (currentQuestionIndex < selectedQuestions.length) {
+    displayQuestion();
+} else {
+    displayResult();
+}
 }
 
 /* =========================================
