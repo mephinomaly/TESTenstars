@@ -245,7 +245,9 @@ shuffledAnswers.forEach(answer => {
 function displayImageAnswers(question) {
     answersContainer.classList.add("image-answer-grid");
 
-    question.answers.forEach(answer => {
+   const shuffledAnswers = shuffleArray(question.answers);
+
+shuffledAnswers.forEach(answer => {
         const button = document.createElement("button");
         button.classList.add("quiz-image-answer");
         button.type = "button";
