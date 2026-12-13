@@ -103,7 +103,7 @@
   },
    {
     "id": "season",
-    "question": "Pick an idol to launch into space",
+    "question": "Pick a season",
     "answers": [
    
       { "text": "Summer", "scores": { "kaoru": 1 } },
@@ -114,5 +114,20 @@
    
       { "text": "Winter", "scores": { "rei": 1 } }
     ]
+  },
+   {
+    "id": "out-of-context",
+    "question": "Pick an out of context UNDEAD quote",
+    "answers": [
+   
+      { "text": "Someone inside you? What?", "scores": { "kaoru": 1 } },
+    
+      { "text": "Were you dropped as a baby?", "scores": { "koga": 1 } },
+     
+      { "text": "Is that why he thinks you're annoying and hates you?", "scores": { "adonis": 1 } },
+   
+      { "text": "I'm a 100% sober", "scores": { "rei": 1 } }
+    ]
   }
+
 ]
