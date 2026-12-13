@@ -955,16 +955,21 @@ quickFilterButtons.forEach(button => {
     });
 });
 
-typeFilter.addEventListener("change", () => {
-    updateQuickFilterButtons();
-    renderStoriesWithTransition();
-});
+if (typeFilter) {
+    typeFilter.addEventListener("change", () => {
+        updateQuickFilterButtons();
+        renderStoriesWithTransition();
+    });
+}
 
-document.getElementById("clear-filters")
-    .addEventListener("click", () => {
+const clearFiltersButton = document.getElementById("clear-filters");
+
+if (clearFiltersButton) {
+    clearFiltersButton.addEventListener("click", () => {
         clearFilters();
         updateQuickFilterButtons();
     });
+}
 
 updateQuickFilterButtons();
 
@@ -974,6 +979,8 @@ updateQuickFilterButtons();
 const themeButton = document.getElementById("theme-toggle");
 
 function updateThemeButton() {
+    if (!themeButton) return;
+
     const isDark =
         document.documentElement.dataset.theme === "dark";
 
@@ -982,17 +989,21 @@ function updateThemeButton() {
         : "☾ Dark mode";
 }
 
-themeButton.addEventListener("click", () => {
-    const isDark =
-        document.documentElement.dataset.theme === "dark";
-
-    const nextTheme = isDark ? "light" : "dark";
-
-    document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem("archive-theme", nextTheme);
-
+if (themeButton) {
     updateThemeButton();
-});
+
+    themeButton.addEventListener("click", () => {
+        const isDark =
+            document.documentElement.dataset.theme === "dark";
+
+        const nextTheme = isDark ? "light" : "dark";
+
+        document.documentElement.dataset.theme = nextTheme;
+        localStorage.setItem("archive-theme", nextTheme);
+
+        updateThemeButton();
+    });
+}
 
 updateThemeButton();
 
