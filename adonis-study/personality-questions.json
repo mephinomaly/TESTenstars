@@ -228,7 +228,7 @@
     "question": "What dorm would you be in from Twisted Wonderland?",
     "answers": [
    
-      { "text": "Pomefiore", "scores": { "kaoru":  } },
+      { "text": "Pomefiore", "scores": { "kaoru": 1 } },
     
       { "text": "Savanaclaw", "scores": { "koga": 1 } },
         { "text": "Ignihyde", "scores": { "koga": 1 } },
