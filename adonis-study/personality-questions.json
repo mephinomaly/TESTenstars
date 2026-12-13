@@ -15,7 +15,7 @@
     "answers": [
       { "text": "Walmart", "scores": { "kaoru": 2 } },
       { "text": "Tesco", "scores": { "koga": 2 } },
-      { "text": "7/1", "scores": { "adonis": 2 } },
+      { "text": "7/11", "scores": { "adonis": 2 } },
       { "text": "Woolworths", "scores": { "rei": 2 } }
     ]
   },
