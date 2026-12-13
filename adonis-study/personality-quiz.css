@@ -732,3 +732,244 @@ html[data-theme="light"] .manor-header .theme-button {
     }
 
 }
+
+/* =========================================
+   QUIZ ANSWER CARDS — POLISHED GOTHIC STYLE
+========================================= */
+
+#quiz-answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 28px 0;
+}
+
+#quiz-answers .quiz-answer-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 90px;
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(100, 54, 143, 0.22),
+            rgba(25, 15, 35, 0.97)
+        );
+
+    border: 1px solid rgba(145, 93, 163, 0.45);
+    border-radius: 3px;
+
+    box-shadow:
+        inset 0 0 18px rgba(71, 38, 110, 0.15),
+        0 4px 10px rgba(0, 0, 0, 0.2);
+
+    color: var(--text);
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Subtle gothic ornament */
+
+#quiz-answers .quiz-answer-card::before {
+    content: "✧";
+    position: absolute;
+    top: 8px;
+    left: 10px;
+
+    color: rgba(145, 93, 163, 0.55);
+    font-size: 10px;
+}
+
+/* Hover */
+
+#quiz-answers .quiz-answer-card:hover:not(:disabled) {
+    transform: translateY(-3px);
+
+    border-color: #915DA3;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(100, 54, 143, 0.38),
+            rgba(35, 20, 48, 0.98)
+        );
+
+    box-shadow:
+        inset 0 0 22px rgba(145, 93, 163, 0.15),
+        0 0 14px rgba(145, 93, 163, 0.2);
+}
+
+/* Selected answer */
+
+#quiz-answers .quiz-answer-card.selected {
+    border: 1px solid var(--gold);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(145, 93, 163, 0.4),
+            rgba(35, 20, 48, 0.98)
+        );
+
+    color: var(--gold);
+
+    box-shadow:
+        inset 0 0 20px rgba(253, 211, 92, 0.08),
+        0 0 16px rgba(253, 211, 92, 0.18);
+
+    transform: scale(0.98);
+}
+
+/* Disabled answers after selection */
+
+#quiz-answers .quiz-answer-card:disabled {
+    cursor: default;
+    opacity: 0.75;
+}
+
+/* Keyboard focus */
+
+#quiz-answers .quiz-answer-card:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.quiz-progress-wrapper {
+    margin-bottom: 25px;
+}
+
+.quiz-progress-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 10px;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.quiz-progress-bar {
+    width: 100%;
+    height: 7px;
+
+    overflow: hidden;
+
+    background: rgba(145, 93, 163, 0.15);
+
+    border: 1px solid rgba(145, 93, 163, 0.35);
+    border-radius: 2px;
+}
+
+#quiz-progress-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #47266E,
+            #915DA3,
+            #FDD35C
+        );
+
+    transition: width 0.3s ease;
+}
+
+/* Hide the old manual next-question button */
+
+#quiz-next {
+    display: none;
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+html[data-theme="light"] #quiz-answers .quiz-answer-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(145, 93, 163, 0.12),
+            rgba(245, 237, 230, 0.98)
+        );
+
+    color: #35283D;
+
+    box-shadow:
+        inset 0 0 15px rgba(71, 38, 110, 0.06),
+        0 3px 8px rgba(71, 38, 110, 0.08);
+}
+
+html[data-theme="light"] #quiz-answers .quiz-answer-card:hover:not(:disabled) {
+    border-color: #915DA3;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(145, 93, 163, 0.22),
+            rgba(245, 237, 230, 0.98)
+        );
+}
+
+html[data-theme="light"] #quiz-answers .quiz-answer-card.selected {
+    border-color: #915DA3;
+    color: #47266E;
+
+    background: rgba(145, 93, 163, 0.2);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+    #quiz-answers {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    #quiz-answers .quiz-answer-card {
+        min-height: 65px;
+        padding: 17px 20px;
+
+        font-size: 14px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #quiz-answers .quiz-answer-card,
+    #quiz-progress-fill {
+        transition: none;
+    }
+
+    #quiz-answers .quiz-answer-card:hover:not(:disabled) {
+        transform: none;
+    }
+}
+
