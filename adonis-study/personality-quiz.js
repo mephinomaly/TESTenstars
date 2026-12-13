@@ -9,33 +9,33 @@ const quizCharacters = {
     adonis: {
         name: "Adonis Otogari",
         description:
-            "You are steady, thoughtful, and quietly powerful. You care deeply about the people around you, and your strength is often found in your kindness. Like Adonis, you have a sincere heart and a presence that makes others feel safe.",
+            "Thoughtful and kind, you see more than others. You care deeply about the people around you, and your strength is often found in your kindness. Like Adonis, you have a sincere heart and a presence that makes others feel safe.",
         flavor:
-            "A gentle soul with the strength of a warrior. The manor welcomes you."
+            "I'm honoured that we are alike. Let us continue to bring smiles to the people of the world."
     },
 
     kaoru: {
         name: "Kaoru Hakaze",
         description:
-            "You are charming, sociable, and know how to enjoy life. You value freedom and connection, and you have a knack for making people feel special. Beneath your easygoing exterior, there may be more depth than others expect.",
+            "Largely unphased by unusual characters, ou're sociable and charming, and value deep connection with others. Beneath your easygoing exterior, there may be more depth than others expect.",
         flavor:
-            "The night is yours to enjoy. Try not to leave too many hearts behind."
+            "Fufu, two Kaoru Hakazes, you say? Maybe fate brought us together~"
     },
 
     koga: {
         name: "Koga Oogami",
         description:
-            "You are passionate, independent, and fiercely loyal. You do things your own way, and you aren't afraid to speak your mind. Your determination and sincerity make you someone people can count on.",
+            "Fiercely loyal, you're not afraid to speak your mind. Your determination and sincerity make you someone people can count on.",
         flavor:
-            "Let your instincts guide you. The moon is watching."
+            "Hell yeah! That's rock 'n' roll as fuck!"
     },
 
     rei: {
         name: "Rei Sakuma",
         description:
-            "You are mysterious, perceptive, and full of unexpected quirks. You have a rich inner world and a unique way of looking at things. Beneath your enigmatic nature lies a deep appreciation for those you hold dear.",
+            "Perceptive to your own detriment, you're enigmatic with an unique outlook on life. Perhaps you were taken for granted in the past but you still carry a deep appreciation for those you hold dear.",
         flavor:
-            "Ah, what a fascinating creature the night has brought to us."
+            "Kukuku. If you take my hand, I'll show you a moment of supreme bliss, one no other human could ever hope to experience. Just kidding~"
     }
 };
 
