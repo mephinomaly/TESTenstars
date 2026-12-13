@@ -151,6 +151,34 @@
         { "text": "2wink", "scores": { "rei": 1 } },
         { "text": "Knights", "scores": { "rei": 1 } }
     ]
+  },
+   {
+    "id": "eden-member",
+    "question": "Pick a member of Eden",
+    "answers": [
+   
+      { "text": "Jun", "scores": { "kaoru": 1 } },
+    
+      { "text": "Ibara", "scores": { "koga": 1 } },
+     
+      { "text": "Nagisa", "scores": { "adonis": 1 } },
+   
+      { "text": "Hiyori", "scores": { "rei": 1 } }
+    ]
+  },
+   {
+    "id": "pet",
+    "question": "Pick a pet",
+    "answers": [
+   
+      { "text": "Bloody Mary", "scores": { "kaoru": 1 } },
+    
+      { "text": "Leon", "scores": { "koga": 1 } },
+     
+      { "text": "Nyanko", "scores": { "adonis": 1 } },
+   
+      { "text": "Jeanne d'Arc", "scores": { "rei": 1 } }
+    ]
   }
 
 
