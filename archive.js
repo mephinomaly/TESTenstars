@@ -904,17 +904,21 @@ renderCharacters();
 
 // SEARCH
 
-searchInput.addEventListener("input", () => {
-    renderStoriesWithTransition();
-});
+if (searchInput) {
+    searchInput.addEventListener("input", () => {
+        renderStoriesWithTransition();
+    });
+}
 
 
 // UNIT FILTER
 
-unitFilter.addEventListener("change", () => {
-    renderCharacters();
-    renderStoriesWithTransition();
-});
+if (unitFilter) {
+    unitFilter.addEventListener("change", () => {
+        renderCharacters();
+        renderStoriesWithTransition();
+    });
+}
 
 
 // TRANSLATION STATUS FILTERS
