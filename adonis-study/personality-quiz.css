@@ -1072,3 +1072,72 @@ html[data-theme="light"] #quiz-answers .quiz-answer-card.selected {
     object-position: center;
     display: block;
 }
+/* Image answer grid */
+#quiz-answers.image-answer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Image answer cards */
+.quiz-image-answer {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px;
+    border: 2px solid var(--manor-gold);
+    border-radius: 12px;
+
+    background: var(--manor-panel);
+    color: var(--manor-text);
+    cursor: pointer;
+}
+
+/* Keep images inside their cards */
+.quiz-image-answer img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Answer text */
+.quiz-image-answer span {
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Selected answer */
+.quiz-image-answer.selected {
+    border-color: var(--manor-purple);
+    box-shadow: 0 0 12px var(--manor-purple);
+}
+
+/* Smaller images on phones */
+@media (max-width: 480px) {
+    #quiz-answers.image-answer-grid {
+        gap: 10px;
+    }
+
+    .quiz-image-answer {
+        padding: 6px;
+    }
+
+    .quiz-image-answer img {
+        height: 130px;
+    }
+}
