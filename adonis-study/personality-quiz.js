@@ -203,20 +203,19 @@ function displayQuestion() {
 
     nextButton.disabled = true;
 
-    const shuffledAnswers = shuffleArray(question.answers);
+   if (question.id === "space-launch") {
+    displaySpaceLaunchAnswers(question);
+    return;
+}
 
-    shuffledAnswers.forEach(answer => {
-        const answerButton = document.createElement("button");
+const shuffledAnswers = shuffleArray(question.answers);
 
-        answerButton.type = "button";
-        answerButton.className = "quiz-answer-card";
-        answerButton.textContent = answer.text;
-
-        answerButton.setAttribute("aria-pressed", "false");
-
-        answerButton.addEventListener("click", () => {
-            selectAnswer(answer, answerButton);
-        });
+shuffledAnswers.forEach(answer => {
+    const button = document.createElement("button");
+    button.textContent = answer.text;
+    button.addEventListener("click", () => selectAnswer(answer, button));
+    answersContainer.appendChild(button);
+});
 
         answersContainer.appendChild(answerButton);
     });
@@ -256,6 +255,83 @@ currentQuestionIndex++;
 
 if (currentQuestionIndex < selectedQuestions.length) {
     displayQuestion();
+   function displaySpaceLaunchAnswers(question) {
+    const imageNames = {
+        "HiMERU": "himeru",
+        "Nozomi Madoka": "nozomi",
+        "Fuyume": "fuyume",
+        "Mao Isara": "mao",
+        "Tsumugi Aoba": "tsumugi",
+        "Hinata Aoi": "hinata",
+        "Izumi Sena": "izumi",
+        "Aira Shiratori": "aira"
+    };
+
+    const shuffledAnswers = shuffleArray(question.answers);
+
+    answersContainer.classList.add("space-launch-grid");
+
+    shuffledAnswers.forEach(answer => {
+        const button = document.createElement("button");
+        button.classList.add("space-launch-card");
+        button.type = "button";
+
+        const image = document.createElement("img");
+        image.src = `../images/quiz/${imageNames[answer.text]}.jpg`;
+        image.alt = answer.text;
+
+        const name = document.createElement("span");
+        name.textContent = answer.text;
+
+        button.appendChild(image);
+        button.appendChild(name);
+
+        button.addEventListener("click", () => {
+            selectSpaceLaunchAnswer(answer, button);
+        });
+
+        answersContainer.appendChild(button);
+    });
+}
+
+
+function selectSpaceLaunchAnswer(answer, clickedButton) {
+    if (answerLocked) return;
+
+    answerLocked = true;
+
+    const cards = answersContainer.querySelectorAll(".space-launch-card");
+
+    cards.forEach(card => {
+        card.disabled = true;
+
+        if (card === clickedButton) {
+            card.classList.add("is-launching");
+        } else {
+            card.classList.add("is-fading");
+        }
+    });
+
+    // Award the selected answer's points.
+    Object.entries(answer.scores).forEach(([character, points]) => {
+        if (scores.hasOwnProperty(character)) {
+            scores[character] += points;
+        }
+    });
+
+    // Wait for the launch animation before moving on.
+    setTimeout(() => {
+        answersContainer.classList.remove("space-launch-grid");
+
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < selectedQuestions.length) {
+            displayQuestion();
+        } else {
+            displayResult();
+        }
+    }, 1200);
+}
 } else {
     displayResult();
 }
