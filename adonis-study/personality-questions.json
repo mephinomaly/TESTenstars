@@ -179,6 +179,20 @@
    
       { "text": "Jeanne d'Arc", "scores": { "rei": 1 } }
     ]
+  },
+   {
+    "id": "pick-drink",
+    "question": "You're at the bar. What are you ordering?",
+    "answers": [
+   
+      { "text": "A fun drink! Like a cocktail or something!", "scores": { "kaoru": 1 } },
+    
+      { "text": "3 Jägerbombs and a vodka coke", "scores": { "koga": 1 } },
+     
+      { "text": "Long Island iced tea", "scores": { "adonis": 1 } },
+   
+      { "text": "A pint of Stella", "scores": { "rei": 1 } }
+    ]
   }
 
 
