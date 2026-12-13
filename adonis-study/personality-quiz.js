@@ -142,7 +142,7 @@ async function loadQuestions() {
         showScreen(quizIntro);
     } catch (error) {
         showError(
-            "The questions could not be loaded. Please make sure the JSON file is in the correct folder and try again."
+            "The questions could not be loaded. Tell Mephi to check their json file."
         );
 
         console.error("Quiz loading error:", error);
