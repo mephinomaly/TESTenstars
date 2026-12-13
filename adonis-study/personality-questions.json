@@ -121,12 +121,13 @@
     "answers": [
    
       { "text": "Someone inside you? What?", "scores": { "kaoru": 1 } },
-    
+     { "text": "I'm only kidding. Maybe in another ten years or so, but until then, that'd be a crime~", "scores": { "kaoru": 1 } },
       { "text": "Were you dropped as a baby?", "scores": { "koga": 1 } },
-     
+       { "text": "Pull yourselves together, you clankers!", "scores": { "koga": 1 } },
       { "text": "Is that why he thinks you're annoying and hates you?", "scores": { "adonis": 1 } },
-   
-      { "text": "I'm a 100% sober", "scores": { "rei": 1 } }
+         { "text": "There's something wrong with our senpais", "scores": { "adonis": 1 } },
+    { "text": "I'm a 100% sober", "scores": { "rei": 1 } },
+      { "text": "If your lack of sleep is getting to ya, why don'tcha come 'n sleep with me, Kaoru-cha~n ♪", "scores": { "rei": 1 } }
     ]
   },
     {
