@@ -239,15 +239,6 @@
       { "text": "Octavinelle", "scores": { "rei": 1 } }
     ]
   },
-   {
-    "id": "adonis-merch",
-    "question": "Pick some Adonis merch I own",
-    "answers": [
-      { "text": "Portrait", "image": "potrait.jpg", "scores": { "kaoru": 1 } },
-      { "text": "Manju", "image": "manju.jpg", "scores": { "koga": 1 } },
-      { "text": "Badge", "image": "badge.jpg", "scores": { "adonis": 1 } },
-      { "text": "Keychain", "image": "keychain.jpg", "scores": { "rei": 1 } }
-    ]
-  }
+  
 ]
 
