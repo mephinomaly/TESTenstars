@@ -279,7 +279,7 @@ function displayResult() {
     const winningCharacter =
         tiedCharacters[Math.floor(Math.random() * tiedCharacters.length)];
 
-    const result = characters[winningCharacter];
+const result = quizCharacters[winningCharacter];
 
     resultCharacter.textContent = result.name;
     resultDescription.textContent = result.description;
