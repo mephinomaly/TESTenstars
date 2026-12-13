@@ -1,364 +1,304 @@
 
 /* =========================================
    UNDEAD PERSONALITY QUIZ
-   Adonis' Study
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-    // -------------------------------------
-    // ELEMENTS
-    // -------------------------------------
+const questionBankURL = "./personality-questions.json";
 
-    const introScreen = document.getElementById("quiz-intro");
-    const questionScreen = document.getElementById("quiz-question-screen");
-    const resultScreen = document.getElementById("quiz-result-screen");
-    const errorScreen = document.getElementById("quiz-error-screen");
+const characters = {
+    adonis: {
+        name: "Adonis Otogari",
+        description:
+            "You are steady, thoughtful, and quietly powerful. You care deeply about the people around you, and your strength is often found in your kindness. Like Adonis, you have a sincere heart and a presence that makes others feel safe.",
+        flavor:
+            "A gentle soul with the strength of a warrior. The manor welcomes you."
+    },
 
-    const startButton = document.getElementById("quiz-start");
-    const nextButton = document.getElementById("quiz-next");
-    const restartButton = document.getElementById("quiz-restart");
-    const retryButton = document.getElementById("quiz-error-retry");
+    kaoru: {
+        name: "Kaoru Hakaze",
+        description:
+            "You are charming, sociable, and know how to enjoy life. You value freedom and connection, and you have a knack for making people feel special. Beneath your easygoing exterior, there may be more depth than others expect.",
+        flavor:
+            "The night is yours to enjoy. Try not to leave too many hearts behind."
+    },
 
-    const progressLabel = document.getElementById("quiz-progress-label");
-    const progressPercent = document.getElementById("quiz-progress-percent");
-    const progressFill = document.getElementById("quiz-progress-fill");
+    koga: {
+        name: "Koga Oogami",
+        description:
+            "You are passionate, independent, and fiercely loyal. You do things your own way, and you aren't afraid to speak your mind. Your determination and sincerity make you someone people can count on.",
+        flavor:
+            "Let your instincts guide you. The moon is watching."
+    },
 
-    const questionHeading = document.getElementById("quiz-question");
-    const answersContainer = document.getElementById("quiz-answers");
-    const selectionMessage = document.getElementById("quiz-selection-message");
+    rei: {
+        name: "Rei Sakuma",
+        description:
+            "You are mysterious, perceptive, and full of unexpected quirks. You have a rich inner world and a unique way of looking at things. Beneath your enigmatic nature lies a deep appreciation for those you hold dear.",
+        flavor:
+            "Ah, what a fascinating creature the night has brought to us."
+    }
+};
 
-    const resultCharacter = document.getElementById("quiz-result-character");
-    const resultDescription = document.getElementById("quiz-result-description");
-    const resultFlavor = document.getElementById("quiz-result-flavor");
+const quizIntro = document.getElementById("quiz-intro");
+const quizQuestionScreen = document.getElementById("quiz-question-screen");
+const quizResultScreen = document.getElementById("quiz-result-screen");
+const quizErrorScreen = document.getElementById("quiz-error-screen");
 
-    const errorMessage = document.getElementById("quiz-error-message");
+const startButton = document.getElementById("quiz-start");
+const questionElement = document.getElementById("quiz-question");
+const answersContainer = document.getElementById("quiz-answers");
+const nextButton = document.getElementById("quiz-next");
 
-    // -------------------------------------
-    // QUIZ SETTINGS
-    // -------------------------------------
+const progressLabel = document.getElementById("quiz-progress-label");
+const progressPercent = document.getElementById("quiz-progress-percent");
+const progressFill = document.getElementById("quiz-progress-fill");
 
-    const QUESTIONS_PER_ROUND = 7;
+const selectionMessage = document.getElementById("quiz-selection-message");
 
-    const members = {
-        adonis: {
-            name: "Adonis",
-            description:
-                "You are dependable, considerate, and quietly strong. You value the people around you and have a steady presence others can rely on. Beneath your calm exterior is a thoughtful heart.",
-            flavor:
-                "The manor finds comfort in your presence. Your strength is not measured by how loudly you stand, but by how steadfastly you remain."
-        },
+const resultCharacter = document.getElementById("quiz-result-character");
+const resultDescription = document.getElementById("quiz-result-description");
+const resultFlavor = document.getElementById("quiz-result-flavor");
 
-        kaoru: {
-            name: "Kaoru",
-            description:
-                "You are charming, sociable, and enjoy making the most of life's pleasures. You have a playful side and know how to brighten a room, though there may be more depth to you than first impressions suggest.",
-            flavor:
-                "A little charm, a little mystery, and a great deal of heart. The manor's doors seem to open rather easily for you."
-        },
+const errorMessage = document.getElementById("quiz-error-message");
+const errorRetryButton = document.getElementById("quiz-error-retry");
+const restartButton = document.getElementById("quiz-restart");
 
-        koga: {
-            name: "Koga",
-            description:
-                "You are passionate, determined, and fiercely loyal. You may wear your heart on your sleeve, but your sincerity is one of your greatest strengths. You refuse to give up on what matters to you.",
-            flavor:
-                "The manor hears your footsteps long before you arrive. There is no mistaking a spirit that refuses to be subdued."
-        },
+let allQuestions = [];
+let selectedQuestions = [];
+let currentQuestionIndex = 0;
 
-        rei: {
-            name: "Rei",
-            description:
-                "You are perceptive, imaginative, and possess a distinctive sense of humor. You appreciate the unusual and often see things from a perspective others overlook. There is an intriguing complexity to you.",
-            flavor:
-                "Ah, how curious. The manor has welcomed many visitors, but there is something particularly familiar about your shadow."
-        }
-    };
+let scores = {
+    adonis: 0,
+    kaoru: 0,
+    koga: 0,
+    rei: 0
+};
 
-    // -------------------------------------
-    // QUIZ STATE
-    // -------------------------------------
+let answerLocked = false;
 
-    let questionBank = [];
-    let selectedQuestions = [];
-    let currentQuestionIndex = 0;
-    let selectedAnswer = null;
+/* =========================================
+   HELPERS
+========================================= */
 
-    let scores = {
+function shuffleArray(array) {
+    const shuffled = [...array];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled;
+}
+
+function showScreen(screenToShow) {
+    const screens = [
+        quizIntro,
+        quizQuestionScreen,
+        quizResultScreen,
+        quizErrorScreen
+    ];
+
+    screens.forEach(screen => {
+        screen.hidden = screen !== screenToShow;
+    });
+}
+
+function resetScores() {
+    scores = {
         adonis: 0,
         kaoru: 0,
         koga: 0,
         rei: 0
     };
+}
 
-    // -------------------------------------
-    // HELPER: SHUFFLE ARRAY
-    // -------------------------------------
+function showError(message) {
+    errorMessage.textContent = message;
+    showScreen(quizErrorScreen);
+}
 
-    function shuffleArray(array) {
-        const shuffled = [...array];
+/* =========================================
+   LOAD QUESTIONS
+========================================= */
 
-        for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
+async function loadQuestions() {
+    try {
+        const response = await fetch(questionBankURL);
 
-            [shuffled[i], shuffled[j]] = [
-                shuffled[j],
-                shuffled[i]
-            ];
+        if (!response.ok) {
+            throw new Error("The question file could not be found.");
         }
 
-        return shuffled;
-    }
+        const questions = await response.json();
 
-    // -------------------------------------
-    // HELPER: SHOW A SCREEN
-    // -------------------------------------
-
-    function showScreen(screenToShow) {
-        const screens = [
-            introScreen,
-            questionScreen,
-            resultScreen,
-            errorScreen
-        ];
-
-        screens.forEach(screen => {
-            screen.hidden = screen !== screenToShow;
-        });
-    }
-
-    // -------------------------------------
-    // LOAD QUESTION BANK
-    // -------------------------------------
-
-    async function loadQuestions() {
-        try {
-            const response = await fetch("./personality-questions.json");
-
-            if (!response.ok) {
-                throw new Error(
-                    `Question file could not be loaded (${response.status}).`
-                );
-            }
-
-            const data = await response.json();
-
-            if (!Array.isArray(data) || data.length < QUESTIONS_PER_ROUND) {
-                throw new Error(
-                    `The question bank must contain at least ${QUESTIONS_PER_ROUND} questions.`
-                );
-            }
-
-            // Check that each question has usable answers.
-            data.forEach((question, index) => {
-                if (
-                    !question.question ||
-                    !Array.isArray(question.answers) ||
-                    question.answers.length < 2
-                ) {
-                    throw new Error(
-                        `Question ${index + 1} is missing its question text or answers.`
-                    );
-                }
-            });
-
-            questionBank = data;
-
-            showScreen(introScreen);
-        } catch (error) {
-            console.error("Quiz loading error:", error);
-
-            errorMessage.textContent =
-                "The questions could not be loaded. Please check that personality-questions.json is in the same folder as this quiz page.";
-
-            showScreen(errorScreen);
-        }
-    }
-
-    // -------------------------------------
-    // START / RESET QUIZ
-    // -------------------------------------
-
-    function startQuiz() {
-        if (questionBank.length < QUESTIONS_PER_ROUND) {
-            loadQuestions();
-            return;
+        if (!Array.isArray(questions) || questions.length < 7) {
+            throw new Error("The question bank needs at least 7 questions.");
         }
 
-        // Select seven unique random questions.
-        selectedQuestions = shuffleArray(questionBank).slice(
-            0,
-            QUESTIONS_PER_ROUND
+        allQuestions = questions;
+
+        showScreen(quizIntro);
+    } catch (error) {
+        showError(
+            "The questions could not be loaded. Please make sure the JSON file is in the correct folder and try again."
         );
 
-        currentQuestionIndex = 0;
-        selectedAnswer = null;
+        console.error("Quiz loading error:", error);
+    }
+}
 
-        // Reset all scores.
-        scores = {
-            adonis: 0,
-            kaoru: 0,
-            koga: 0,
-            rei: 0
-        };
+/* =========================================
+   START / RESTART QUIZ
+========================================= */
 
-        showScreen(questionScreen);
-        displayQuestion();
+function startQuiz() {
+    if (allQuestions.length < 7) {
+        loadQuestions();
+        return;
     }
 
-    // -------------------------------------
-    // DISPLAY CURRENT QUESTION
-    // -------------------------------------
+    resetScores();
 
-    function displayQuestion() {
-        const question = selectedQuestions[currentQuestionIndex];
+    currentQuestionIndex = 0;
 
-        selectedAnswer = null;
+    selectedQuestions = shuffleArray(allQuestions).slice(0, 7);
 
-        questionHeading.textContent = question.question;
+    showScreen(quizQuestionScreen);
 
-        answersContainer.innerHTML = "";
+    displayQuestion();
+}
 
-        nextButton.disabled = true;
+/* =========================================
+   DISPLAY QUESTION
+========================================= */
 
-        selectionMessage.textContent =
-            "Choose the answer that calls to you.";
+function displayQuestion() {
+    answerLocked = false;
 
-        // Update progress.
-        const questionNumber = currentQuestionIndex + 1;
+    const question = selectedQuestions[currentQuestionIndex];
 
-        const percentage = Math.round(
-            (questionNumber / QUESTIONS_PER_ROUND) * 100
-        );
+    const questionNumber = currentQuestionIndex + 1;
+    const totalQuestions = selectedQuestions.length;
 
-        progressLabel.textContent =
-            `Question ${questionNumber} of ${QUESTIONS_PER_ROUND}`;
+    const percentage = Math.round(
+        (questionNumber / totalQuestions) * 100
+    );
 
-        progressPercent.textContent = `${percentage}%`;
+    progressLabel.textContent =
+        `Question ${questionNumber} of ${totalQuestions}`;
 
-        progressFill.style.width = `${percentage}%`;
+    progressPercent.textContent = `${percentage}%`;
 
-        // Shuffle answers so they appear in a different order.
-        const shuffledAnswers = shuffleArray(question.answers);
+    progressFill.style.width = `${percentage}%`;
 
-        shuffledAnswers.forEach(answer => {
-            const button = document.createElement("button");
+    questionElement.textContent = question.question;
 
-            button.type = "button";
-            button.textContent = answer.text;
-            button.classList.add("quiz-answer-button");
+    answersContainer.innerHTML = "";
 
-            button.setAttribute("aria-pressed", "false");
+    selectionMessage.textContent =
+        "Choose the answer that calls to you.";
 
-            button.addEventListener("click", () => {
-                selectAnswer(button, answer);
-            });
+    nextButton.disabled = true;
 
-            answersContainer.appendChild(button);
+    const shuffledAnswers = shuffleArray(question.answers);
+
+    shuffledAnswers.forEach(answer => {
+        const answerButton = document.createElement("button");
+
+        answerButton.type = "button";
+        answerButton.className = "quiz-answer-card";
+        answerButton.textContent = answer.text;
+
+        answerButton.setAttribute("aria-pressed", "false");
+
+        answerButton.addEventListener("click", () => {
+            selectAnswer(answer, answerButton);
         });
 
-        // Update button text on the final question.
-        if (currentQuestionIndex === QUESTIONS_PER_ROUND - 1) {
-            nextButton.textContent = "Reveal my result ✧";
-        } else {
-            nextButton.textContent = "Next question →";
-        }
+        answersContainer.appendChild(answerButton);
+    });
+}
+
+/* =========================================
+   SELECT ANSWER AND AUTO-ADVANCE
+========================================= */
+
+function selectAnswer(answer, clickedButton) {
+    if (answerLocked) {
+        return;
     }
 
-    // -------------------------------------
-    // SELECT AN ANSWER
-    // -------------------------------------
+    answerLocked = true;
 
-    function selectAnswer(button, answer) {
-        const allAnswerButtons =
-            answersContainer.querySelectorAll("button");
+    const answerButtons =
+        answersContainer.querySelectorAll("button");
 
-        // Remove selection from every answer.
-        allAnswerButtons.forEach(answerButton => {
-            answerButton.classList.remove("selected");
-            answerButton.setAttribute("aria-pressed", "false");
-        });
+    answerButtons.forEach(button => {
+        button.disabled = true;
+        button.setAttribute("aria-pressed", "false");
+    });
 
-        // Mark the chosen answer.
-        button.classList.add("selected");
-        button.setAttribute("aria-pressed", "true");
+    clickedButton.classList.add("selected");
+    clickedButton.setAttribute("aria-pressed", "true");
 
-        selectedAnswer = answer;
-
-        nextButton.disabled = false;
-
-        selectionMessage.textContent =
-            "Your choice has been made. ✧";
-    }
-
-    // -------------------------------------
-    // NEXT QUESTION / SCORE ANSWER
-    // -------------------------------------
-
-    function nextQuestion() {
-        if (!selectedAnswer) {
-            return;
+    Object.entries(answer.scores).forEach(([character, points]) => {
+        if (scores.hasOwnProperty(character)) {
+            scores[character] += points;
         }
+    });
 
-        // Add the selected answer's scores.
-        Object.entries(selectedAnswer.scores).forEach(
-            ([member, points]) => {
-                if (Object.prototype.hasOwnProperty.call(scores, member)) {
-                    scores[member] += points;
-                }
-            }
-        );
+    selectionMessage.textContent = "The manor has heard your answer...";
 
-        // Move to the next question.
+    // Brief pause to show the selected answer before advancing.
+    setTimeout(() => {
         currentQuestionIndex++;
 
-        if (currentQuestionIndex < QUESTIONS_PER_ROUND) {
+        if (currentQuestionIndex < selectedQuestions.length) {
             displayQuestion();
         } else {
-            showResult();
+            displayResult();
         }
-    }
+    }, 350);
+}
 
-    // -------------------------------------
-    // CALCULATE AND DISPLAY RESULT
-    // -------------------------------------
+/* =========================================
+   CALCULATE AND DISPLAY RESULT
+========================================= */
 
-    function showResult() {
-        const highestScore = Math.max(...Object.values(scores));
+function displayResult() {
+    const highestScore = Math.max(...Object.values(scores));
 
-        // Find all members tied for the highest score.
-        const tiedMembers = Object.keys(scores).filter(member => {
-            return scores[member] === highestScore;
-        });
+    const tiedCharacters = Object.keys(scores).filter(character => {
+        return scores[character] === highestScore;
+    });
 
-        // Randomly choose a winner if there is a tie.
-        const winningMember =
-            tiedMembers[Math.floor(Math.random() * tiedMembers.length)];
+    // Randomly choose between tied results.
+    const winningCharacter =
+        tiedCharacters[Math.floor(Math.random() * tiedCharacters.length)];
 
-        const result = members[winningMember];
+    const result = characters[winningCharacter];
 
-        resultCharacter.textContent = result.name;
-        resultDescription.textContent = result.description;
-        resultFlavor.textContent = result.flavor;
+    resultCharacter.textContent = result.name;
+    resultDescription.textContent = result.description;
+    resultFlavor.textContent = result.flavor;
 
-        showScreen(resultScreen);
-    }
+    showScreen(quizResultScreen);
+}
 
-    // -------------------------------------
-    // EVENT LISTENERS
-    // -------------------------------------
+/* =========================================
+   EVENT LISTENERS
+========================================= */
 
-    startButton.addEventListener("click", startQuiz);
+startButton.addEventListener("click", startQuiz);
 
-    nextButton.addEventListener("click", nextQuestion);
+restartButton.addEventListener("click", startQuiz);
 
-    restartButton.addEventListener("click", startQuiz);
+errorRetryButton.addEventListener("click", loadQuestions);
 
-    retryButton.addEventListener("click", loadQuestions);
+/* =========================================
+   INITIALISE
+========================================= */
 
-    // -------------------------------------
-    // INITIAL LOAD
-    // -------------------------------------
-
-    showScreen(introScreen);
-    loadQuestions();
-});
-
+loadQuestions();
