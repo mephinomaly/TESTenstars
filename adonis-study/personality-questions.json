@@ -3,113 +3,98 @@
     "id": "flower-scent",
     "question": "You come across a flower that adapts its scent to lure you in. What would it smell like to you?",
     "answers": [
-      { "text": "Vanilla", "scores": { "kaoru": 2 } },
-      { "text": "Amber", "scores": { "koga": 2 } },
-      { "text": "Patchouli", "scores": { "adonis": 2 } },
-      { "text": "Pomegranate", "scores": { "rei": 2 } }
+      { "text": "Vanilla", "scores": { "kaoru": 1 } },
+      { "text": "Amber", "scores": { "koga": 1 } },
+      { "text": "Patchouli", "scores": { "adonis": 1 } },
+      { "text": "Pomegranate", "scores": { "rei": 1 } }
     ]
   },
   {
     "id": "supermarket-shift",
     "question": "You have to pick up a shift at your local supermarket. Where do you work?",
     "answers": [
-      { "text": "Walmart", "scores": { "kaoru": 2 } },
-      { "text": "Tesco", "scores": { "koga": 2 } },
-      { "text": "7/11", "scores": { "adonis": 2 } },
-      { "text": "Woolworths", "scores": { "rei": 2 } }
+      { "text": "Walmart", "scores": { "kaoru": 1 } },
+      { "text": "Tesco", "scores": { "koga": 1 } },
+      { "text": "7/11", "scores": { "adonis": 1 } },
+      { "text": "Woolworths", "scores": { "rei": 1 } }
     ]
   },
   {
     "id": "british-slang",
     "question": "Pick a British slang phrase:",
     "answers": [
-      { "text": "I'm on the pull tonight", "scores": { "kaoru": 2 } },
-      { "text": "It's like Blackpool Illuminations in here", "scores": { "koga": 2 } },
-      { "text": "You jammy sod!", "scores": { "adonis": 2 } },
-      { "text": "He's on the ol' wacky-backy", "scores": { "rei": 2 } }
+      { "text": "I'm on the pull tonight", "scores": { "kaoru": 1 } },
+      { "text": "It's like Blackpool Illuminations in here", "scores": { "koga": 1 } },
+      { "text": "You jammy sod!", "scores": { "adonis": 1 } },
+      { "text": "He's on the ol' wacky-backy", "scores": { "rei": 1 } }
     ]
   },
-  {
-    "id": "kanji",
-    "question": "What Japanese kanji speaks to you?",
-    "answers": [
-      { "text": "泳",
-        "scores": {"kaoru": 1 } },
-      "answers": [
-      { "text": "遂",
-        "scores": {"kaoru": 1 } },
-          "answers": [
-      { "text": "慌",
-        "scores": {"koga": 1 } },
-              "answers": [
-      { "text": "祭",
-        "scores": {"koga": 1 } },
-                  "answers": [
-      { "text": "鏡",
-        "scores": {"adonis": 1 } },
-                      "answers": [
-      { "text": "謙",
-        "scores": {"adonis": 1 } },
-                         "answers": [
-      { "text": "兆",
-        "scores": {"rei": 1 } },
-                           "answers": [
-      { "text": "憂",
-        "scores": {"rei": 1 } }
-    ]
-  },
+ {
+  "id": "kanji",
+  "question": "What kanji speaks to you?",
+  "answers": [
+    { "text": "泳", "scores": { "kaoru": 1 } },
+    { "text": "遂", "scores": { "kaoru": 1 } },
+    { "text": "慌", "scores": { "koga": 1 } },
+    { "text": "祭", "scores": { "koga": 1 } },
+    { "text": "鏡", "scores": { "adonis": 1 } },
+    { "text": "謙", "scores": { "adonis": 1 } },
+    { "text": "兆", "scores": { "rei": 1 } },
+    { "text": "憂", "scores": { "rei": 1 } }
+  ]
+},
   {
     "id": "undead-lyric",
     "question": "Pick an UNDEAD lyric:",
     "answers": [
-      { "text": "We loud heart!", "scores": { "kaoru": 2 } },
-      { "text": "We loud shout!", "scores": { "koga": 2 } },
-      { "text": "We loud voice!", "scores": { "adonis": 2 } },
-      { "text": "We loud song!", "scores": { "rei": 2 } }
+      { "text": "We loud heart!", "scores": { "kaoru": 1 } },
+      { "text": "We loud shout!", "scores": { "koga": 1 } },
+      { "text": "We loud voice!", "scores": { "adonis": 1 } },
+      { "text": "We loud song!", "scores": { "rei": 1 } }
     ]
   },
     {
     "id": "time-of-day",
     "question": "Pick a time of day:",
     "answers": [
-      { "text": "Midday", "scores": { "kaoru": 2 } },
-      { "text": "Dusk", "scores": { "koga": 2 } },
-      { "text": "Dawn", "scores": { "adonis": 2 } },
-      { "text": "Midnight", "scores": { "rei": 2 } }
+      { "text": "Midday", "scores": { "kaoru": 1 } },
+      { "text": "Dusk", "scores": { "koga": 1 } },
+      { "text": "Dawn", "scores": { "adonis": 1 } },
+      { "text": "Midnight", "scores": { "rei": 1 } }
     ]
   },
   {
     "id": "eccentric",
-    "question": "Pick an eccentric:",
+    "question": "Pick an Eccentric:",
     "answers": [
-      { "text": "Kanata", "scores": { "kaoru": 2 } },
-      { "text": "Natsume", "scores": { "koga": 2 } },
-      { "text": "Wataru", "scores": { "adonis": 2 } },
-      { "text": "Shu", "scores": { "rei": 2 } }
+      { "text": "Kanata", "scores": { "kaoru": 1 } },
+      { "text": "Natsume", "scores": { "koga": 1 } },
+      { "text": "Wataru", "scores": { "adonis": 1 } },
+      { "text": "Shu", "scores": { "rei": 1 } }
     ]
   },
   {
     "id": "chiikawa",
     "question": "Pick a Chiikawa character:",
     "answers": [
-      { "text": "Chiikawa", "scores": { "kaoru": 2 } },
-      { "text": "Momonga", "scores": { "koga": 2 } },
-      { "text": "Hachiware", "scores": { "adonis": 2 } },
-      { "text": "Usagi", "scores": { "rei": 2 } }
+      { "text": "Chiikawa", "scores": { "kaoru": 1 } },
+      { "text": "Momonga", "scores": { "koga": 1 } },
+      { "text": "Hachiware", "scores": { "adonis": 1 } },
+      { "text": "Usagi", "scores": { "rei": 1 } }
     ]
   },
   {
     "id": "space-launch",
     "question": "Pick an idol to launch into space:",
     "answers": [
-      { "text": "Izumi Sena", "scores": { "kaoru": 2 } },
-      { "text": "Fuyume", "scores": { "kaoru": 2 } },
-      { "text": "Mao Isara", "scores": { "koga": 2 } },
-      { "text": "Aira Shiratori", "scores": { "koga": 2 } },
-      { "text": "Nozomi Madoka", "scores": { "adonis": 2 } },
-      { "text": "Hinata Aoi", "scores": { "adonis": 2 } },
-      { "text": "Tsumugi Aoba", "scores": { "rei": 2 } },
-      { "text": "HiMERU", "scores": { "rei": 2 } }
+      { "text": "Izumi Sena", "scores": { "kaoru": 1 } },
+      { "text": "Fuyume", "scores": { "kaoru": 1 } },
+      { "text": "Mao Isara", "scores": { "koga": 1 } },
+      { "text": "Aira Shiratori", "scores": { "koga": 1 } },
+      { "text": "Nozomi Madoka", "scores": { "adonis": 1 } },
+      { "text": "Hinata Aoi", "scores": { "adonis": 1 } },
+      { "text": "Tsumugi Aoba", "scores": { "rei": 1 } },
+      { "text": "HiMERU", "scores": { "rei": 1 } }
     ]
   }
 ]
