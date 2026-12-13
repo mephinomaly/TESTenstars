@@ -253,15 +253,17 @@ function selectAnswer(answer, clickedButton) {
     selectionMessage.textContent = "The manor has heard your answer...";
 
     // Brief pause to show the selected answer before advancing.
-    setTimeout(() => {
-        currentQuestionIndex++;
+   setTimeout(() => {
+    currentQuestionIndex++;
 
-        if (currentQuestionIndex < selectedQuestions.length) {
-            displayQuestion();
-        } else {
-            displayResult();
-        }
-    }, 350);
+    if (currentQuestionIndex < selectedQuestions.length) {
+        displayQuestion();
+    } else {
+        console.log("QUIZ FINISHED — showing results");
+        console.log("Final scores:", scores);
+        displayResult();
+    }
+}, 350);
 }
 
 /* =========================================
@@ -269,6 +271,8 @@ function selectAnswer(answer, clickedButton) {
 ========================================= */
 
 function displayResult() {
+    console.log("displayResult() has been called!");
+   
     const highestScore = Math.max(...Object.values(scores));
 
     const tiedCharacters = Object.keys(scores).filter(character => {
