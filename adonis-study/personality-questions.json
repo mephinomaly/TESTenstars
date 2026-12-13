@@ -11,12 +11,16 @@
   },
   {
     "id": "supermarket-shift",
-    "question": "You have to pick up a shift at your local supermarket. Where do you work?",
+    "question": "You have to pick up a shift at a supermarket. Where do you work?",
     "answers": [
       { "text": "Walmart", "scores": { "kaoru": 1 } },
-      { "text": "Tesco", "scores": { "koga": 1 } },
+         { "text": "Carrefour", "scores": { "kaoru": 1 } },
+      { "text": "SPAR", "scores": { "koga": 1 } },
+        { "text": "Tesco", "scores": { "koga": 1 } },
       { "text": "7/11", "scores": { "adonis": 1 } },
-      { "text": "Woolworths", "scores": { "rei": 1 } }
+        { "text": "Aldi", "scores": { "adonis": 1 } },
+      { "text": "Woolworths", "scores": { "rei": 1 } },
+        { "text": "Shoprite", "scores": { "rei": 1 } }
     ]
   },
   {
@@ -45,7 +49,7 @@
 },
   {
     "id": "undead-lyric",
-    "question": "Pick an UNDEAD lyric:",
+    "question": "Pick an UNDEAD lyric",
     "answers": [
       { "text": "We loud heart!", "scores": { "kaoru": 1 } },
       { "text": "We loud shout!", "scores": { "koga": 1 } },
@@ -55,7 +59,7 @@
   },
     {
     "id": "time-of-day",
-    "question": "Pick a time of day:",
+    "question": "Pick a time of day",
     "answers": [
       { "text": "Midday", "scores": { "kaoru": 1 } },
       { "text": "Dusk", "scores": { "koga": 1 } },
@@ -65,7 +69,7 @@
   },
   {
     "id": "eccentric",
-    "question": "Pick an Eccentric:",
+    "question": "Pick an Eccentric",
     "answers": [
       { "text": "Kanata", "scores": { "kaoru": 1 } },
       { "text": "Natsume", "scores": { "koga": 1 } },
@@ -75,7 +79,7 @@
   },
   {
     "id": "chiikawa",
-    "question": "Pick a Chiikawa character:",
+    "question": "Pick a Chiikawa character",
     "answers": [
       { "text": "Chiikawa", "scores": { "kaoru": 1 } },
       { "text": "Momonga", "scores": { "koga": 1 } },
@@ -85,7 +89,7 @@
   },
   {
     "id": "space-launch",
-    "question": "Pick an idol to launch into space:",
+    "question": "Pick an idol to launch into space",
     "answers": [
       { "text": "Izumi Sena", "scores": { "kaoru": 1 } },
       { "text": "Fuyume", "scores": { "kaoru": 1 } },
@@ -95,6 +99,20 @@
       { "text": "Hinata Aoi", "scores": { "adonis": 1 } },
       { "text": "Tsumugi Aoba", "scores": { "rei": 1 } },
       { "text": "HiMERU", "scores": { "rei": 1 } }
+    ]
+  },
+   {
+    "id": "season",
+    "question": "Pick an idol to launch into space",
+    "answers": [
+   
+      { "text": "Summer", "scores": { "kaoru": 1 } },
+    
+      { "text": "Autumn", "scores": { "koga": 1 } },
+     
+      { "text": "Spring", "scores": { "adonis": 1 } },
+   
+      { "text": "Winter", "scores": { "rei": 1 } }
     ]
   }
 ]
