@@ -1,0 +1,194 @@
+
+/* =================================
+   HE SAID WHAT?! QUIZ
+   ================================= */
+
+.personality-quiz-page {
+    min-height: 100vh;
+    background: var(--manor-background);
+    color: var(--manor-text);
+}
+
+/* Main quiz container */
+
+.quiz-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: var(--manor-panel);
+    border: 2px solid var(--manor-gold);
+    border-radius: 16px;
+    text-align: center;
+}
+
+/* Headings */
+
+.quiz-container h1 {
+    color: var(--manor-gold);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.quiz-container h2 {
+    color: var(--manor-gold);
+}
+
+/* Intro text */
+
+#quiz-intro p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Progress */
+
+#quiz-progress {
+    margin-bottom: 25px;
+    color: var(--manor-gold);
+    font-weight: bold;
+}
+
+/* Question */
+
+#quiz-question {
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+
+/* Answer grid */
+
+#quiz-answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* Quote cards */
+
+.quote-answer {
+    min-width: 0;
+    padding: 22px 15px;
+    box-sizing: border-box;
+
+    background: var(--manor-background);
+    color: var(--manor-text);
+
+    border: 2px solid var(--manor-gold);
+    border-radius: 12px;
+
+    font-size: 1rem;
+    line-height: 1.5;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quote-answer:hover {
+    transform: translateY(-4px);
+    border-color: var(--manor-purple);
+}
+
+.quote-answer:disabled {
+    cursor: default;
+    opacity: 0.85;
+    transform: none;
+}
+
+.quote-answer.selected {
+    border-color: var(--manor-purple);
+    box-shadow: 0 0 12px var(--manor-purple);
+}
+
+/* Feedback section */
+
+#quiz-feedback {
+    margin-top: 30px;
+    padding: 25px;
+
+    border: 2px solid var(--manor-gold);
+    border-radius: 12px;
+
+    background: var(--manor-background);
+}
+
+#feedback-heading {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+#feedback-message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Real quote reveal image */
+
+#reveal-image {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    max-height: 500px;
+    object-fit: contain;
+
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+#reveal-image:empty {
+    display: none;
+}
+
+/* Buttons */
+
+.quiz-container button {
+    padding: 12px 28px;
+    margin-top: 20px;
+
+    background: var(--manor-purple);
+    color: white;
+
+    border: 2px solid var(--manor-gold);
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quiz-container button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+/* Results */
+
+#quiz-results {
+    padding: 25px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .quiz-container {
+        width: 94%;
+        margin: 25px auto;
+        padding: 18px;
+    }
+
+    .quiz-container h1 {
+        font-size: 2rem;
+    }
+
+    #quiz-answers {
+        grid-template-columns: 1fr;
+    }
+
+    .quote-answer {
+        padding: 18px 12px;
+    }
+}
