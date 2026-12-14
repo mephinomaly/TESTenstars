@@ -35,6 +35,7 @@ const selectionMessage = document.getElementById("quiz-selection-message");
 
 const feedbackHeading = document.getElementById("quiz-feedback-heading");
 const feedbackMessage = document.getElementById("quiz-feedback-message");
+const feedbackQuote = document.getElementById("quiz-feedback-quote");
 const realQuoteSection = document.getElementById("quiz-real-quote");
 const quoteImage = document.getElementById("quiz-quote-image");
 const quoteSource = document.getElementById("quiz-quote-source");
@@ -360,7 +361,9 @@ function displayFeedback(answer, isCorrect) {
 
         realQuoteSection.hidden = false;
 
-        quoteImage.src = IMAGE_FOLDER + answer.image;
+        feedbackQuote.textContent = `"${answer.text}"`;
+
+    quoteImage.src = IMAGE_FOLDER + answer.image;
         quoteImage.alt = "Original screenshot showing the genuine quote.";
 
         quoteSource.textContent =
