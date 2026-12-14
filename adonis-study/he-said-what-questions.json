@@ -67,7 +67,7 @@
                 "source": "Velvet Ship: Epilogue"
             },
             {
-                "text": "Example fabricated quote.",
+                "text": "",
                 "fake": true
             },
             {
@@ -86,29 +86,29 @@
     },
     {
         "id": "question-4",
-        "question": "Which of these quotes was never actually said?",
+        "question": "Which of these quotes is made up?",
         "answers": [
             {
-                "text": "Example genuine quote number one.",
+                "text": "I wish Kaoru-san were my big brother.",
                 "fake": false,
-                "image": "quote-one.jpg",
-                "source": "Game story: Example Chapter"
+                "image": "q4-brother.jpg",
+                "source": "The Occasional Family TLC"
             },
             {
-                "text": "Example fabricated quote.",
+                "text": ".",
                 "fake": true
             },
             {
-                "text": "Example genuine quote number three.",
+                "text": "It's so Wan-chan core~♪",
                 "fake": false,
-                "image": "quote-three.jpg",
-                "source": "Game story: Another Chapter"
+                "image": "q4-core.jpg",
+                "source": "Howling to the Shooting Star: Chapter 1"
             },
             {
-                "text": "Example genuine quote number four.",
+                "text": "Shall I be your cat, then?",
                 "fake": false,
-                "image": "quote-four.jpg",
-                "source": "Game story: Another Story"
+                "image": "q4-cat.jpg",
+                "source": "A Hand From The Emperor"
             }
         ]
     },
@@ -117,25 +117,25 @@
         "question": "Which of these quotes was never actually said?",
         "answers": [
             {
-                "text": "Example genuine quote number one.",
+                "text": "You might as well have a huge sign on your forehead that says "I LOVE ROCK".",
                 "fake": false,
-                "image": "quote-one.jpg",
-                "source": "Game story: Example Chapter"
+                "image": "q5-rock.jpg",
+                "source": "Howling to the Shooting Star: Chapter 2"
             },
             {
                 "text": "Example fabricated quote.",
                 "fake": true
             },
             {
-                "text": "Example genuine quote number three.",
+                "text": "I was expecting something more along the lines of, "Ugh, men flirting."",
                 "fake": false,
-                "image": "quote-three.jpg",
-                "source": "Game story: Another Chapter"
+                "image": "q5-men.jpg",
+                "source": "Take A Walk With Me"
             },
             {
-                "text": "Example genuine quote number four.",
+                "text": "C'mon, gives us a smile.",
                 "fake": false,
-                "image": "quote-four.jpg",
+                "image": "q5-smile.jpg",
                 "source": "Game story: Another Story"
             }
         ]
@@ -145,10 +145,10 @@
         "question": "Which of these quotes was never actually said?",
         "answers": [
             {
-                "text": "Example genuine quote number one.",
+                "text": "I dunno how or why, but if you get down on your hands and knees in the same room as Kanacchi, then go play panchinko, you'll always win big!",
                 "fake": false,
-                "image": "quote-one.jpg",
-                "source": "Game story: Example Chapter"
+                "image": "g6-god.jpg",
+                "source": "Dear God ☆"
             },
             {
                 "text": "Example fabricated quote.",
