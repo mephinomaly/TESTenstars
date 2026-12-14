@@ -67,7 +67,7 @@
                 "source": "Velvet Ship: Epilogue"
             },
             {
-                "text": "",
+                "text": ".",
                 "fake": true
             },
             {
@@ -117,7 +117,7 @@
         "question": "Which of these quotes was never actually said?",
         "answers": [
             {
-                "text": "You might as well have a huge sign on your forehead that says "I LOVE ROCK".",
+                "text": "You might as well have a huge sign on your forehead that says \"I LOVE ROCK\".",
                 "fake": false,
                 "image": "q5-rock.jpg",
                 "source": "Howling to the Shooting Star: Chapter 2"
@@ -127,7 +127,7 @@
                 "fake": true
             },
             {
-                "text": "I was expecting something more along the lines of, "Ugh, men flirting."",
+                "text": "I was expecting something more along the lines of, \"Ugh, men flirting.\"",
                 "fake": false,
                 "image": "q5-men.jpg",
                 "source": "Take A Walk With Me"
