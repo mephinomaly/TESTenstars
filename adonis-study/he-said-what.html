@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>He Said What?! | Adonis Study</title>
+
+    <link rel="stylesheet" href="he-said-what.css">
+</head>
+
+<body class="personality-quiz-page">
+
+    <header id="archive-header"></header>
+
+    <main class="quiz-container">
+
+        <section id="quiz-intro">
+            <h1>He Said What?!</h1>
+            <p>Three quotes are real. One is completely made up.</p>
+            <p>Can you spot the fake?</p>
+
+            <button id="start-quiz">Start Quiz</button>
+        </section>
+
+        <section id="quiz-game" hidden>
+
+            <div id="quiz-progress">
+                Question <span id="current-question">1</span>
+                of <span id="total-questions">10</span>
+            </div>
+
+            <h2 id="quiz-question">Which quote is fake?</h2>
+
+            <div id="quiz-answers"></div>
+
+            <section id="quiz-feedback" hidden>
+                <h2 id="feedback-heading"></h2>
+                <p id="feedback-message"></p>
+                <img id="reveal-image" src="" alt="Real quote">
+                <button id="next-question">Next Question</button>
+            </section>
+
+        </section>
+
+        <section id="quiz-results" hidden>
+            <h2>Quiz Complete!</h2>
+            <p>You spotted <span id="final-score">0</span> fake quotes!</p>
+            <button id="restart-quiz">Play Again</button>
+        </section>
+
+    </main>
+
+    <script src="archive.js"></script>
+    <script src="he-said-what.js"></script>
+
+</body>
+</html>
