@@ -347,7 +347,7 @@ function displayFeedback(answer, isCorrect) {
             "Yup, that's made up!";
 
         feedbackMessage.textContent =
-            "Well spotted! That quote was completely fabricated.";
+            "Well spotted! That's a lie.";
 
     } else {
 
