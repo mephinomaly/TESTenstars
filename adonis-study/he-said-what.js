@@ -381,8 +381,8 @@ function displayFeedback(answer, isCorrect) {
 
     }
 
-    scoreDisplay.textContent =
-        `Fake quotes spotted: ${correctAnswers} / ${currentQuestionIndex + 1}`;
+   scoreDisplay.textContent =
+    `Fake quotes spotted: ${correctAnswers} / 7`;
 
     if (currentQuestionIndex === selectedQuestions.length - 1) {
 
