@@ -136,7 +136,7 @@
                 "text": "C'mon, gives us a smile.",
                 "fake": false,
                 "image": "q5-smile.jpg",
-                "source": "Game story: Another Story"
+                "source": "The King Beneath The Moonlight: Chapter 1"
             }
         ]
     },
@@ -151,7 +151,7 @@
                 "source": "Dear God ☆"
             },
             {
-                "text": "Something cursed, you sAY? Check your pockET.",
+                "text": "Something cursed, you sAY? Check your pockETS.",
                 "fake": true
             },
             {
@@ -186,13 +186,13 @@
                 "text": "tomorrow's weather \"forecast\" has no mention of \"pigs\".",
                 "fake": false,
                 "image": "q7-pig.jpg",
-                "source": "Easter To You: Heartful 2"
+                "source": "Easter To You: Heartful Chapter 2"
             },
             {
                 "text": "You're sexy when you're angry, Hakaze.",
                 "fake": false,
                 "image": "q7-sexy.jpg",
-                "source": "Game story: Another Story"
+                "source": "Flashback: PSYCHOBREAK Chapter 13"
             }
         ]
     }
