@@ -1,0 +1,59 @@
+
+[
+    {
+        "id": "question-1",
+        "question": "Which of these quotes was never actually said?",
+        "answers": [
+            {
+                "text": "Example genuine quote number one.",
+                "fake": false,
+                "image": "quote-one.jpg",
+                "source": "Game story: Example Chapter"
+            },
+            {
+                "text": "Example fabricated quote.",
+                "fake": true
+            },
+            {
+                "text": "Example genuine quote number three.",
+                "fake": false,
+                "image": "quote-three.jpg",
+                "source": "Game story: Another Chapter"
+            },
+            {
+                "text": "Example genuine quote number four.",
+                "fake": false,
+                "image": "quote-four.jpg",
+                "source": "Game story: Another Story"
+            }
+        ]
+    },
+    {
+        "id": "question-2",
+        "question": "Which of these quotes is the imposter?",
+        "answers": [
+            {
+                "text": "A second example genuine quote.",
+                "fake": false,
+                "image": "quote-five.jpg",
+                "source": "Game story: Example"
+            },
+            {
+                "text": "Another fabricated quote.",
+                "fake": true
+            },
+            {
+                "text": "Another genuine quote.",
+                "fake": false,
+                "image": "quote-six.jpg",
+                "source": "Game story: Example"
+            },
+            {
+                "text": "One more genuine quote.",
+                "fake": false,
+                "image": "quote-seven.jpg",
+                "source": "Game story: Example"
+            }
+        ]
+    }
+]
