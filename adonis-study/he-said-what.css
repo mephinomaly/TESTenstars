@@ -1,133 +1,112 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* =========================================
+   HE SAID WHAT? — ADDITIONAL STYLING
+========================================= */
 
-    <title>He Said What?! | Adonis' Study</title>
+/* Make the next button visible on the feedback screen.
+   The original personality CSS hides #quiz-next. */
 
-    <link rel="stylesheet" href="he-said-what.css">
-</head>
+#quiz-feedback-screen #quiz-next {
+    display: inline-block;
+    margin-top: 15px;
+}
 
-<body class="personality-quiz-page">
+/* Feedback heading */
 
-    <header id="archive-header"></header>
+#quiz-feedback-heading {
+    margin: 20px 0;
 
-    <main class="personality-quiz-container">
+    color: var(--manor-gold-light);
 
-        <!-- INTRO SCREEN -->
-        <section id="quiz-intro" class="personality-quiz-panel">
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    line-height: 1.3;
+    font-weight: normal;
+}
 
-            <div class="quiz-ornament">✧ ───── ✦ ───── ✧</div>
+/* Feedback message */
 
-            <p class="quiz-eyebrow">UNDEAD MANOR PRESENTS</p>
+#quiz-feedback-message {
+    max-width: 520px;
 
-            <h1>He Said What?!</h1>
+    margin: 0 auto 25px;
 
-            <p class="quiz-intro-text">
-                Three quotes are real. One is completely made up.
-                Can you spot the fake?
-            </p>
+    color: var(--manor-text);
 
-            <button id="start-quiz" class="quiz-button">
-                Begin Quiz
-            </button>
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
 
-            <div class="quiz-ornament">✧ ───── ✦ ───── ✧</div>
+/* Evidence section */
 
-        </section>
+#quiz-real-quote {
+    margin: 30px auto;
+    max-width: 550px;
+}
 
+/* Evidence image */
 
-        <!-- QUESTION SCREEN -->
-        <section id="quiz-game" class="personality-quiz-panel" hidden>
+.quiz-feedback-image {
+    display: block;
 
-            <div class="quiz-ornament">✧ ───── ✦ ───── ✧</div>
+    width: 100%;
+    height: auto;
+    max-height: 450px;
 
-            <div class="quiz-progress-wrapper">
+    margin: 20px auto;
 
-                <div class="quiz-progress-text">
-                    <span id="question-counter">QUESTION 1 OF 10</span>
-                    <span id="quiz-progress-percent">0%</span>
-                </div>
+    object-fit: contain;
 
-                <div class="quiz-progress-bar">
-                    <div id="quiz-progress-fill"></div>
-                </div>
+    border: 1px solid var(--manor-border);
+    border-radius: 8px;
 
-            </div>
+    box-shadow: var(--manor-shadow);
+}
 
-            <section id="quiz-question-screen">
+/* Source information */
 
-                <h2 id="quiz-question">
-                    Which quote is fake?
-                </h2>
+#quiz-quote-source {
+    margin: 15px auto 25px;
+}
 
-                <div id="quiz-answers" class="quiz-answers">
-                </div>
+/* Score during the quiz */
 
-            </section>
+#quiz-score {
+    margin: 25px 0;
 
+    color: var(--manor-gold);
 
-            <!-- ANSWER FEEDBACK -->
-            <section id="quiz-feedback" hidden>
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
 
-                <div class="quiz-ornament">✧ ───── ✦ ───── ✧</div>
+/* Final score */
 
-                <h2 id="feedback-heading"></h2>
+#quiz-final-score {
+    margin: 20px 0;
 
-                <p id="feedback-message" class="quiz-intro-text"></p>
+    color: var(--manor-gold-light);
 
-                <div id="reveal-image-wrapper" hidden>
-                    <p class="quiz-eyebrow">THE ACTUAL QUOTE</p>
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+    font-weight: normal;
+}
 
-                    <img
-                        id="reveal-image"
-                        src=""
-                        alt="Screenshot of the genuine quote"
-                    >
-                </div>
+/* Light theme */
 
-                <button id="next-question" class="quiz-button">
-                    Next Question
-                </button>
+html[data-theme="light"] #quiz-feedback-heading,
+html[data-theme="light"] #quiz-final-score {
+    color: var(--manor-purple-deep);
+}
 
-                <div class="quiz-ornament">✧ ───── ✦ ───── ✧</div>
+/* Mobile */
 
-            </section>
+@media (max-width: 650px) {
 
-        </section>
+    #quiz-feedback-screen {
+        padding: 40px 22px;
+    }
 
+    .quiz-feedback-image {
+        max-height: 350px;
+    }
 
-        <!-- RESULTS SCREEN -->
-        <section id="quiz-results" class="personality-quiz-panel" hidden>
-
-            <div class="quiz-ornament">✧ ───── ✦ ───── ✧</div>
-
-            <p class="quiz-eyebrow">QUIZ COMPLETE</p>
-
-            <h1>Well, well, well...</h1>
-
-            <p class="quiz-intro-text">
-                You've reached the end of the quote archive.
-            </p>
-
-            <h2 id="final-score"></h2>
-
-            <p id="final-message" class="quiz-result-description"></p>
-
-            <button id="restart-quiz" class="quiz-button">
-                Play Again
-            </button>
-
-            <div class="quiz-ornament">✧ ───── ✦ ───── ✧</div>
-
-        </section>
-
-    </main>
-
-    <script src="archive.js"></script>
-    <script src="he-said-what.js"></script>
-
-</body>
-</html>
+}
