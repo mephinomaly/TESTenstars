@@ -5,7 +5,7 @@
 
 console.log("HE SAID WHAT? SCRIPT STARTED");
 
-const questionBankURL = "./adonis-study/he-said-what-questions.json";
+const questionBankURL = "./he-said-what-questions.json";
 const QUESTIONS_PER_GAME = 7;
 const IMAGE_FOLDER = "../images/quiz/";
 
