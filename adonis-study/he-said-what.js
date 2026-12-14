@@ -438,7 +438,7 @@ function displayResult() {
     if (percentage === 100) {
 
         finalDescription.textContent =
-            "An impeccable performance! Not a single fabricated quote escaped your notice. You clearly know your sources.";
+            "An impeccable performance! Not a single fabricated quote escaped your notice. You clearly know your Ensemble Stars!";
 
     } else if (percentage >= 70) {
 
