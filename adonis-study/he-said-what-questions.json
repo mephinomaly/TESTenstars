@@ -2,10 +2,10 @@
 [
     {
         "id": "question-1",
-        "question": "Which of these quotes was never actually said?",
+        "question": "Which of these quotes is made up?",
         "answers": [
             {
-                "text": "Pull yourselves together, you clankers!",
+                "text": "Shit, pull yourselves together, you clankers!",
                 "fake": false,
                 "image": "q1-clanker.jpg",
                 "source": "Flashback: PSYCHOBREAK Chapter 14"
@@ -30,29 +30,29 @@
     },
     {
         "id": "question-2",
-        "question": "Which of these quotes is the imposter?",
+        "question": "Which of these quotes is made up?",
         "answers": [
             {
-                "text": "A second example genuine quote.",
+                "text": "Looks like my ragebait actually helped them get their heads in the game.",
                 "fake": false,
-                "image": "quote-five.jpg",
-                "source": "Game story: Example"
+                "image": "q2-ragebait.jpg",
+                "source": "Flashback: PSYCHOBREAK Chapter 13"
             },
             {
-                "text": "Another fabricated quote.",
+                "text": "HiMERU will do it. Since you are so fucking complicated.",
                 "fake": true
             },
             {
-                "text": "Another genuine quote.",
+                "text": "Yes, yes, mama.",
                 "fake": false,
-                "image": "quote-six.jpg",
-                "source": "Game story: Example"
+                "image": "q2-mama.jpg",
+                "source": "Flashback: PSYCHOBREAK Chapter 15"
             },
             {
-                "text": "One more genuine quote.",
+                "text": "I'm only kidding. Maybe in another ten years or so, but until then, that'd be a crime~",
                 "fake": false,
-                "image": "quote-seven.jpg",
-                "source": "Game story: Example"
+                "image": "q2-crime.jpg",
+                "source": "Amusement Park Live: Chapter 3"
             }
         ]
     },
