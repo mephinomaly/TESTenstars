@@ -58,29 +58,29 @@
     },
     {
         "id": "question-3",
-        "question": "Which of these quotes was never actually said?",
+        "question": "Which of these quotes is made up?",
         "answers": [
             {
-                "text": "Example genuine quote number one.",
+                "text": "You look rather good locked up, Koga ♪",
                 "fake": false,
-                "image": "quote-one.jpg",
-                "source": "Game story: Example Chapter"
+                "image": "q3-lock.jpg",
+                "source": "Velvet Ship: Epilogue"
             },
             {
                 "text": "Example fabricated quote.",
                 "fake": true
             },
             {
-                "text": "Example genuine quote number three.",
+                "text": "You little prick...!",
                 "fake": false,
-                "image": "quote-three.jpg",
-                "source": "Game story: Another Chapter"
+                "image": "q3-prick.jpg",
+                "source": "Eden VS UNDEAD: Abandon Hope Chapter 8"
             },
             {
-                "text": "Example genuine quote number four.",
+                "text": "Your pushing your luck Ibara. I've said this before and I'll say it again - I am above you, you are below me-",
                 "fake": false,
-                "image": "quote-four.jpg",
-                "source": "Game story: Another Story"
+                "image": "q3-below.jpg",
+                "source": "The Enemy Within"
             }
         ]
     },
