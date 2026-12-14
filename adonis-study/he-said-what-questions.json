@@ -67,7 +67,7 @@
                 "source": "Velvet Ship: Epilogue"
             },
             {
-                "text": ".",
+                "text": "I can smell you from here, dude.",
                 "fake": true
             },
             {
@@ -95,7 +95,7 @@
                 "source": "The Occasional Family TLC"
             },
             {
-                "text": ".",
+                "text": "please do not touch me. it makes my tummy hurt.",
                 "fake": true
             },
             {
@@ -114,7 +114,7 @@
     },
     {
         "id": "question-5",
-        "question": "Which of these quotes was never actually said?",
+        "question": "Which of these quotes is made up?",
         "answers": [
             {
                 "text": "You might as well have a huge sign on your forehead that says \"I LOVE ROCK\".",
@@ -142,7 +142,7 @@
     },
     {
         "id": "question-6",
-        "question": "Which of these quotes was never actually said?",
+        "question": "Which of these quotes is made up?",
         "answers": [
             {
                 "text": "I dunno how or why, but if you get down on your hands and knees in the same room as Kanacchi, then go play panchinko, you'll always win big!",
@@ -151,47 +151,47 @@
                 "source": "Dear God ☆"
             },
             {
-                "text": "Example fabricated quote.",
+                "text": "Something cursed, you sAY? Check your pockET.",
                 "fake": true
             },
             {
-                "text": "Example genuine quote number three.",
+                "text": "But I want him so bad! I wanna add Taishou to my partyyy!",
                 "fake": false,
-                "image": "quote-three.jpg",
-                "source": "Game story: Another Chapter"
+                "image": "q6-taishou.jpg",
+                "source": "LUCKY SCRAMBLE: Chapter 2"
             },
             {
-                "text": "Example genuine quote number four.",
+                "text": "Gyah! It's so slimey! It's so digusting! N-no way! Absolutely not! Hiro-kun, you hold it by yourself!.",
                 "fake": false,
-                "image": "quote-four.jpg",
-                "source": "Game story: Another Story"
+                "image": "q6-fish.jpg",
+                "source": "Keito Lecture: Chapter 5"
             }
         ]
     },
     {
         "id": "question-7",
-        "question": "Which of these quotes was never actually said?",
+        "question": "Which of these quotes is made up?",
         "answers": [
             {
-                "text": "Example genuine quote number one.",
+                "text": "When I first met him, he wouldn't give me the time of day unless I approached him all meek and humble, so I started calling him Hokuto-senpai.",
                 "fake": false,
-                "image": "quote-one.jpg",
-                "source": "Game story: Example Chapter"
+                "image": "q7-hokuto.jpg",
+                "source": "Scorpio's Venom: Chapter 4"
             },
             {
-                "text": "Example fabricated quote.",
+                "text": "Another day down the drain. I wanna die...",
                 "fake": true
             },
             {
-                "text": "Example genuine quote number three.",
+                "text": "tomorrow's weather \"forecast\" has no mention of \"pigs\".",
                 "fake": false,
-                "image": "quote-three.jpg",
-                "source": "Game story: Another Chapter"
+                "image": "q7-pig.jpg",
+                "source": "Easter To You: Heartful 2"
             },
             {
-                "text": "Example genuine quote number four.",
+                "text": "You're sexy when you're angry, Hakaze.",
                 "fake": false,
-                "image": "quote-four.jpg",
+                "image": "q7-sexy.jpg",
                 "source": "Game story: Another Story"
             }
         ]
