@@ -1,10 +1,10 @@
 {
-  "total": 0,
+  "total": 39,
   "characters": {
-    "Rei": 0,
-    "Kaoru": 0,
-    "Koga": 0,
-    "Adonis": 0
+    "Rei": 9,
+    "Kaoru": 12,
+    "Koga": 11,
+    "Adonis": 7
   },
-  "files_scanned": 7
+  "files_scanned": 8
 }
