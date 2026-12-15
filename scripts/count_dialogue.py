@@ -58,6 +58,8 @@ class StoryParser(HTMLParser):
             attrs.get("class") or ""
         ).split():
             self.oissu_depth += 1
+            elif self.oissu_depth and tag == "div":
+    self.oissu_depth += 1
 
         elif self.oissu_depth and tag == "blockquote":
             self.blockquote_depth += 1
