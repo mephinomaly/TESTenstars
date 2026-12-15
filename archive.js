@@ -1323,3 +1323,39 @@ function setupAdonisQuiz() {
 
 
 loadArchive();
+
+async function loadTranslationLedger() {
+    try {
+        const response = await fetch("./translation-stats.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load translation statistics.");
+        }
+
+        const stats = await response.json();
+
+        document.getElementById("ledger-total").textContent =
+            stats.total.toLocaleString();
+
+        document.getElementById("ledger-rei").textContent =
+            (stats.characters.Rei || 0).toLocaleString();
+
+        document.getElementById("ledger-kaoru").textContent =
+            (stats.characters.Kaoru || 0).toLocaleString();
+
+        document.getElementById("ledger-koga").textContent =
+            (stats.characters.Koga || 0).toLocaleString();
+
+        document.getElementById("ledger-adonis").textContent =
+            (stats.characters.Adonis || 0).toLocaleString();
+
+    } catch (error) {
+        console.error("Translation ledger error:", error);
+
+        document.getElementById("ledger-total").textContent =
+            "Unavailable";
+    }
+}
+
+loadTranslationLedger();
+
