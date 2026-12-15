@@ -50,6 +50,7 @@ class StoryParser(HTMLParser):
         self.bold_parts = []
         self.paragraphs = []
 
+
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
         attrs = dict(attrs)
@@ -58,8 +59,9 @@ class StoryParser(HTMLParser):
             attrs.get("class") or ""
         ).split():
             self.oissu_depth += 1
-            elif self.oissu_depth and tag == "div":
-    self.oissu_depth += 1
+
+        elif self.oissu_depth and tag == "div":
+            self.oissu_depth += 1
 
         elif self.oissu_depth and tag == "blockquote":
             self.blockquote_depth += 1
@@ -79,6 +81,7 @@ class StoryParser(HTMLParser):
 
         elif self.in_p and tag in ("b", "strong"):
             self.bold_depth += 1
+
 
     def handle_endtag(self, tag):
         tag = tag.lower()
