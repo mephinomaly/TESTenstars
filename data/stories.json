@@ -962,7 +962,9 @@
     "id": "eden-vs-undead",
     "title": "Eden VS UNDEAD",
     "type": "main",
-            "statusLabel": "complete",
+          "statuses": [
+        "complete"
+    ]
     "image": "./images/stories/main/eden-vs-undead/mm.png",
     "characters": [
        "adonis",
