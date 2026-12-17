@@ -4973,8 +4973,9 @@ main.container {
 ========================================= */
 
 /* Keep Oissu's original font */
-:root {
-    --os-text-font: normal normal normal 14px / 1.3 "Karla", sans-serif;
+.oissu__embed,
+.oissu__embed * {
+    font-family: var(--os-text-font) !important;
 }
 
 /* Centre the Oissu reader and limit its width */
