@@ -15,30 +15,14 @@
     <link rel="stylesheet" href="../../../style.css">
 </head>
 <body>
-<header class="manor-header" id="top">
-    <div class="manor-header-inner">
-        <div class="manor-ornament" aria-hidden="true">✧ ━━━━━━━━━━━━━━━━━ ✧</div>
-
-        <div class="manor-brand">
-            <span class="manor-eyebrow">THE UNDEAD MANOR</span>
-            <div class="brand">MEPHINOMALY</div>
-            <span class="manor-subtitle">enstars stories translated by mephinomaly</span>
-        </div>
-    </div>
-
-    <nav class="manor-nav" aria-label="Main navigation">
-        <div class="manor-nav-inner">
-            <a href="../../../index.html#top" class="manor-nav-link">Home</a>
-            <a href="../../../index.html#search" class="manor-nav-link">Search</a>
-            <a href="../../../index.html#latest-update" class="manor-nav-link">Latest Updates</a>
-
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="../../../index.html">MEPHINOMALY ☾</a>
             <button class="theme-button" id="theme-toggle" type="button">
-                ☀ Light mode
+                ☾ Dark mode
             </button>
         </div>
-    </nav>
-</header>
-
+    </header>
 
     <main class="container">
         <section class="story-hero">
@@ -71,11 +55,8 @@
                 </div>
 
                 <div class="chapter-group">
-                       <button class="chapter-toggle" aria-expanded="false">
-                     <span class="chapter-heading">Follow Your Own Star</span>
-                           <span class="chapter-arrow">⌄</span>
-                           </button>
- <div class="chapter-list" hidden>
+                    <h3>Follow Your Own Star</h3>
+
                     <a href="star-1.html">
                         <span>Chapter 1</span>
                         <div class="chapter-characters">
@@ -178,7 +159,7 @@
                         </div>
                     </a>
                 </div>
-                     </div>
+                   
 
                   
 
@@ -465,15 +446,12 @@
              </div>
             </section>
  
-          <aside class="event-info" data-story-id="eden-vs-undead">
-    <h2>Event Information</h2>
+            <aside class="event-info">
+                <h2>Event Information</h2>
 
-    <div class="event-labels">
-        <span class="event-type">MAIN STORY</span>
-        <div id="story-status" class="story-statuses" aria-label="Translation status"></div>
-    </div>
+                <span class="event-type">MAIN STORY</span>
 
-    <h3>Characters</h3>
+               <h3>Characters</h3>
 <div class="story-characters">
      <img
         src="../../../images/characters/undead/adonis.png"
@@ -717,56 +695,5 @@
 
     <script src="../../../page-transition.js"></script>
     <script src="../../../card-gallery.js"></script>
-    <script>
-async function loadStoryStatus() {
-    const eventPanel = document.querySelector(".event-info");
-    const statusContainer = document.getElementById("story-status");
-
-    if (!eventPanel || !statusContainer) return;
-
-    const storyId = eventPanel.dataset.storyId;
-
-    const statusLabels = {
-        "complete": "COMPLETED",
-        "in-progress": "IN PROGRESS",
-        "needs-proofreading": "NEEDS PROOFREADING"
-    };
-
-    try {
-        const response = await fetch("../../../data/stories.json");
-
-        if (!response.ok) {
-            throw new Error("Could not load stories.json");
-        }
-
-        const data = await response.json();
-
-        const story = (data.stories || []).find(
-            item => item.id === storyId
-        );
-
-        if (!story || !story.statuses) return;
-
-        statusContainer.replaceChildren();
-
-     story.statuses.forEach(status => {
-    const label = statusLabels[status];
-
-    if (!label) return;
-
-   const badge = document.createElement("span");
-badge.className = "event-type";
-badge.textContent = label;
-
-statusContainer.appendChild(badge);
-});
-
-} catch (error) {
-    console.error("Could not load story status:", error);
-}
-}
-
-loadStoryStatus();
-</script>
 </body>
 </html>
