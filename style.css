@@ -4920,7 +4920,7 @@ main.container {
 
 /* LIGHT MODE */
 :root {
-    --os-text-font: normal normal normal 14px / 1.6 "Lora", Georgia, serif;
+   
     --os-text-color: #33283A;
     --os-link-color: #64368F;
     --os-link-color__hover: #915DA3;
@@ -4973,10 +4973,7 @@ main.container {
 ========================================= */
 
 /* Keep Oissu's original font */
-.oissu__embed,
-.oissu__embed * {
-    font-family: var(--os-text-font) !important;
-}
+
 
 /* Centre the Oissu reader and limit its width */
 .oissu__embed {
