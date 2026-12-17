@@ -4913,23 +4913,57 @@ main.container {
     padding: 2px;
 }
 
-.chapter-page {
-    max-width: 820px;
-    margin: 40px auto 70px;
-    color: var(--text);
+/* =========================================
+   OISSU — MANOR THEME
+   Preserves Oissu's original formatting
+========================================= */
+
+/* LIGHT MODE */
+:root {
+    --os-text-font: normal normal normal 14px / 1.6 "Lora", Georgia, serif;
+    --os-text-color: #33283A;
+    --os-link-color: #64368F;
+    --os-link-color__hover: #915DA3;
+
+    --os-background-color: #F5EDDF;
+    --os-background-color__hover: #E9DFCD;
+    --os-background-secondary-color: #E4D6C0;
+    --os-background-secondary-color__hover: #D8C7AE;
+
+    --os-border-color: #BDAA91;
+    --os-toolbar-color: #E4D6C0;
+    --os-toolbar-icon-color: #49352F;
+
+    --os-bubble-color: #F5EDDF;
+    --os-bubble-background-color: #E9DFCD;
+
+    --os-identifier-color: #64368F;
 }
 
-.chapter-page h1,
-.chapter-page h2 {
-    text-align: center;
+/* DARK MODE */
+:root[data-theme="dark"] {
+    --os-text-color: #EEE5D8;
+    --os-link-color: #D0ACDE;
+    --os-link-color__hover: #E5C9EF;
+
+    --os-background-color: #241B2B;
+    --os-background-color__hover: #33263D;
+    --os-background-secondary-color: #302438;
+    --os-background-secondary-color__hover: #403047;
+
+    --os-border-color: #59465F;
+    --os-toolbar-color: #302438;
+    --os-toolbar-icon-color: #EEE5D8;
+
+    --os-bubble-color: #33263D;
+    --os-bubble-background-color: #241B2B;
+
+    --os-identifier-color: #D0ACDE;
 }
 
-.chapter-page h1 {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    color: var(--accent-dark);
-}
-
-.chapter-page h2 {
-    font-family: "Lora", Georgia, serif;
-    color: var(--muted);
+/* Keep Oissu toolbar colours in sync */
+:root[data-theme="dark"] .oissu__embed .os-toolbar {
+    background-color: var(--os-toolbar-color) !important;
+    color: var(--os-toolbar-icon-color) !important;
+    border-color: var(--os-border-color) !important;
 }
