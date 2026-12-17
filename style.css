@@ -4913,45 +4913,23 @@ main.container {
     padding: 2px;
 }
 
-/* Main story panel */
-.chapter-page .oissu {
-    padding: 36px 42px;
-    background: var(--surface);
+.chapter-page {
+    max-width: 820px;
+    margin: 40px auto 70px;
     color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    font-family: "Lora", Georgia, serif;
-    font-size: 1rem;
-    line-height: 1.9;
 }
 
-/* Time and location */
-.chapter-page .oissu blockquote {
-    margin: 0 0 30px;
-    padding: 16px 20px;
-    background: var(--surface-soft);
-    border-left: 3px solid var(--gold);
-    border-radius: 8px;
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.7;
-}
-
-.chapter-page .oissu blockquote p {
-    margin: 4px 0;
-}
-
-.chapter-page .oissu blockquote b {
-    color: var(--accent-dark);
-}
-
-/* Story images */
-.chapter-page .oissu figure {
-    margin: 30px auto;
+.chapter-page h1,
+.chapter-page h2 {
     text-align: center;
 }
 
-.chapter-page .oissu figure img {
-    display: block;
-    width: 100
+.chapter-page h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--accent-dark);
+}
+
+.chapter-page h2 {
+    font-family: "Lora", Georgia, serif;
+    color: var(--muted);
+}
