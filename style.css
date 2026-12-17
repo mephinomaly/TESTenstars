@@ -4767,20 +4767,23 @@ main.container {
 }
 .event-story-card .story-thumbnail,
 .scout-story-card .story-thumbnail {
-    padding: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
+    padding: 0 !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0;
 }
 
 .event-story-card .story-thumbnail img,
 .scout-story-card .story-thumbnail img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border: none;
-    border-radius: inherit;
+    padding: 0 !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
     object-fit: contain;
 }
 
