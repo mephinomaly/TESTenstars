@@ -1347,7 +1347,7 @@ font-weight: bold;
     box-sizing: border-box;
     flex: 1 1 48px;
     min-width: 0;
-    max-width: 48px;
+    max-width: 50px;
     width: auto;
     height: auto;
     aspect-ratio: 1;
