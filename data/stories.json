@@ -992,6 +992,9 @@
     "id": "fulfilling-days",
     "title": "Fulfilling Days That Pass By",
     "type": "idol",
+       "statuses": [
+        "complete"
+    ],
     "image": "./images/stories/idol-stories/fulfilling-days/reibmu.webp",
     "characters": ["rei", "mitsuru", "kaoru", "adonis", "koga"],
   "description": "If you can catch up, then by all means try. I'll show you a run worthy of rivaling even Tenma-kun's…♪",
@@ -1008,6 +1011,9 @@
     "id": "thoughts-i-want-to-convey",
     "title": "Thoughts I Want To Convey",
     "type": "idol",
+       "statuses": [
+        "complete"
+    ],
     "image": "./images/adonisbmu.webp",
     "characters": ["adonis", "kaoru", "tomoya"],
   "description": "And if my performance can bring even the smallest glimmer of hope to someone who's going through a difficult time, then that alone would make me happy...♪",
