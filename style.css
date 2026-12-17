@@ -4847,23 +4847,4 @@ main.container {
     cursor: pointer;
 }
 
-.chapter-toggle:hover {
-    background: var(--accent);
-    color: white;
-}
 
-.chapter-arrow {
-    transition: transform 0.2s ease;
-}
-
-.chapter-toggle[aria-expanded="true"] .chapter-arrow {
-    transform: rotate(180deg);
-}
-
-.chapter-list {
-    padding: 12px 8px 4px;
-}
-
-.chapter-list[hidden] {
-    display: none;
-}
