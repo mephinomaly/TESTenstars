@@ -4828,4 +4828,42 @@ main.container {
     font-size: 12px;
     line-height: 1.5;
 }
+.chapter-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
 
+    background: var(--surface-soft);
+    color: var(--accent-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font: inherit;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.chapter-toggle:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.chapter-arrow {
+    transition: transform 0.2s ease;
+}
+
+.chapter-toggle[aria-expanded="true"] .chapter-arrow {
+    transform: rotate(180deg);
+}
+
+.chapter-list {
+    padding: 12px 8px 4px;
+}
+
+.chapter-list[hidden] {
+    display: none;
+}
