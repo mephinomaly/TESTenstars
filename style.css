@@ -4803,9 +4803,11 @@ main.container {
 }
 
 .latest-update-image {
+    display: block;
     width: 76px;
-    height: 105px;
-    object-fit: cover;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
     border-radius: 8px;
     flex-shrink: 0;
 }
