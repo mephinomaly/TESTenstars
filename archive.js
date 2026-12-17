@@ -622,15 +622,23 @@ function renderStories() {
         );
 
     storiesToDisplay.forEach(story => {
-        const card = makeElement("details", "story-card");
+       const card = makeElement("details", "story-card");
 
-        if (story.type === "idol") {
-            card.classList.add("idol-story-card");
-        }
+if (story.type === "idol") {
+    card.classList.add("idol-story-card");
+}
 
-        if (story.id === "backdoor") {
-            card.classList.add("backdoor-story-card");
-        }
+if (story.type === "event") {
+    card.classList.add("event-story-card");
+}
+
+if (story.type === "scout") {
+    card.classList.add("scout-story-card");
+}
+
+if (story.id === "backdoor") {
+    card.classList.add("backdoor-story-card");
+}
 
         card.addEventListener("toggle", () => {
             card.classList.toggle("is-open", card.open);
